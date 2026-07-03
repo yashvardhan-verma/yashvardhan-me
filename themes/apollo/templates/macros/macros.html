@@ -99,15 +99,17 @@
         class="profile-photo"
     />
 
-    <div class="intro-text">
-        {{ section.extra.intro_title | safe }}
-    </div>
-    <div class="socials">
-            {% for social in config.extra.socials %}
-            <a rel="me" href="{{ social.url }}" class="social">
-                <img alt={{ social.name }} src={{ get_url(path="icons/social/" ~ social.icon ~ ".svg") }}>
-            </a>
-            {% endfor %}
+    <div class="intro-content">
+        <div class="intro-text">
+            {{ section.extra.intro_title | safe }}
+        </div>
+        <div class="socials">
+                {% for social in config.extra.socials %}
+                <a rel="me" href="{{ social.url }}" class="social">
+                    <img alt={{ social.name }} src={{ get_url(path="icons/social/" ~ social.icon ~ ".svg") }}>
+                </a>
+                {% endfor %}
+        </div>
     </div>
 </div>
 {% endmacro hero_intro %}
