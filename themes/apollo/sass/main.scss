@@ -108,6 +108,10 @@ html {
   filter: none !important;
 }
 
+:root.dark .intro-container .social img {
+  filter: invert(1) !important;
+}
+
 .intro-container .social {
   opacity: 0.6;
   transition: opacity 150ms ease, transform 150ms ease;
