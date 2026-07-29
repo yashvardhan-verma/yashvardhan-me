@@ -74,6 +74,13 @@ html {
   object-fit: cover;
   border-radius: 12px;
   flex-shrink: 0;
+  filter: grayscale(1);
+  transition: filter 250ms ease, transform 250ms ease;
+}
+
+.profile-photo:hover {
+  filter: grayscale(0);
+  transform: scale(1.03);
 }
 
 .intro-text {
@@ -91,5 +98,48 @@ html {
   .profile-photo {
     width: 110px;
     height: 110px;
+  }
+}
+
+/* Hero socials: opacity/lift hover, overriding the shared invert-on-hover
+   behavior from light.scss/dark.scss so both themes behave the same way
+   here. Icons outside the hero (top nav) are unaffected. */
+.intro-container .social img {
+  filter: none !important;
+}
+
+.intro-container .social {
+  opacity: 0.6;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.intro-container .social:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+@keyframes hero-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.intro-container {
+  animation: hero-fade-in 400ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-container {
+    animation: none;
+  }
+
+  .profile-photo,
+  .intro-container .social {
+    transition: none;
   }
 }
