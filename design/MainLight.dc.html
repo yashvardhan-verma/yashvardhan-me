@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Yashvardhan — Home (light)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
+<style>
+body{margin:0}
+.t-dark{--bg:#0B0C0E;--bg2:#131519;--bg3:#1B1E23;--line:#24272D;--line2:#363A42;--fg:#ECEAE4;--fg2:#A6AAB1;--fg3:#868B94;--acc:#FF6A3D;--acc2:#6EA8FF;--accbg:rgba(255,106,61,.12);--acc2bg:rgba(110,168,255,.12)}
+.t-light{--bg:#F4F2ED;--bg2:#ECE9E2;--bg3:#E3DFD6;--line:#DAD5CB;--line2:#C6C0B4;--fg:#131416;--fg2:#45484E;--fg3:#5C6067;--acc:#C2410C;--acc2:#1F5FCC;--accbg:rgba(194,65,12,.1);--acc2bg:rgba(31,95,204,.1)}
+.m{font-family:'JetBrains Mono',ui-monospace,monospace}
+a{color:var(--fg);text-decoration:none}a:hover{color:var(--acc)}
+.nl{color:var(--fg2)}.nl:hover{color:var(--fg)}
+button{font:inherit;cursor:pointer}
+.span-row:hover{background:var(--bg3)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</helmet>
+<div id="top" class="{{themeClass}}" style="background: var(--bg); color: var(--fg); font-family: 'Inter Tight', system-ui, sans-serif; min-height: 100vh">
+
+<header style="border-bottom: 1px solid var(--line)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px clamp(20px, 4vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; min-height: 44px">
+<span class="m" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--acc); border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--acc)">yv</span>
+<span style="font-size: 16px; font-weight: 600; letter-spacing: -0.01em">yashvardhan</span>
+</a>
+<nav aria-label="Primary" style="display: flex; gap: 4px; flex-wrap: wrap">
+<a class="nl" href="ProjectLight.dc.html" style="padding: 12px 12px; font-size: 15px">Work</a>
+<a class="nl" href="PostLight.dc.html" style="padding: 12px 12px; font-size: 15px">Writing</a>
+<a class="nl" href="JournalLight.dc.html" style="padding: 12px 12px; font-size: 15px">Journal</a>
+<a class="nl" href="#now" style="padding: 12px 12px; font-size: 15px">Now</a>
+<a class="nl" href="AboutLight.dc.html" style="padding: 12px 12px; font-size: 15px">About</a>
+</nav>
+<div style="display: flex; gap: 8px; align-items: center">
+<button type="button" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px 0 14px; background: var(--bg2); color: var(--fg2); border: 1px solid var(--line); border-radius: 10px; font-size: 14px">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<span>Search</span>
+<span class="m" style="font-size: 11px; padding: 2px 6px; border: 1px solid var(--line2); border-radius: 5px; color: var(--fg3)">⌘K</span>
+</button>
+<button type="button" data-haptics-toggle="" onClick="{{ toggleHaptics }}" aria-pressed="{{ hapticsPressed }}" aria-label="{{ hapticsLabel }}" title="{{ hapticsLabel }}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; {{ hapticsStyle }}">
+<sc-if value="{{ hapticsOn }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="18" rx="2"></rect><path d="M4.5 8v8M19.5 8v8M1.5 10.5v3M22.5 10.5v3"></path></svg></sc-if>
+<sc-if value="{{ hapticsOff }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="18" rx="2"></rect><path d="M3 3l18 18"></path></svg></sc-if>
+</button>
+<button type="button" data-theme-toggle="" onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--bg2); color: var(--fg2); border: 1px solid var(--line); border-radius: 10px">
+<sc-if value="{{ isDark }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if>
+<sc-if value="{{ isLight }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></sc-if>
+</button>
+</div>
+</div>
+</header>
+
+<main>
+<section aria-labelledby="hero-h" style="max-width: 1200px; margin: 0 auto; padding: 96px clamp(20px, 4vw, 48px) 104px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div class="m" style="font-size: 13px; color: var(--fg3); display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: var(--acc)"></span>
+<span>Yashvardhan · software engineer · Noida, India</span>
+</div>
+<h1 id="hero-h" style="margin: 0; font-size: clamp(44px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 600">I build backend systems that hold up in production.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: var(--fg2); max-width: 580px">My work sits where backend engineering meets applied AI: scale, latency, messy data and reliability. I like taking things apart to see how they work, then building the version that survives real traffic.</p>
+<ul class="m" aria-label="Primary interests" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px">
+<li style="padding: 6px 10px; border: 1px solid var(--line2); border-radius: 6px; color: var(--fg2)">distributed systems</li>
+<li style="padding: 6px 10px; border: 1px solid var(--line2); border-radius: 6px; color: var(--fg2)">system design</li>
+<li style="padding: 6px 10px; border: 1px solid var(--line2); border-radius: 6px; color: var(--fg2)">LLMs &amp; RAG</li>
+<li style="padding: 6px 10px; border: 1px solid var(--line2); border-radius: 6px; color: var(--fg2)">computer vision</li>
+<li style="padding: 6px 10px; border: 1px solid var(--line2); border-radius: 6px; color: var(--fg2)">AWS · Linux · DevOps</li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; font-weight: 500">
+<a href="https://github.com/yashvardhan-verma/" style="display: flex; align-items: center; gap: 6px; min-height: 44px">GitHub <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+<a href="https://www.linkedin.com/in/yashvardhan-60b3a5184/" style="display: flex; align-items: center; gap: 6px; min-height: 44px">LinkedIn <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+<a href="https://twitter.com/yashvrdhnx" style="display: flex; align-items: center; gap: 6px; min-height: 44px">X / Twitter <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+<a href="mailto:iamyashvardhan6@gmail.com" style="display: flex; align-items: center; gap: 6px; min-height: 44px">Email <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+</div>
+</div>
+
+<div style="flex: 1 1 460px; min-width: 0; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; overflow: hidden">
+<div class="m" style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px 20px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--fg3)">
+<span><span style="color: var(--acc)">trace</span>  GET /yashvardhan</span>
+<span>200 OK · 8 spans</span>
+</div>
+<div style="padding: 10px 8px">
+<sc-for list="{{ spans }}" as="s" hint-placeholder-count="8">
+<button type="button" class="span-row" onClick="{{ s.pick }}" aria-pressed="{{ s.pressed }}" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; color: var(--fg); text-align: left; {{ s.rowStyle }}">
+<span class="m" style="flex: 0 0 168px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; {{ s.labelStyle }}">{{ s.name }}</span>
+<span style="flex: 1 1 auto; position: relative; height: 12px; background: var(--bg3); border-radius: 3px">
+<span style="position: absolute; top: 0; height: 12px; border-radius: 3px; {{ s.barStyle }}"></span>
+</span>
+</button>
+</sc-for>
+</div>
+<div style="margin: 0 20px 20px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); display: flex; flex-direction: column; gap: 8px">
+<div class="m" style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; {{ sel.labelStyle }}">{{ sel.name }}</div>
+<div style="font-size: 18px; font-weight: 600; letter-spacing: -0.01em">{{ sel.title }}</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--fg2)">{{ sel.body }}</p>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="do-h" style="border-top: 1px solid var(--line)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 48px 64px">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px">
+<div class="m" style="font-size: 13px; color: var(--acc)">01 / engineer</div>
+<h2 id="do-h" style="margin: 0; font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 600">What I do</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--fg2)">Government platforms, AI-powered internal tools and production apps. The common thread: making slow or manual systems fast and automated.</p>
+</div>
+<div style="flex: 2 1 600px; min-width: 0; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 32px; padding: 28px 0; border-top: 1px solid var(--line)">
+<div class="m" style="flex: 0 0 140px; font-size: 14px; color: var(--acc); padding-top: 4px">backend/</div>
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 24px; letter-spacing: -0.02em; font-weight: 600">Backend &amp; distributed systems</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--fg2)">Services, APIs and data layers that stay fast under load: indexing, caching, query tuning and clean service boundaries.</p>
+<div class="m" style="font-size: 12px; color: var(--fg3)">Python · FastAPI · Flask · Django · Node.js · PostgreSQL · MongoDB</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 32px; padding: 28px 0; border-top: 1px solid var(--line)">
+<div class="m" style="flex: 0 0 140px; font-size: 14px; color: var(--acc); padding-top: 4px">applied-ai/</div>
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 24px; letter-spacing: -0.02em; font-weight: 600">Applied AI</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--fg2)">LLMs, RAG and computer vision built into real products, where results have to be consistent and explainable.</p>
+<div class="m" style="font-size: 12px; color: var(--fg3)">LLMs · RAG · LangChain · PyTorch · TensorFlow · OpenCV</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 32px; padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+<div class="m" style="flex: 0 0 140px; font-size: 14px; color: var(--acc); padding-top: 4px">infra/</div>
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 24px; letter-spacing: -0.02em; font-weight: 600">Cloud &amp; infrastructure</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--fg2)">Shipping it and keeping it running: cloud, containers, Linux and the plumbing that makes deploys boring.</p>
+<div class="m" style="font-size: 12px; color: var(--fg3)">AWS · Azure · Docker · Nginx · Linux · Git</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="work-h" style="border-top: 1px solid var(--line)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="m" style="font-size: 13px; color: var(--acc)">02 / work</div>
+<h2 id="work-h" style="margin: 0; font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 600">Selected work</h2>
+</div>
+<a href="ProjectLight.dc.html" style="font-size: 15px; font-weight: 500; display: flex; align-items: center; gap: 6px; min-height: 44px">All case studies <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div style="display: flex; flex-direction: column">
+<a href="ProjectLight.dc.html" style="display: flex; flex-wrap: wrap; gap: 16px 40px; padding: 32px 0; border-top: 1px solid var(--line); align-items: flex-start">
+<div class="m" style="flex: 0 0 40px; font-size: 13px; color: var(--fg3); padding-top: 4px">01</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="m" style="font-size: 12px; color: var(--fg3); letter-spacing: 0.05em; text-transform: uppercase">Applied AI · Call centres · 2025</div>
+<h3 style="margin: 0; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600">LLM-powered quality assurance</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--fg2); max-width: 560px">QA teams scored calls by listening and filling in forms by hand. A FastAPI and RAG pipeline now scores transcripts consistently, with reasons attached.</p>
+<div class="m" style="font-size: 12px; color: var(--fg3)">FastAPI · LangChain · OpenAI · RAG · PostgreSQL</div>
+</div>
+<div style="flex: 0 1 300px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 36px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; color: var(--acc)">4 min → 8 s</div>
+<div class="m" style="font-size: 12px; color: var(--fg3)">evaluation per call · 3× productivity</div>
+</div>
+</a>
+<a href="#" style="display: flex; flex-wrap: wrap; gap: 16px 40px; padding: 32px 0; border-top: 1px solid var(--line); align-items: flex-start">
+<div class="m" style="flex: 0 0 40px; font-size: 13px; color: var(--fg3); padding-top: 4px">02</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="m" style="font-size: 12px; color: var(--fg3); letter-spacing: 0.05em; text-transform: uppercase">Computer vision · Gujarat Motor Vehicle Dept · 2025</div>
+<h3 style="margin: 0; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600">Automated driving tests</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--fg2); max-width: 560px">Multi-camera RTSP streams and OpenCV pipelines track lanes, stop lines and rule violations, then score each test against the official parameters.</p>
+<div class="m" style="font-size: 12px; color: var(--fg3)">OpenCV · RTSP · FastAPI · PostgreSQL</div>
+</div>
+<div style="flex: 0 1 300px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 36px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; color: var(--acc)">Real-time</div>
+<div class="m" style="font-size: 12px; color: var(--fg3)">scoring · no manual intervention</div>
+</div>
+</a>
+<a href="#" style="display: flex; flex-wrap: wrap; gap: 16px 40px; padding: 32px 0; border-top: 1px solid var(--line); align-items: flex-start">
+<div class="m" style="flex: 0 0 40px; font-size: 13px; color: var(--fg3); padding-top: 4px">03</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="m" style="font-size: 12px; color: var(--fg3); letter-spacing: 0.05em; text-transform: uppercase">Backend · National Health Mission · 2025</div>
+<h3 style="margin: 0; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600">Backend for a digital health platform</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--fg2); max-width: 560px">REST APIs and MongoDB aggregation pipelines over large health datasets, tuned with indexing and caching to serve dashboards for health workers and administrators.</p>
+<div class="m" style="font-size: 12px; color: var(--fg3)">FastAPI · MongoDB · React</div>
+</div>
+<div style="flex: 0 1 300px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 36px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; color: var(--acc)">18 s → 400 ms</div>
+<div class="m" style="font-size: 12px; color: var(--fg3)">query latency · ~45× faster</div>
+</div>
+</a>
+<a href="#" style="display: flex; flex-wrap: wrap; gap: 16px 40px; padding: 32px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); align-items: flex-start">
+<div class="m" style="flex: 0 0 40px; font-size: 13px; color: var(--fg3); padding-top: 4px">04</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="m" style="font-size: 12px; color: var(--fg3); letter-spacing: 0.05em; text-transform: uppercase">Machine learning · Research · 2025</div>
+<h3 style="margin: 0; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600">Cough sound classification</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--fg2); max-width: 560px">Audio classification with transfer learning. [One line on the dataset and model.]</p>
+<div class="m" style="font-size: 12px; color: var(--fg3)">PyTorch · Transfer learning · [stack]</div>
+</div>
+<div style="flex: 0 1 300px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 36px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; color: var(--fg3)">[result]</div>
+<div class="m" style="font-size: 12px; color: var(--fg3)">[metric]</div>
+</div>
+</a>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="write-h" style="border-top: 1px solid var(--line)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="m" style="font-size: 13px; color: var(--acc)">03 / writing</div>
+<h2 id="write-h" style="margin: 0; font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 600">Writing &amp; thoughts</h2>
+</div>
+<a href="PostLight.dc.html" style="font-size: 15px; font-weight: 500; display: flex; align-items: center; gap: 6px; min-height: 44px">All posts <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div style="display: flex; flex-direction: column">
+<a href="PostLight.dc.html" style="display: flex; flex-wrap: wrap; gap: 12px 40px; padding: 28px 0; border-top: 1px solid var(--line)">
+<div class="m" style="flex: 0 0 120px; font-size: 13px; color: var(--fg3); padding-top: 6px">18 Dec 2025</div>
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 24px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 600">Build a key-value store in C++</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--fg2)">An in-memory store on std::unordered_map with std::variant keys and values, a custom hash, and a small CLI to put and get.</p>
+</div>
+<div class="m" style="flex: 0 1 220px; font-size: 12px; color: var(--fg3); display: flex; flex-wrap: wrap; gap: 6px 12px; padding-top: 6px"><span>#c++</span><span>#databases</span><span>#redis</span><span>· 4 min</span></div>
+</a>
+<a href="PostLight.dc.html" style="display: flex; flex-wrap: wrap; gap: 12px 40px; padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+<div class="m" style="flex: 0 0 120px; font-size: 13px; color: var(--fg3); padding-top: 6px">11 Jun 2025</div>
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 24px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 600">When booleans are not enough: state machines</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--fg2)">Why a pile of is_shipped and is_cancelled flags gets fragile, and how finite states with explicit transitions encode the business rules.</p>
+</div>
+<div class="m" style="flex: 0 1 220px; font-size: 12px; color: var(--fg3); display: flex; flex-wrap: wrap; gap: 6px 12px; padding-top: 6px"><span>#automata</span><span>#state-machines</span><span>· 3 min</span></div>
+</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span class="m" style="font-size: 12px; color: var(--fg3); margin-right: 8px">browse</span>
+<a href="#" style="padding: 10px 14px; border: 1px solid var(--line2); border-radius: 999px; font-size: 14px">Backend</a>
+<a href="#" style="padding: 10px 14px; border: 1px solid var(--line2); border-radius: 999px; font-size: 14px">System design</a>
+<a href="#" style="padding: 10px 14px; border: 1px solid var(--line2); border-radius: 999px; font-size: 14px">AI / ML</a>
+<a href="#" style="padding: 10px 14px; border: 1px solid var(--line2); border-radius: 999px; font-size: 14px">Programming</a>
+<a href="#" style="padding: 10px 14px; border: 1px solid var(--line2); border-radius: 999px; font-size: 14px">Experiments</a>
+<a href="#" style="padding: 10px 14px; border: 1px solid var(--line2); border-radius: 999px; font-size: 14px">Opinions</a>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="life-h" style="border-top: 1px solid var(--line)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 64px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 640px">
+<div class="m" style="font-size: 13px; color: var(--acc2)">04 / individual</div>
+<h2 id="life-h" style="margin: 0; font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 600">Beyond engineering</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--fg2)">Running, swimming, guitar and drums. Away from the keyboard I'm still learning in public, and the progress goes in the journal.</p>
+</div>
+<a href="JournalLight.dc.html" style="font-size: 15px; font-weight: 500; display: flex; align-items: center; gap: 6px; min-height: 44px">Open the journal <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 250px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 2px solid var(--acc2)">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--acc2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg>
+<h3 style="margin: 0; font-size: 22px; letter-spacing: -0.02em; font-weight: 600">Running</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--fg2)">Building endurance, one run at a time.</p>
+<dl class="m" style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 12px"><dt style="color: var(--fg3)">this month</dt><dd style="margin: 0">[— km]</dd><dt style="color: var(--fg3)">next</dt><dd style="margin: 0">[race · date]</dd></dl>
+</div>
+<div style="flex: 1 1 250px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 2px solid var(--acc2)">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--acc2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M2 16c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"></path></svg>
+<h3 style="margin: 0; font-size: 22px; letter-spacing: -0.02em; font-weight: 600">Swimming</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--fg2)">Learning to swim, and logging the progress.</p>
+<dl class="m" style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 12px"><dt style="color: var(--fg3)">sessions</dt><dd style="margin: 0">[—]</dd><dt style="color: var(--fg3)">longest</dt><dd style="margin: 0">[— m]</dd></dl>
+</div>
+<div style="flex: 1 1 250px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 2px solid var(--acc2)">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--acc2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>
+<h3 style="margin: 0; font-size: 22px; letter-spacing: -0.02em; font-weight: 600">Guitar</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--fg2)">Chords, songs and exploring music.</p>
+<dl class="m" style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 12px"><dt style="color: var(--fg3)">learning</dt><dd style="margin: 0">[song]</dd><dt style="color: var(--fg3)">since</dt><dd style="margin: 0">[year]</dd></dl>
+</div>
+<div style="flex: 1 1 250px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 2px solid var(--acc2)">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--acc2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="9" rx="8" ry="3"></ellipse><path d="M4 9v7c0 1.7 3.6 3 8 3s8-1.3 8-3V9M4 3l6 5M20 3l-6 5"></path></svg>
+<h3 style="margin: 0; font-size: 22px; letter-spacing: -0.02em; font-weight: 600">Drums</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--fg2)">Rudiments, grooves and keeping time.</p>
+<dl class="m" style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 12px"><dt style="color: var(--fg3)">groove</dt><dd style="margin: 0">[name]</dd><dt style="color: var(--fg3)">tempo</dt><dd style="margin: 0">[— bpm]</dd></dl>
+</div>
+</div>
+</div>
+</section>
+
+<section id="now" aria-labelledby="now-h" style="border-top: 1px solid var(--line)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 64px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="m" style="font-size: 13px; color: var(--fg2)">05 / explorer</div>
+<h2 id="now-h" style="margin: 0; font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 600">Currently exploring</h2>
+<div class="m" style="font-size: 12px; color: var(--fg3)">updated [date] · one file: content/now.md</div>
+</div>
+<dl style="margin: 0; display: flex; flex-direction: column">
+<div style="display: flex; gap: 24px; padding: 16px 0; border-top: 1px solid var(--line)"><dt class="m" style="flex: 0 0 110px; font-size: 13px; color: var(--acc)">building</dt><dd style="margin: 0; font-size: 16px">[current side project]</dd></div>
+<div style="display: flex; gap: 24px; padding: 16px 0; border-top: 1px solid var(--line)"><dt class="m" style="flex: 0 0 110px; font-size: 13px; color: var(--acc)">studying</dt><dd style="margin: 0; font-size: 16px">[engineering topic]</dd></div>
+<div style="display: flex; gap: 24px; padding: 16px 0; border-top: 1px solid var(--line)"><dt class="m" style="flex: 0 0 110px; font-size: 13px; color: var(--acc)">trying</dt><dd style="margin: 0; font-size: 16px">[tech you're experimenting with]</dd></div>
+<div style="display: flex; gap: 24px; padding: 16px 0; border-top: 1px solid var(--line)"><dt class="m" style="flex: 0 0 110px; font-size: 13px; color: var(--acc2)">training</dt><dd style="margin: 0; font-size: 16px">[fitness goal]</dd></div>
+<div style="display: flex; gap: 24px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)"><dt class="m" style="flex: 0 0 110px; font-size: 13px; color: var(--acc2)">practising</dt><dd style="margin: 0; font-size: 16px">[guitar / drum skill]</dd></div>
+</dl>
+</div>
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="m" style="font-size: 13px; color: var(--fg2)">06 / log</div>
+<h2 style="margin: 0; font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 600">Recent updates</h2>
+<div class="m" style="font-size: 12px; color: var(--fg3)">work, writing and life, newest first</div>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0 0 0 20px; border-left: 1px solid var(--line2); display: flex; flex-direction: column; gap: 28px">
+<li style="position: relative; display: flex; flex-direction: column; gap: 4px"><span style="position: absolute; left: -26px; top: 5px; width: 11px; height: 11px; border-radius: 50%; background: var(--acc2)"></span><span class="m" style="font-size: 12px; color: var(--fg3)">[date] · running</span><span style="font-size: 17px">[A running milestone]</span></li>
+<li style="position: relative; display: flex; flex-direction: column; gap: 4px"><span style="position: absolute; left: -26px; top: 5px; width: 11px; height: 11px; border-radius: 50%; background: var(--acc2)"></span><span class="m" style="font-size: 12px; color: var(--fg3)">[date] · music</span><span style="font-size: 17px">[Something new on drums or guitar]</span></li>
+<li style="position: relative; display: flex; flex-direction: column; gap: 4px"><span style="position: absolute; left: -26px; top: 5px; width: 11px; height: 11px; border-radius: 50%; background: var(--acc)"></span><span class="m" style="font-size: 12px; color: var(--fg3)">18 Dec 2025 · writing</span><a href="PostLight.dc.html" style="font-size: 17px">Published “Build a key-value store in C++”</a></li>
+<li style="position: relative; display: flex; flex-direction: column; gap: 4px"><span style="position: absolute; left: -26px; top: 5px; width: 11px; height: 11px; border-radius: 50%; background: var(--acc)"></span><span class="m" style="font-size: 12px; color: var(--fg3)">11 Jun 2025 · writing</span><a href="PostLight.dc.html" style="font-size: 17px">Published “When booleans are not enough”</a></li>
+<li style="position: relative; display: flex; flex-direction: column; gap: 4px"><span style="position: absolute; left: -26px; top: 5px; width: 11px; height: 11px; border-radius: 50%; background: var(--acc)"></span><span class="m" style="font-size: 12px; color: var(--fg3)">15 Apr 2025 · work</span><a href="ProjectLight.dc.html" style="font-size: 17px">Case study: LLM-powered quality assurance</a></li>
+</ol>
+</div>
+</div>
+</section>
+</main>
+
+<footer style="border-top: 1px solid var(--line); background: var(--bg2)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px clamp(20px, 4vw, 48px) 40px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 560px; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 600">Working on a backend or applied-AI problem? Let's talk.</h2>
+<a class="m" href="mailto:iamyashvardhan6@gmail.com" style="font-size: 16px; color: var(--acc); min-height: 44px; display: flex; align-items: center">iamyashvardhan6@gmail.com</a>
+</div>
+<nav aria-label="Elsewhere" style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 15px">
+<a href="https://github.com/yashvardhan-verma/" style="min-height: 44px; display: flex; align-items: center">GitHub</a>
+<a href="https://www.linkedin.com/in/yashvardhan-60b3a5184/" style="min-height: 44px; display: flex; align-items: center">LinkedIn</a>
+<a href="https://twitter.com/yashvrdhnx" style="min-height: 44px; display: flex; align-items: center">X / Twitter</a>
+<a href="#" style="min-height: 44px; display: flex; align-items: center">RSS</a>
+</nav>
+</div>
+<div class="m" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; color: var(--fg3)">
+<span>© 2026 Yashvardhan · Noida, India</span>
+<span>built with [stack] · last deploy [date]</span>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"light"},"haptics":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":5000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: 'root', theme: null, haptics: null };
+  }
+  renderVals() {
+    const theme = this.state.theme || this.props.theme || 'light';
+    const hap = this.state.haptics ?? (this.props.haptics ?? true);
+    const ui = {
+      themeClass: theme === 'light' ? 't-light' : 't-dark',
+      isDark: theme !== 'light',
+      isLight: theme === 'light',
+      themeLabel: theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme',
+      toggleTheme: () => this.setState({ theme: theme === 'light' ? 'dark' : 'light' }),
+      hapticsOn: hap,
+      hapticsOff: !hap,
+      hapticsPressed: hap ? 'true' : 'false',
+      hapticsLabel: hap ? 'Haptic feedback on, tap to turn off' : 'Haptic feedback off, tap to turn on',
+      hapticsStyle: hap ? 'color: var(--acc)' : 'color: var(--fg3)',
+      toggleHaptics: () => this.setState({ haptics: !hap })
+    };
+    const colors = { root: 'var(--fg3)', eng: 'var(--acc)', exp: 'var(--fg2)', life: 'var(--acc2)' };
+    const data = [
+      { id: 'root', name: 'GET /yashvardhan', kind: 'root', l: 0, w: 100, title: 'Yashvardhan', body: 'Software engineer in Noida, India. Backend engineering and applied AI, plus running, swimming, guitar and drums. Pick a span to see how it breaks down.' },
+      { id: 'backend', name: 'engineer.backend', kind: 'eng', l: 2, w: 66, title: 'Backend & distributed systems', body: 'APIs, databases and services built for scale and latency: FastAPI, Django, Node.js, PostgreSQL, MongoDB.' },
+      { id: 'ai', name: 'engineer.applied_ai', kind: 'eng', l: 18, w: 58, title: 'Applied AI', body: 'LLMs, RAG and computer vision in production: call-quality scoring and camera-based driving tests.' },
+      { id: 'infra', name: 'engineer.infra', kind: 'eng', l: 30, w: 50, title: 'Cloud & infrastructure', body: 'AWS, Azure, Docker, Nginx and Linux. Making slow or manual systems fast and automated.' },
+      { id: 'learn', name: 'explorer.learning', kind: 'exp', l: 6, w: 92, title: 'Learning by building', body: 'A key-value store in C++, state machines, audio classification, and a master’s thesis on graph language models.' },
+      { id: 'run', name: 'life.running', kind: 'life', l: 50, w: 36, title: 'Running', body: 'Building endurance. Milestones and training notes go in the journal.' },
+      { id: 'swim', name: 'life.swimming', kind: 'life', l: 62, w: 22, title: 'Swimming', body: 'Learning to swim, logged session by session.' },
+      { id: 'music', name: 'life.music', kind: 'life', l: 56, w: 42, title: 'Music', body: 'Playing guitar and drums, and exploring music in general.' }
+    ];
+    const spans = data.map((s) => {
+      const on = s.id === this.state.sel;
+      return {
+        ...s,
+        pressed: on ? 'true' : 'false',
+        rowStyle: on ? 'background: var(--bg3)' : 'background: transparent',
+        labelStyle: 'color: ' + (on ? colors[s.kind] : 'var(--fg2)'),
+        barStyle: 'left: ' + s.l + '%; width: ' + s.w + '%; background: ' + colors[s.kind] + '; opacity: ' + (on || this.state.sel === 'root' ? 1 : 0.45),
+        pick: () => this.setState({ sel: s.id })
+      };
+    });
+    const cur = data.find((s) => s.id === this.state.sel) || data[0];
+    return {
+      ...ui,
+      spans,
+      sel: { name: cur.name, title: cur.title, body: cur.body, labelStyle: 'color: ' + colors[cur.kind] }
+    };
+  }
+}
+</script>
+</body>
+</html>

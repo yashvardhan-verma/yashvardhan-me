@@ -1,2 +1,14 @@
-public/
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# local tooling
 .superpowers/
+.env
+.env.*
+
+# handover bundle (already extracted to design/)
+yashvardhan-design-handover.zip

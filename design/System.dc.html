@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design system — yashvardhan.me</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
+<style>
+body{margin:0}
+.m{font-family:'JetBrains Mono',ui-monospace,monospace}
+.s{font-family:'Newsreader',Georgia,serif}
+a{color:#ECEAE4;text-decoration:none}a:hover{color:#FF6A3D}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1900px; box-sizing: border-box; padding: 80px; background: #0B0C0E; color: #ECEAE4; font-family: 'Inter Tight', system-ui, sans-serif; display: flex; flex-direction: column; gap: 64px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div class="m" style="font-size: 13px; color: #FF6A3D">system / v1</div>
+<h1 style="margin: 0; font-size: 56px; letter-spacing: -0.035em; font-weight: 600; line-height: 1">System trace</h1>
+</div>
+<p style="margin: 0; max-width: 520px; font-size: 16px; line-height: 1.6; color: #A6AAB1">Two accents carry the site's two sides: orange for engineering, blue for life. Mono marks metadata, never body text. Serif is for reading.</p>
+</div>
+
+<div style="display: flex; gap: 64px">
+<div style="flex: 1 1 0; display: flex; flex-direction: column; gap: 28px">
+<div class="m" style="font-size: 12px; color: #868B94; padding-bottom: 12px; border-bottom: 1px solid #24272D">color · dark (default)</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 10px; background: #0B0C0E; border: 1px solid #363A42"></div><div class="m" style="font-size: 11px; color: #A6AAB1">--bg #0B0C0E</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 10px; background: #131519; border: 1px solid #363A42"></div><div class="m" style="font-size: 11px; color: #A6AAB1">--bg2 #131519</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 10px; background: #24272D"></div><div class="m" style="font-size: 11px; color: #A6AAB1">--line #24272D</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 10px; background: #ECEAE4"></div><div class="m" style="font-size: 11px; color: #A6AAB1">--fg #ECEAE4</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 10px; background: #A6AAB1"></div><div class="m" style="font-size: 11px; color: #A6AAB1">--fg2 #A6AAB1</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 10px; background: #868B94"></div><div class="m" style="font-size: 11px; color: #A6AAB1">--fg3 #868B94</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 10px; background: #FF6A3D"></div><div class="m" style="font-size: 11px; color: #A6AAB1">--acc #FF6A3D</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 10px; background: #6EA8FF"></div><div class="m" style="font-size: 11px; color: #A6AAB1">--acc2 #6EA8FF</div></div>
+</div>
+<div class="m" style="font-size: 12px; color: #868B94; padding: 12px 0; border-bottom: 1px solid #24272D">color · light</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 10px; background: #F4F2ED"></div><div class="m" style="font-size: 11px; color: #A6AAB1">--bg #F4F2ED</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 10px; background: #131416; border: 1px solid #363A42"></div><div class="m" style="font-size: 11px; color: #A6AAB1">--fg #131416</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 10px; background: #C2410C"></div><div class="m" style="font-size: 11px; color: #A6AAB1">--acc #C2410C</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 10px; background: #1F5FCC"></div><div class="m" style="font-size: 11px; color: #A6AAB1">--acc2 #1F5FCC</div></div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #868B94">Every text pair passes WCAG AA (4.5:1) in both themes. No gradients, glows or glass.</p>
+</div>
+
+<div style="flex: 1 1 0; display: flex; flex-direction: column; gap: 24px">
+<div class="m" style="font-size: 12px; color: #868B94; padding-bottom: 12px; border-bottom: 1px solid #24272D">type</div>
+<div style="display: flex; align-items: baseline; gap: 24px"><span class="m" style="flex: 0 0 120px; font-size: 11px; color: #868B94">display 72/1.02</span><span style="font-size: 56px; font-weight: 600; letter-spacing: -0.035em; line-height: 1">Inter Tight</span></div>
+<div style="display: flex; align-items: baseline; gap: 24px"><span class="m" style="flex: 0 0 120px; font-size: 11px; color: #868B94">h2 40/1.1</span><span style="font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1">Selected work</span></div>
+<div style="display: flex; align-items: baseline; gap: 24px"><span class="m" style="flex: 0 0 120px; font-size: 11px; color: #868B94">h3 24–28</span><span style="font-size: 26px; font-weight: 600; letter-spacing: -0.02em">Backend for a health platform</span></div>
+<div style="display: flex; align-items: baseline; gap: 24px"><span class="m" style="flex: 0 0 120px; font-size: 11px; color: #868B94">ui 16–19/1.6</span><span style="font-size: 17px; line-height: 1.6; color: #A6AAB1">Services that stay fast under load.</span></div>
+<div style="display: flex; align-items: baseline; gap: 24px"><span class="m" style="flex: 0 0 120px; font-size: 11px; color: #868B94">read 21/1.7</span><span class="s" style="font-size: 21px; line-height: 1.7">Newsreader carries long-form posts and the journal.</span></div>
+<div style="display: flex; align-items: baseline; gap: 24px"><span class="m" style="flex: 0 0 120px; font-size: 11px; color: #868B94">meta 12–13</span><span class="m" style="font-size: 13px; color: #A6AAB1">JetBrains Mono · 18 Dec 2025 · #databases</span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 28px">
+<div class="m" style="font-size: 12px; color: #868B94; padding-bottom: 12px; border-bottom: 1px solid #24272D">components</div>
+<div style="display: flex; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 0; display: flex; flex-direction: column; gap: 16px">
+<div class="m" style="font-size: 11px; color: #868B94">section marker</div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="m" style="font-size: 13px; color: #FF6A3D">02 / work</span><span style="font-size: 32px; font-weight: 600; letter-spacing: -0.03em">Section title</span></div>
+<div class="m" style="font-size: 11px; color: #868B94; padding-top: 16px">chips &amp; tags</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="padding: 10px 14px; border-radius: 999px; font-size: 14px; background: #ECEAE4; color: #0B0C0E">All</span><span style="padding: 10px 14px; border: 1px solid #363A42; border-radius: 999px; font-size: 14px">System design</span><span class="m" style="padding: 6px 10px; border: 1px solid #363A42; border-radius: 6px; font-size: 12px; color: #A6AAB1">LLMs &amp; RAG</span><span class="m" style="padding: 4px 8px; border-radius: 5px; font-size: 11px; background: rgba(110,168,255,.12); color: #6EA8FF; text-transform: uppercase; letter-spacing: .06em">running</span></div>
+</div>
+<div style="flex: 1 1 0; display: flex; flex-direction: column; gap: 16px">
+<div class="m" style="font-size: 11px; color: #868B94">metric</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; color: #FF6A3D">18 s → 400 ms</span><span class="m" style="font-size: 12px; color: #868B94">query latency · ~45× faster</span></div>
+<div class="m" style="font-size: 11px; color: #868B94; padding-top: 16px">trace span (hero)</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #1B1E23; border-radius: 8px"><span class="m" style="flex: 0 0 150px; font-size: 12px; color: #FF6A3D">engineer.backend</span><span style="flex: 1 1 auto; position: relative; height: 12px; background: #24272D; border-radius: 3px"><span style="position: absolute; left: 2%; width: 66%; top: 0; height: 12px; border-radius: 3px; background: #FF6A3D"></span></span></div>
+</div>
+<div style="flex: 1 1 0; display: flex; flex-direction: column; gap: 16px">
+<div class="m" style="font-size: 11px; color: #868B94">list row (work, writing, journal)</div>
+<div style="display: flex; gap: 24px; padding: 20px 0; border-top: 1px solid #24272D; border-bottom: 1px solid #24272D"><span class="m" style="flex: 0 0 96px; font-size: 12px; color: #868B94; padding-top: 4px">11 Jun 2025</span><span style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">When booleans are not enough</span><span class="m" style="font-size: 12px; color: #868B94">#automata · 3 min</span></span></div>
+<div class="m" style="font-size: 11px; color: #868B94; padding-top: 16px">callout</div>
+<div style="padding: 16px 20px; background: rgba(255,106,61,.12); border-radius: 12px; font-size: 15px; line-height: 1.5">Notes, warnings, further reading.</div>
+<div class="m" style="font-size: 11px; color: #868B94; padding-top: 16px">figure · photo + caption (Medium-style)</div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><div role="img" aria-label="Photo placeholder" style="aspect-ratio: 2 / 1; border-radius: 12px; background: #1B1E23; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#868B94" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-9 9"></path></svg></div><figcaption class="s" style="font-size: 15px; font-style: italic; color: #868B94; text-align: center">Caption sits under the photo, centred, before the text continues.</figcaption></figure>
+<div class="m" style="font-size: 11px; color: #868B94; padding-top: 16px">header controls</div>
+<div style="display: flex; gap: 8px"><span style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid #24272D; border-radius: 10px; background: #131519; color: #FF6A3D"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="18" rx="2"></rect><path d="M4.5 8v8M19.5 8v8M1.5 10.5v3M22.5 10.5v3"></path></svg></span><span style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid #24272D; border-radius: 10px; background: #131519; color: #868B94"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="18" rx="2"></rect><path d="M3 3l18 18"></path></svg></span><span class="m" style="font-size: 12px; color: #868B94; align-self: center; padding-left: 8px">haptics on · off</span></div>
+</div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; padding-top: 28px; border-top: 1px solid #24272D">
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="m" style="font-size: 12px; color: #FF6A3D">rows, not cards</span><span style="font-size: 15px; line-height: 1.55; color: #A6AAB1">Lists use hairline rows. Cards only where a thing is a self-contained object.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="m" style="font-size: 12px; color: #FF6A3D">1200 max, 96 rhythm</span><span style="font-size: 15px; line-height: 1.55; color: #A6AAB1">Content max 1200px; sections 96px apart; 8px spacing grid.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="m" style="font-size: 12px; color: #FF6A3D">motion ≤ 200ms</span><span style="font-size: 15px; line-height: 1.55; color: #A6AAB1">Fades and color shifts only; respects prefers-reduced-motion.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="m" style="font-size: 12px; color: #FF6A3D">one terminal moment</span><span style="font-size: 15px; line-height: 1.55; color: #A6AAB1">The hero trace is the only "techy" set piece. Everything else is editorial.</span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

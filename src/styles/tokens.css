@@ -1,0 +1,52 @@
+/* Design tokens — docs/HANDOVER.md "Design tokens". Change values here only.
+   Theme is a class on <html>: .t-dark (default) or .t-light. */
+
+:root {
+  --font-sans: 'Inter Tight Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-serif: 'Newsreader Variable', Georgia, serif;
+
+  --max: 1200px;
+  --read: 720px;
+  --wide: 1040px;
+  --pad: clamp(20px, 4vw, 48px);
+  --section: 96px;
+
+  --r-tag: 6px;
+  --r-btn: 10px;
+  --r-panel: 14px;
+
+  --ease: 150ms ease;
+}
+
+.t-dark {
+  color-scheme: dark;
+  --bg: #0b0c0e;
+  --bg2: #131519;
+  --bg3: #1b1e23;
+  --line: #24272d;
+  --line2: #363a42;
+  --fg: #eceae4;
+  --fg2: #a6aab1;
+  --fg3: #868b94;
+  --acc: #ff6a3d;
+  --acc2: #6ea8ff;
+  --accbg: rgba(255, 106, 61, 0.12);
+  --acc2bg: rgba(110, 168, 255, 0.12);
+}
+
+.t-light {
+  color-scheme: light;
+  --bg: #f4f2ed;
+  --bg2: #ece9e2;
+  --bg3: #e3dfd6;
+  --line: #dad5cb;
+  --line2: #c6c0b4;
+  --fg: #131416;
+  --fg2: #45484e;
+  --fg3: #5c6067;
+  --acc: #c2410c;
+  --acc2: #1f5fcc;
+  --accbg: rgba(194, 65, 12, 0.1);
+  --acc2bg: rgba(31, 95, 204, 0.1);
+}

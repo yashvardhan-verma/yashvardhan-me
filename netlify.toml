@@ -1,20 +1,57 @@
 [build]
-# This assumes that the Zola site is in a docs folder. If it isn't, you don't need
-# to have a `base` variable but you do need the `publish` and `command` variables.
-base    = "/"
-publish = "/public"
-command = """
-zola build
-"""
+command = "npm run build"   # astro build && pagefind --site dist
+publish = "dist"
 
 [build.environment]
-# Set the version name that you want to use and Netlify will automatically use it.
-ZOLA_VERSION = "0.18.0"
+NODE_VERSION = "24"
 
-# The magic for deploying previews of branches.
-# We need to override the base url with whatever url Netlify assigns to our
-# preview site.  We do this using the Netlify environment variable
-# `$DEPLOY_PRIME_URL`.
+# Deploy previews: Astro reads `site` from astro.config.mjs; canonical URLs stay on yashvardhan.me.
 
-[context.deploy-preview]
-command = "zola build --base-url $DEPLOY_PRIME_URL"
+# ---------- 301s from the old Zola URLs ----------
+[[redirects]]
+from = "/home"
+to = "/"
+status = 301
+
+[[redirects]]
+from = "/projects"
+to = "/work/"
+status = 301
+
+[[redirects]]
+from = "/projects/*"
+to = "/work/:splat"
+status = 301
+
+[[redirects]]
+from = "/posts"
+to = "/writing/"
+status = 301
+
+[[redirects]]
+from = "/posts/*"
+to = "/writing/:splat"
+status = 301
+
+# Coding-interview notes moved into Writing (category: Programming).
+[[redirects]]
+from = "/ctci"
+to = "/writing/"
+status = 301
+
+[[redirects]]
+from = "/ctci/*"
+to = "/writing/:splat"
+status = 301
+
+# Old Zola tag pages
+[[redirects]]
+from = "/tags/*"
+to = "/writing/tags/:splat"
+status = 301
+
+# Old Zola feed
+[[redirects]]
+from = "/atom.xml"
+to = "/rss.xml"
+status = 301

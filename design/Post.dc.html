@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Post — When booleans are not enough</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
+<style>
+body{margin:0}
+.t-dark{--bg:#0B0C0E;--bg2:#131519;--bg3:#1B1E23;--line:#24272D;--line2:#363A42;--fg:#ECEAE4;--fg2:#A6AAB1;--fg3:#868B94;--acc:#FF6A3D;--acc2:#6EA8FF;--accbg:rgba(255,106,61,.12);--acc2bg:rgba(110,168,255,.12)}
+.t-light{--bg:#F4F2ED;--bg2:#ECE9E2;--bg3:#E3DFD6;--line:#DAD5CB;--line2:#C6C0B4;--fg:#131416;--fg2:#45484E;--fg3:#5C6067;--acc:#C2410C;--acc2:#1F5FCC;--accbg:rgba(194,65,12,.1);--acc2bg:rgba(31,95,204,.1)}
+.m{font-family:'JetBrains Mono',ui-monospace,monospace}
+.s{font-family:'Newsreader',Georgia,serif}
+a{color:var(--fg);text-decoration:none}a:hover{color:var(--acc)}
+.nl{color:var(--fg2)}.nl:hover{color:var(--fg)}
+.prose a{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px}
+.k{color:var(--acc)}.str{color:var(--acc2)}.c{color:var(--fg3)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="background: var(--bg); color: var(--fg); font-family: 'Inter Tight', system-ui, sans-serif; min-height: 100vh">
+
+<div aria-hidden="true" style="height: 3px; background: var(--line)"><div style="height: 3px; width: 38%; background: var(--acc)"></div></div>
+
+<header style="border-bottom: 1px solid var(--line)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px clamp(20px, 4vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px">
+<span class="m" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--acc); border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--acc)">yv</span>
+<span style="font-size: 16px; font-weight: 600">yashvardhan</span>
+</a>
+<nav aria-label="Primary" style="display: flex; gap: 4px; flex-wrap: wrap">
+<a class="nl" href="Project.dc.html" style="padding: 12px; font-size: 15px">Work</a>
+<a href="Post.dc.html" aria-current="page" style="padding: 12px; font-size: 15px; color: var(--fg); box-shadow: inset 0 -2px 0 var(--acc)">Writing</a>
+<a class="nl" href="Journal.dc.html" style="padding: 12px; font-size: 15px">Journal</a>
+<a class="nl" href="Main.dc.html#now" style="padding: 12px; font-size: 15px">Now</a>
+<a class="nl" href="About.dc.html" style="padding: 12px; font-size: 15px">About</a>
+</nav>
+<div style="display: flex; gap: 8px; align-items: center">
+<button type="button" data-haptics-toggle="" onClick="{{ toggleHaptics }}" aria-pressed="{{ hapticsPressed }}" aria-label="{{ hapticsLabel }}" title="{{ hapticsLabel }}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; {{ hapticsStyle }}">
+<sc-if value="{{ hapticsOn }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="18" rx="2"></rect><path d="M4.5 8v8M19.5 8v8M1.5 10.5v3M22.5 10.5v3"></path></svg></sc-if>
+<sc-if value="{{ hapticsOff }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="18" rx="2"></rect><path d="M3 3l18 18"></path></svg></sc-if>
+</button>
+<button type="button" data-theme-toggle="" onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--bg2); color: var(--fg2); border: 1px solid var(--line); border-radius: 10px">
+<sc-if value="{{ isDark }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if>
+<sc-if value="{{ isLight }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></sc-if>
+</button>
+</div>
+</div>
+</header>
+
+<main>
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px clamp(20px, 4vw, 48px) 48px; display: flex; flex-wrap: wrap; gap: 32px 72px">
+<div style="flex: 1 1 200px"></div>
+<div style="flex: 999 1 640px; min-width: 0; max-width: 720px; display: flex; flex-direction: column; gap: 24px">
+<div class="m" style="font-size: 13px; color: var(--fg3); display: flex; gap: 12px; flex-wrap: wrap"><a href="#" style="color: var(--acc)">Programming</a><span>·</span><span>11 Jun 2025</span><span>·</span><span>3 min read</span></div>
+<h1 style="margin: 0; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 600">When booleans are not enough: state machines</h1>
+<p class="s" style="margin: 0; font-size: 24px; line-height: 1.5; color: var(--fg2); font-style: italic">Tracking an order with a growing set of flags works until it doesn't. A small, explicit model of states and transitions holds up better.</p>
+</div>
+</div>
+
+<figure style="max-width: 1040px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px) 64px; display: flex; flex-direction: column; gap: 14px">
+<div role="img" aria-label="Cover photo" style="aspect-ratio: 2 / 1; border-radius: 14px; background: var(--bg3); display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--fg3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-9 9"></path></svg><span class="m" style="font-size: 12px; color: var(--fg3)">[cover photo · 2400×1200]</span></div>
+<figcaption class="s" style="font-size: 16px; line-height: 1.5; color: var(--fg3); text-align: center; font-style: italic">[Caption: what the photo shows, and credit if it isn’t yours]</figcaption>
+</figure>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px) 96px; display: flex; flex-wrap: wrap; gap: 48px 72px">
+<aside style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div class="m" style="font-size: 12px; color: var(--fg3); padding-bottom: 6px">contents</div>
+<a class="nl" href="#" style="padding: 6px 0; font-size: 14px">The flag problem</a>
+<a href="#" style="padding: 6px 0; font-size: 14px; color: var(--acc)">States and transitions</a>
+<a class="nl" href="#" style="padding: 6px 0; font-size: 14px">In code</a>
+<a class="nl" href="#" style="padding: 6px 0; font-size: 14px">Takeaways</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div class="m" style="font-size: 12px; color: var(--fg3)">tags</div>
+<div class="m" style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px"><a href="#" style="padding: 6px 10px; border: 1px solid var(--line2); border-radius: 6px">#automata</a><a href="#" style="padding: 6px 10px; border: 1px solid var(--line2); border-radius: 6px">#state-machines</a></div>
+</div>
+</aside>
+
+<article class="prose" style="flex: 999 1 640px; min-width: 0; max-width: 720px; display: flex; flex-direction: column; gap: 28px">
+<p class="s" style="margin: 0; font-size: 21px; line-height: 1.7">[Layout sample: your existing post body drops in here.] It starts with an order that needs to know whether it is pending, shipped or cancelled. The quick fix is a boolean for each, and every new requirement adds another.</p>
+<p class="s" style="margin: 0; font-size: 21px; line-height: 1.7">Soon the combinations outnumber the states that make sense. Nothing stops an order from being shipped <em>and</em> cancelled, and every check has to defend against it.</p>
+<figure style="margin: 8px 0; display: flex; flex-direction: column; gap: 14px">
+<div role="img" aria-label="Inline photo" style="aspect-ratio: 16 / 9; border-radius: 14px; background: var(--bg3); display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--fg3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-9 9"></path></svg><span class="m" style="font-size: 12px; color: var(--fg3)">[inline photo or diagram]</span></div>
+<figcaption class="s" style="font-size: 16px; line-height: 1.5; color: var(--fg3); text-align: center; font-style: italic">[Caption under the image, then the text carries on]</figcaption>
+</figure>
+<h2 style="margin: 16px 0 0; font-size: 28px; letter-spacing: -0.02em; font-weight: 600">States and transitions</h2>
+<p class="s" style="margin: 0; font-size: 21px; line-height: 1.7">A state machine replaces the flags with one field and a finite set of values. The allowed moves between them are written down once, so the business rules live in one place.</p>
+
+<figure style="margin: 8px 0; display: flex; flex-direction: column; gap: 10px">
+<div style="background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; overflow: hidden">
+<div class="m" style="display: flex; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--fg3)"><span>order_state.py</span><span>python</span></div>
+<pre class="m" style="margin: 0; padding: 20px; font-size: 14px; line-height: 1.7; overflow-x: auto; color: var(--fg)"><span class="k">from</span> enum <span class="k">import</span> Enum
+
+<span class="k">class</span> State(Enum):
+    PENDING = <span class="str">"pending"</span>
+    SHIPPED = <span class="str">"shipped"</span>
+    DELIVERED = <span class="str">"delivered"</span>
+    CANCELLED = <span class="str">"cancelled"</span>
+
+<span class="c"># the only legal moves, in one place</span>
+TRANSITIONS = {
+    State.PENDING: {State.SHIPPED, State.CANCELLED},
+    State.SHIPPED: {State.DELIVERED},
+}</pre>
+</div>
+<figcaption class="m" style="font-size: 12px; color: var(--fg3)">Code blocks: filename bar, language tag, copy button on hover, highlighting at build time.</figcaption>
+</figure>
+
+<blockquote style="margin: 0; padding: 4px 0 4px 24px; border-left: 2px solid var(--acc)"><p class="s" style="margin: 0; font-size: 24px; line-height: 1.5; font-style: italic">[A pull quote: one line from the post worth stopping on.]</p></blockquote>
+
+<p class="s" style="margin: 0; font-size: 21px; line-height: 1.7">Adding a state becomes a change to the table rather than a hunt through every if-statement. Inline code like <code class="m" style="font-size: 16px; padding: 2px 6px; background: var(--bg3); border-radius: 4px">TRANSITIONS</code> stays readable inside the serif body.</p>
+
+<aside style="padding: 20px 24px; background: var(--accbg); border-radius: 12px; display: flex; flex-direction: column; gap: 6px"><div class="m" style="font-size: 12px; color: var(--acc)">note</div><p style="margin: 0; font-size: 16px; line-height: 1.6">Callouts for asides, warnings and "further reading" links.</p></aside>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding-top: 32px; border-top: 1px solid var(--line)">
+<div class="m" style="font-size: 13px; color: var(--fg3)">Thoughts? Reply by <a href="mailto:iamyashvardhan6@gmail.com" style="color: var(--acc)">email</a></div>
+<div class="m" style="display: flex; gap: 16px; font-size: 13px"><a href="#">Copy link</a><a href="#">Share on X</a></div>
+</div>
+</article>
+</div>
+
+<section aria-labelledby="more-h" style="border-top: 1px solid var(--line); background: var(--bg2)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end">
+<h2 id="more-h" style="margin: 0; font-size: 32px; letter-spacing: -0.025em; font-weight: 600">More writing</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="#" style="padding: 10px 14px; border-radius: 999px; font-size: 14px; background: var(--fg); color: var(--bg)">All</a>
+<a href="#" style="padding: 10px 14px; border: 1px solid var(--line2); border-radius: 999px; font-size: 14px">Backend</a>
+<a href="#" style="padding: 10px 14px; border: 1px solid var(--line2); border-radius: 999px; font-size: 14px">System design</a>
+<a href="#" style="padding: 10px 14px; border: 1px solid var(--line2); border-radius: 999px; font-size: 14px">AI / ML</a>
+<a href="#" style="padding: 10px 14px; border: 1px solid var(--line2); border-radius: 999px; font-size: 14px">Programming</a>
+<a href="#" style="padding: 10px 14px; border: 1px solid var(--line2); border-radius: 999px; font-size: 14px">Opinions</a>
+</div>
+</div>
+<div style="display: flex; flex-direction: column">
+<a href="#" style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 24px 0; border-top: 1px solid var(--line)">
+<span class="m" style="flex: 0 0 120px; font-size: 13px; color: var(--fg3); padding-top: 4px">18 Dec 2025</span>
+<span style="flex: 1 1 420px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Build a key-value store in C++</span>
+<span class="m" style="flex: 0 1 220px; font-size: 12px; color: var(--fg3); padding-top: 6px">#c++ #databases · 4 min</span>
+</a>
+<a href="#" style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+<span class="m" style="flex: 0 0 120px; font-size: 13px; color: var(--fg3); padding-top: 4px">[next post]</span>
+<span style="flex: 1 1 420px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; color: var(--fg3)">[Your next system-design or AI post]</span>
+<span class="m" style="flex: 0 1 220px; font-size: 12px; color: var(--fg3); padding-top: 6px">[tags]</span>
+</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer style="border-top: 1px solid var(--line)">
+<div class="m" style="max-width: 1200px; margin: 0 auto; padding: 32px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--fg3)">
+<span>© 2026 Yashvardhan · Noida, India</span>
+<a href="#" style="color: var(--acc)">RSS feed</a>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"haptics":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: null, haptics: null };
+  }
+  renderVals() {
+    const theme = this.state.theme || this.props.theme || 'dark';
+    const hap = this.state.haptics ?? (this.props.haptics ?? true);
+    const ui = {
+      themeClass: theme === 'light' ? 't-light' : 't-dark',
+      isDark: theme !== 'light',
+      isLight: theme === 'light',
+      themeLabel: theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme',
+      toggleTheme: () => this.setState({ theme: theme === 'light' ? 'dark' : 'light' }),
+      hapticsOn: hap,
+      hapticsOff: !hap,
+      hapticsPressed: hap ? 'true' : 'false',
+      hapticsLabel: hap ? 'Haptic feedback on, tap to turn off' : 'Haptic feedback off, tap to turn on',
+      hapticsStyle: hap ? 'color: var(--acc)' : 'color: var(--fg3)',
+      toggleHaptics: () => this.setState({ haptics: !hap })
+    };
+    return ui;
+  }
+}
+</script>
+</body>
+</html>

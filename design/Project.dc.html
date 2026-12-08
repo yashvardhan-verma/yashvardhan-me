@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case study — LLM-powered QA</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
+<style>
+body{margin:0}
+.t-dark{--bg:#0B0C0E;--bg2:#131519;--bg3:#1B1E23;--line:#24272D;--line2:#363A42;--fg:#ECEAE4;--fg2:#A6AAB1;--fg3:#868B94;--acc:#FF6A3D;--acc2:#6EA8FF;--accbg:rgba(255,106,61,.12);--acc2bg:rgba(110,168,255,.12)}
+.t-light{--bg:#F4F2ED;--bg2:#ECE9E2;--bg3:#E3DFD6;--line:#DAD5CB;--line2:#C6C0B4;--fg:#131416;--fg2:#45484E;--fg3:#5C6067;--acc:#C2410C;--acc2:#1F5FCC;--accbg:rgba(194,65,12,.1);--acc2bg:rgba(31,95,204,.1)}
+.m{font-family:'JetBrains Mono',ui-monospace,monospace}
+a{color:var(--fg);text-decoration:none}a:hover{color:var(--acc)}
+.nl{color:var(--fg2)}.nl:hover{color:var(--fg)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="background: var(--bg); color: var(--fg); font-family: 'Inter Tight', system-ui, sans-serif; min-height: 100vh">
+
+<header style="border-bottom: 1px solid var(--line)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px clamp(20px, 4vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px">
+<span class="m" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--acc); border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--acc)">yv</span>
+<span style="font-size: 16px; font-weight: 600">yashvardhan</span>
+</a>
+<nav aria-label="Primary" style="display: flex; gap: 4px; flex-wrap: wrap">
+<a href="Project.dc.html" aria-current="page" style="padding: 12px; font-size: 15px; color: var(--fg); box-shadow: inset 0 -2px 0 var(--acc)">Work</a>
+<a class="nl" href="Post.dc.html" style="padding: 12px; font-size: 15px">Writing</a>
+<a class="nl" href="Journal.dc.html" style="padding: 12px; font-size: 15px">Journal</a>
+<a class="nl" href="Main.dc.html#now" style="padding: 12px; font-size: 15px">Now</a>
+<a class="nl" href="About.dc.html" style="padding: 12px; font-size: 15px">About</a>
+</nav>
+<div style="display: flex; gap: 8px; align-items: center">
+<button type="button" data-haptics-toggle="" onClick="{{ toggleHaptics }}" aria-pressed="{{ hapticsPressed }}" aria-label="{{ hapticsLabel }}" title="{{ hapticsLabel }}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; {{ hapticsStyle }}">
+<sc-if value="{{ hapticsOn }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="18" rx="2"></rect><path d="M4.5 8v8M19.5 8v8M1.5 10.5v3M22.5 10.5v3"></path></svg></sc-if>
+<sc-if value="{{ hapticsOff }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="18" rx="2"></rect><path d="M3 3l18 18"></path></svg></sc-if>
+</button>
+<button type="button" data-theme-toggle="" onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--bg2); color: var(--fg2); border: 1px solid var(--line); border-radius: 10px">
+<sc-if value="{{ isDark }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if>
+<sc-if value="{{ isLight }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></sc-if>
+</button>
+</div>
+</div>
+</header>
+
+<main>
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 48px) 56px; display: flex; flex-direction: column; gap: 28px">
+<nav aria-label="Breadcrumb" class="m" style="font-size: 13px; color: var(--fg3); display: flex; gap: 8px; flex-wrap: wrap"><a class="nl" href="Main.dc.html">~</a><span>/</span><a class="nl" href="#">work</a><span>/</span><span style="color: var(--fg2)">llm-powered-quality-assurance</span></nav>
+<div class="m" style="font-size: 13px; color: var(--acc)">Case study · Applied AI · 15 Apr 2025</div>
+<h1 style="margin: 0; font-size: clamp(40px, 5vw, 68px); line-height: 1.03; letter-spacing: -0.035em; font-weight: 600; max-width: 960px">Scoring call-centre quality with LLMs</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.6; color: var(--fg2); max-width: 760px">QA teams spent hours listening to calls and filling in evaluation forms by hand. The goal was to automate that evaluation with AI without giving up accuracy.</p>
+<dl style="margin: 16px 0 0; display: flex; flex-wrap: wrap; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+<div style="flex: 1 1 200px; padding: 20px 24px 20px 0; display: flex; flex-direction: column; gap: 6px"><dt class="m" style="font-size: 12px; color: var(--fg3)">role</dt><dd style="margin: 0; font-size: 16px">[Your role]</dd></div>
+<div style="flex: 1 1 200px; padding: 20px 24px 20px 0; display: flex; flex-direction: column; gap: 6px"><dt class="m" style="font-size: 12px; color: var(--fg3)">timeline</dt><dd style="margin: 0; font-size: 16px">[Duration]</dd></div>
+<div style="flex: 1 1 200px; padding: 20px 24px 20px 0; display: flex; flex-direction: column; gap: 6px"><dt class="m" style="font-size: 12px; color: var(--fg3)">team</dt><dd style="margin: 0; font-size: 16px">[Size]</dd></div>
+<div style="flex: 2 1 320px; padding: 20px 0; display: flex; flex-direction: column; gap: 6px"><dt class="m" style="font-size: 12px; color: var(--fg3)">stack</dt><dd class="m" style="margin: 0; font-size: 14px; line-height: 1.6">FastAPI · LangChain · OpenAI · RAG · PostgreSQL · caching</dd></div>
+</dl>
+</div>
+
+<figure style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px) 56px; display: flex; flex-direction: column; gap: 14px">
+<div role="img" aria-label="Photo: desk" style="aspect-ratio: 2 / 1; border-radius: 14px; background: var(--bg3); display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--fg3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-9 9"></path></svg><span class="m" style="font-size: 12px; color: var(--fg3)">[photo · e.g. your desk, 2400×1200]</span></div>
+<figcaption class="s" style="font-size: 16px; line-height: 1.5; color: var(--fg3); text-align: center; font-style: italic">[Caption: the desk where this got built]</figcaption>
+</figure>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px) 24px; display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 280px; padding: 28px; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 44px; font-weight: 600; letter-spacing: -0.035em; line-height: 1; color: var(--acc)">4 min → 8 s</div><div style="font-size: 15px; color: var(--fg2)">evaluation time per call</div></div>
+<div style="flex: 1 1 280px; padding: 28px; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 44px; font-weight: 600; letter-spacing: -0.035em; line-height: 1">3×</div><div style="font-size: 15px; color: var(--fg2)">QA team productivity</div></div>
+<div style="flex: 1 1 280px; padding: 28px; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 44px; font-weight: 600; letter-spacing: -0.035em; line-height: 1">Explainable</div><div style="font-size: 15px; color: var(--fg2)">consistent scores, with reasons</div></div>
+</div>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 48px) 96px; display: flex; flex-wrap: wrap; gap: 48px 72px">
+<nav aria-label="On this page" style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 4px">
+<div class="m" style="font-size: 12px; color: var(--fg3); padding-bottom: 8px">on this page</div>
+<a class="nl" href="#problem" style="padding: 8px 0; font-size: 15px">01 Problem</a>
+<a class="nl" href="#hard" style="padding: 8px 0; font-size: 15px">02 Why it was hard</a>
+<a href="#arch" style="padding: 8px 0; font-size: 15px; color: var(--acc)">03 Architecture</a>
+<a class="nl" href="#decisions" style="padding: 8px 0; font-size: 15px">04 Key decisions</a>
+<a class="nl" href="#challenges" style="padding: 8px 0; font-size: 15px">05 Challenges</a>
+<a class="nl" href="#results" style="padding: 8px 0; font-size: 15px">06 Results</a>
+</nav>
+
+<article style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 72px">
+<section id="problem" style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
+<div class="m" style="font-size: 13px; color: var(--acc)">01</div>
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.025em; font-weight: 600">The problem</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: var(--fg2)">Every call was scored by a person: listen to the recording, fill in the form, repeat. It was slow, and two reviewers could score the same call differently. The system had to take over the evaluation without the scores getting worse.</p>
+</section>
+
+<section id="hard" style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
+<div class="m" style="font-size: 13px; color: var(--acc)">02</div>
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.025em; font-weight: 600">Why it was hard</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: var(--fg3)">[What made this non-trivial: noisy transcripts, ambiguous rubric criteria, latency targets, or trust from the QA team. Two or three sentences.]</p>
+</section>
+
+<section id="arch" style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
+<div class="m" style="font-size: 13px; color: var(--acc)">03</div>
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.025em; font-weight: 600">Architecture</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: var(--fg2)">A FastAPI backend takes in streaming audio and text. For each call, RAG pulls the relevant evaluation context before an LLM scores the transcript. PostgreSQL with a cache layer stores the results for fast access.</p>
+</div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="overflow-x: auto; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px">
+<div style="position: relative; width: 888px; height: 300px">
+<svg role="img" aria-label="From Call audio and transcripts to FastAPI ingest" width="55" height="8" viewBox="0 0 55 8" preserveAspectRatio="none" style="position: absolute; left: 192px; top: 72px; width: 55px; height: 8px; overflow: visible; fill: none; stroke: var(--fg3); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#868B94" stroke="none" style="stroke: none; fill: #868B94; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 51 4" marker-end="url(#dc-arrow-head-filled-1)"></path></svg>
+<svg role="img" aria-label="From FastAPI ingest to LLM evaluator" width="55" height="8" viewBox="0 0 55 8" preserveAspectRatio="none" style="position: absolute; left: 416px; top: 72px; width: 55px; height: 8px; overflow: visible; fill: none; stroke: var(--fg3); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#868B94" stroke="none" style="stroke: none; fill: #868B94; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 51 4" marker-end="url(#dc-arrow-head-filled-2)"></path></svg>
+<svg role="img" aria-label="From LLM evaluator to Scores and reasons" width="55" height="8" viewBox="0 0 55 8" preserveAspectRatio="none" style="position: absolute; left: 640px; top: 72px; width: 55px; height: 8px; overflow: visible; fill: none; stroke: var(--fg3); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#868B94" stroke="none" style="stroke: none; fill: #868B94; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 51 4" marker-end="url(#dc-arrow-head-filled-3)"></path></svg>
+<svg role="img" aria-label="From RAG retriever up to LLM evaluator, supplying context" width="8" height="79" viewBox="0 0 8 79" preserveAspectRatio="none" style="position: absolute; left: 552px; top: 113px; width: 8px; height: 79px; overflow: visible; fill: none; stroke: var(--acc); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#FF6A3D" stroke="none" style="stroke: none; fill: #FF6A3D; fill: context-stroke"></path></marker></defs><path d="M 4 79 L 4 4" marker-end="url(#dc-arrow-head-filled-4)"></path></svg>
+<svg role="img" aria-label="From FastAPI ingest down to PostgreSQL and cache, to persist" width="8" height="79" viewBox="0 0 8 79" preserveAspectRatio="none" style="position: absolute; left: 328px; top: 112px; width: 8px; height: 79px; overflow: visible; fill: none; stroke: var(--fg3); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-5" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#868B94" stroke="none" style="stroke: none; fill: #868B94; fill: context-stroke"></path></marker></defs><path d="M 4 0 L 4 75" marker-end="url(#dc-arrow-head-filled-5)"></path></svg>
+<div style="position: absolute; left: 24px; top: 40px; width: 168px; height: 72px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--bg); border: 1px solid var(--line2); border-radius: 10px; font-size: 14px; line-height: 1.35"><span><b>Call audio</b><br>+ transcripts</span></div>
+<div style="position: absolute; left: 248px; top: 40px; width: 168px; height: 72px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--bg); border: 1px solid var(--line2); border-radius: 10px; font-size: 14px; line-height: 1.35"><span><b>FastAPI ingest</b><br>streaming</span></div>
+<div style="position: absolute; left: 472px; top: 40px; width: 168px; height: 72px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--accbg); border: 1px solid var(--acc); border-radius: 10px; font-size: 14px; line-height: 1.35"><span><b>LLM evaluator</b><br>LangChain + OpenAI</span></div>
+<div style="position: absolute; left: 696px; top: 40px; width: 168px; height: 72px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--bg); border: 1px solid var(--line2); border-radius: 10px; font-size: 14px; line-height: 1.35"><span><b>Scores + reasons</b><br>to the QA team</span></div>
+<div style="position: absolute; left: 248px; top: 192px; width: 168px; height: 72px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--bg); border: 1px solid var(--line2); border-radius: 10px; font-size: 14px; line-height: 1.35"><span><b>PostgreSQL</b><br>+ cache</span></div>
+<div style="position: absolute; left: 472px; top: 192px; width: 168px; height: 72px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--bg); border: 1px solid var(--line2); border-radius: 10px; font-size: 14px; line-height: 1.35"><span><b>RAG retriever</b><br>evaluation context</span></div>
+<div class="m" style="position: absolute; left: 568px; top: 144px; width: 64px; font-size: 12px; line-height: 16px; color: var(--acc)">context</div>
+<div class="m" style="position: absolute; left: 344px; top: 144px; width: 64px; font-size: 12px; line-height: 16px; color: var(--fg3)">persist</div>
+</div>
+</div>
+<figcaption class="m" style="font-size: 12px; color: var(--fg3)">fig. 1 · request path for one call. Edit the boxes to match the real system.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
+<div role="img" aria-label="Screenshot: scoring view" style="aspect-ratio: 16 / 9; border-radius: 14px; background: var(--bg3); display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--fg3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-9 9"></path></svg><span class="m" style="font-size: 12px; color: var(--fg3)">[screenshot · scoring view]</span></div>
+<figcaption class="s" style="font-size: 16px; line-height: 1.5; color: var(--fg3); text-align: center; font-style: italic">[Caption: what the QA team sees for each call]</figcaption>
+</figure>
+</section>
+
+<section id="decisions" style="display: flex; flex-direction: column; gap: 20px">
+<div class="m" style="font-size: 13px; color: var(--acc)">04</div>
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.025em; font-weight: 600">Key decisions</h2>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid var(--line)"><div style="flex: 1 1 240px; font-size: 18px; font-weight: 600">RAG for contextual accuracy</div><p style="flex: 2 1 380px; margin: 0; font-size: 16px; line-height: 1.65; color: var(--fg3)">[Why retrieval over fine-tuning or a single long prompt, and what was retrieved.]</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid var(--line)"><div style="flex: 1 1 240px; font-size: 18px; font-weight: 600">LLMs to understand transcripts</div><p style="flex: 2 1 380px; margin: 0; font-size: 16px; line-height: 1.65; color: var(--fg3)">[Alternatives considered, such as keyword rules or classifiers, and why they fell short.]</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)"><div style="flex: 1 1 240px; font-size: 18px; font-weight: 600">PostgreSQL with caching</div><p style="flex: 2 1 380px; margin: 0; font-size: 16px; line-height: 1.65; color: var(--fg3)">[What was cached and why, and the access pattern it served.]</p></div>
+</div>
+</section>
+
+<section id="challenges" style="display: flex; flex-direction: column; gap: 20px">
+<div class="m" style="font-size: 13px; color: var(--acc)">05</div>
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.025em; font-weight: 600">Challenges</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 300px; padding: 24px; border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; gap: 12px"><div class="m" style="font-size: 12px; color: var(--fg3)">problem</div><p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--fg3)">[What broke or didn't scale]</p><div class="m" style="font-size: 12px; color: var(--acc)">fix</div><p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--fg3)">[How you solved it]</p></div>
+<div style="flex: 1 1 300px; padding: 24px; border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; gap: 12px"><div class="m" style="font-size: 12px; color: var(--fg3)">problem</div><p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--fg3)">[Second challenge]</p><div class="m" style="font-size: 12px; color: var(--acc)">fix</div><p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--fg3)">[How you solved it]</p></div>
+</div>
+</section>
+
+<section id="results" style="display: flex; flex-direction: column; gap: 20px; max-width: 720px">
+<div class="m" style="font-size: 13px; color: var(--acc)">06</div>
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.025em; font-weight: 600">Results</h2>
+<ul style="margin: 0; padding: 0 0 0 20px; font-size: 18px; line-height: 1.7; color: var(--fg2); display: flex; flex-direction: column; gap: 8px">
+<li>Evaluation time fell from about 4 minutes to 8 seconds per call.</li>
+<li>QA team productivity went up 3×.</li>
+<li>Call scoring became consistent and explainable, with the reason behind each score.</li>
+</ul>
+</section>
+</article>
+</div>
+
+<nav aria-label="More case studies" style="border-top: 1px solid var(--line)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between">
+<a href="#" style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 8px; padding: 8px 0"><span class="m" style="font-size: 12px; color: var(--fg3)">← previous</span><span style="font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Backend for a digital health platform</span></a>
+<a href="#" style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 8px; padding: 8px 0; text-align: right; align-items: flex-end"><span class="m" style="font-size: 12px; color: var(--fg3)">next →</span><span style="font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Automated driving tests</span></a>
+</div>
+</nav>
+</main>
+
+<footer style="border-top: 1px solid var(--line); background: var(--bg2)">
+<div class="m" style="max-width: 1200px; margin: 0 auto; padding: 32px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--fg3)">
+<span>© 2026 Yashvardhan · Noida, India</span>
+<a href="mailto:iamyashvardhan6@gmail.com" style="color: var(--acc)">iamyashvardhan6@gmail.com</a>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"haptics":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: null, haptics: null };
+  }
+  renderVals() {
+    const theme = this.state.theme || this.props.theme || 'dark';
+    const hap = this.state.haptics ?? (this.props.haptics ?? true);
+    const ui = {
+      themeClass: theme === 'light' ? 't-light' : 't-dark',
+      isDark: theme !== 'light',
+      isLight: theme === 'light',
+      themeLabel: theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme',
+      toggleTheme: () => this.setState({ theme: theme === 'light' ? 'dark' : 'light' }),
+      hapticsOn: hap,
+      hapticsOff: !hap,
+      hapticsPressed: hap ? 'true' : 'false',
+      hapticsLabel: hap ? 'Haptic feedback on, tap to turn off' : 'Haptic feedback off, tap to turn on',
+      hapticsStyle: hap ? 'color: var(--acc)' : 'color: var(--fg3)',
+      toggleHaptics: () => this.setState({ haptics: !hap })
+    };
+    return ui;
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+---
+import Icon from './Icon.astro';
+import { NAV, SITE, type Section } from '../site';
+
+interface Props {
+  section?: Section;
+}
+const { section } = Astro.props;
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="brand">
+      <span class="mark m" aria-hidden="true">yv</span>
+      <span class="name">{SITE.handle}</span>
+    </a>
+
+    <nav aria-label="Primary" class="nav">
+      {
+        NAV.map((item) => (
+          <a
+            href={item.href}
+            class:list={['nav-link', { active: item.id === section, life: item.id === 'journal' }]}
+            aria-current={item.id === section ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="controls">
+      <button type="button" class="ctl search-btn" data-search-open aria-label="Search">
+        <Icon name="search" size={16} />
+        <span class="search-label">Search</span>
+        <kbd class="m">⌘K</kbd>
+      </button>
+      <button
+        type="button"
+        class="ctl icon-btn haptics-btn"
+        data-haptics-toggle
+        aria-pressed="true"
+        aria-label="Haptic feedback on, tap to turn off"
+        title="Haptic feedback on, tap to turn off"
+        hidden
+      >
+        <span class="i-on"><Icon name="haptics-on" /></span>
+        <span class="i-off"><Icon name="haptics-off" /></span>
+      </button>
+      <button type="button" class="ctl icon-btn" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+        <span class="i-sun"><Icon name="sun" /></span>
+        <span class="i-moon"><Icon name="moon" /></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog class="search-dialog" data-search-dialog aria-label="Search the site">
+  <div class="search-panel">
+    <div class="search-head">
+      <span class="meta">search · work, writing, journal</span>
+      <button type="button" class="ctl icon-btn close" data-search-close aria-label="Close search">✕</button>
+    </div>
+    <div id="pagefind-search" data-search-root>
+      <p class="meta search-fallback">Loading search…</p>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--line);
+  }
+  .bar {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+  }
+  .mark {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--acc);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--acc);
+  }
+  .name {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .nav {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    padding: 12px;
+    font-size: 15px;
+    color: var(--fg2);
+  }
+  .nav-link:hover {
+    color: var(--fg);
+  }
+  .nav-link.active {
+    color: var(--fg);
+    box-shadow: inset 0 -2px 0 var(--acc);
+  }
+  .nav-link.active.life {
+    box-shadow: inset 0 -2px 0 var(--acc2);
+  }
+  .controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .ctl {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg2);
+    color: var(--fg2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-btn);
+    transition: color var(--ease), border-color var(--ease);
+  }
+  .ctl:hover {
+    color: var(--fg);
+    border-color: var(--line2);
+  }
+  .icon-btn {
+    width: 44px;
+  }
+  .icon-btn[hidden] {
+    display: none;
+  }
+  .search-btn {
+    gap: 10px;
+    padding: 0 12px 0 14px;
+    font-size: 14px;
+  }
+  kbd {
+    font-size: 11px;
+    padding: 2px 6px;
+    border: 1px solid var(--line2);
+    border-radius: 5px;
+    color: var(--fg3);
+  }
+  /* Theme icon shows the theme you'd switch to: sun in dark, moon in light. */
+  :global(.t-dark) .i-moon,
+  :global(.t-light) .i-sun {
+    display: none;
+  }
+  .haptics-btn[aria-pressed='true'] {
+    color: var(--acc);
+  }
+  .haptics-btn[aria-pressed='true'] .i-off,
+  .haptics-btn[aria-pressed='false'] .i-on {
+    display: none;
+  }
+  .haptics-btn[aria-pressed='false'] {
+    color: var(--fg3);
+  }
+
+  @media (max-width: 640px) {
+    .search-btn {
+      width: 44px;
+      padding: 0;
+    }
+    .search-label,
+    .search-btn kbd {
+      display: none;
+    }
+    .nav {
+      order: 3;
+      width: 100%;
+      margin: 0 -12px;
+    }
+  }
+
+  /* ---------- search dialog ---------- */
+  .search-dialog {
+    width: min(720px, calc(100vw - 32px));
+    max-height: min(80vh, 720px);
+    margin: 10vh auto auto;
+    padding: 0;
+    border: 1px solid var(--line2);
+    border-radius: var(--r-panel);
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .search-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+  }
+  .search-panel {
+    padding: 16px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .search-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .close {
+    font-size: 14px;
+  }
+  .search-dialog :global(.pagefind-ui) {
+    --pagefind-ui-scale: 0.9;
+    --pagefind-ui-primary: var(--acc);
+    --pagefind-ui-text: var(--fg);
+    --pagefind-ui-background: var(--bg);
+    --pagefind-ui-border: var(--line2);
+    --pagefind-ui-tag: var(--bg3);
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 10px;
+    --pagefind-ui-font: var(--font-sans);
+  }
+  .search-dialog :global(.pagefind-ui__result-link) {
+    color: var(--fg);
+  }
+  .search-dialog :global(.pagefind-ui__result-excerpt) {
+    color: var(--fg2);
+  }
+  .search-dialog :global(mark) {
+    background: var(--accbg);
+    color: var(--fg);
+  }
+</style>
+
+<script>
+  import { haptic, hapticsEnabled, hapticsSupported, setHapticsEnabled } from '../lib/haptics';
+
+  // ---------- theme ----------
+  const root = document.documentElement;
+  const themeBtn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+
+  function currentTheme(): 'dark' | 'light' {
+    return root.classList.contains('t-light') ? 'light' : 'dark';
+  }
+
+  function applyTheme(theme: 'dark' | 'light') {
+    root.classList.remove('t-dark', 't-light');
+    root.classList.add(`t-${theme}`);
+    const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    themeBtn?.setAttribute('aria-label', label);
+    themeBtn?.setAttribute('title', label);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    meta?.setAttribute('content', theme === 'dark' ? '#0B0C0E' : '#F4F2ED');
+  }
+
+  applyTheme(currentTheme());
+  themeBtn?.addEventListener('click', () => {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+    haptic();
+  });
+
+  // ---------- haptics ----------
+  const hapBtn = document.querySelector<HTMLButtonElement>('[data-haptics-toggle]');
+  function renderHaptics(on: boolean) {
+    if (!hapBtn) return;
+    const label = on ? 'Haptic feedback on, tap to turn off' : 'Haptic feedback off, tap to turn on';
+    hapBtn.setAttribute('aria-pressed', String(on));
+    hapBtn.setAttribute('aria-label', label);
+    hapBtn.setAttribute('title', label);
+  }
+  if (hapBtn && hapticsSupported()) {
+    hapBtn.hidden = false;
+    renderHaptics(hapticsEnabled());
+    hapBtn.addEventListener('click', () => {
+      const on = !hapticsEnabled();
+      setHapticsEnabled(on);
+      renderHaptics(on);
+      if (on) haptic(true);
+    });
+  }
+
+  // ---------- search (Pagefind, loaded on first open) ----------
+  const dialog = document.querySelector<HTMLDialogElement>('[data-search-dialog]');
+  let searchLoaded = false;
+
+  async function loadSearch() {
+    if (searchLoaded) return;
+    searchLoaded = true;
+    const mount = document.querySelector<HTMLElement>('[data-search-root]');
+    try {
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = '/pagefind/pagefind-ui.css';
+      document.head.append(css);
+      await new Promise<void>((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = '/pagefind/pagefind-ui.js';
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error('pagefind not built'));
+        document.head.append(s);
+      });
+      if (mount) mount.innerHTML = '';
+      // @ts-expect-error PagefindUI is a global from pagefind-ui.js
+      new window.PagefindUI({ element: '#pagefind-search', showSubResults: true, resetStyles: false });
+      mount?.querySelector<HTMLInputElement>('input')?.focus();
+    } catch {
+      if (mount)
+        mount.innerHTML =
+          '<p class="meta">Search runs on the built site. Run <code>npm run build &amp;&amp; npm run preview</code>.</p>';
+    }
+  }
+
+  async function openSearch() {
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    await loadSearch();
+    dialog.querySelector<HTMLInputElement>('input')?.focus();
+  }
+
+  document.querySelectorAll('[data-search-open]').forEach((b) => b.addEventListener('click', openSearch));
+  document.querySelector('[data-search-close]')?.addEventListener('click', () => dialog?.close());
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearch();
+    }
+  });
+</script>

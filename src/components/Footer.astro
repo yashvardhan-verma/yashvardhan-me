@@ -1,0 +1,119 @@
+---
+import { SITE } from '../site';
+import { formatDate } from '../lib/format';
+
+interface Props {
+  /** Home gets the big CTA footer; every other page gets one mono line. */
+  variant?: 'full' | 'line';
+}
+const { variant = 'line' } = Astro.props;
+const year = new Date().getFullYear();
+// Filled at build time, so it is always true.
+const builtWith = `built with Astro ${Astro.generator.replace(/^Astro v?/, '')} · last deploy ${formatDate(new Date())}`;
+---
+{
+  variant === 'full' ? (
+    <footer class="footer full">
+      <div class="wrap inner">
+        <div class="top">
+          <div class="cta">
+            <h2 class="cta-h">Working on a backend or applied-AI problem? Let's talk.</h2>
+            <a class="m email" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </div>
+          <nav aria-label="Elsewhere" class="elsewhere">
+            <a href={SITE.socials.github}>GitHub</a>
+            <a href={SITE.socials.linkedin}>LinkedIn</a>
+            <a href={SITE.socials.twitter}>X / Twitter</a>
+            <a href="/rss.xml">RSS</a>
+          </nav>
+        </div>
+        <div class="m bottom">
+          <span>© {year} {SITE.name} · {SITE.location}</span>
+          <span>{builtWith}</span>
+        </div>
+      </div>
+    </footer>
+  ) : (
+    <footer class="footer line">
+      <div class="wrap m row">
+        <span>© {year} {SITE.name} · {SITE.location}</span>
+        <span class="right">
+          <slot>
+            <a href={`mailto:${SITE.email}`} class="acc">{SITE.email}</a>
+          </slot>
+        </span>
+      </div>
+    </footer>
+  )
+}
+
+<style>
+  .footer {
+    border-top: 1px solid var(--line);
+    background: var(--bg2);
+  }
+  .inner {
+    padding-top: 88px;
+    padding-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 64px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .cta {
+    flex: 1 1 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .cta-h {
+    font-size: clamp(32px, 3.6vw, 48px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+  }
+  .email {
+    font-size: 16px;
+    color: var(--acc);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .elsewhere {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    font-size: 15px;
+  }
+  .elsewhere a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .bottom,
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--fg3);
+  }
+  .bottom {
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .row {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+  .right :global(.acc) {
+    color: var(--acc);
+  }
+</style>
