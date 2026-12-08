@@ -1,0 +1,62 @@
+---
+// Photo, then a centred italic caption, then the text continues (docs/HANDOVER.md "Figures").
+// With no `src`, renders a visible placeholder box labelled with `todo`.
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  src?: ImageMetadata;
+  alt: string;
+  caption?: string;
+  todo?: string;
+  /** wide: breaks out of the reading column (posts 1040px, case studies 1200px). text: stays at 720px. */
+  width?: 'wide' | 'text';
+  /** Placeholder aspect ratio. Real images keep their own. */
+  ratio?: string;
+  /** The cover: eager + fetchpriority=high. Everything else lazy-loads. */
+  priority?: boolean;
+  class?: string;
+}
+const { src, alt, caption, todo, width = 'text', ratio = '2 / 1', priority = false, class: cls } = Astro.props;
+const sizes = width === 'wide' ? '(min-width: 1200px) 1200px, 100vw' : '(min-width: 760px) 720px, 100vw';
+---
+<figure class:list={['figure', `figure--${width}`, cls]}>
+  {
+    src ? (
+      <Picture
+        src={src}
+        alt={alt}
+        formats={['avif', 'webp']}
+        widths={width === 'wide' ? [640, 960, 1200, 1600, 2400] : [480, 720, 1080, 1440]}
+        sizes={sizes}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : 'auto'}
+      />
+    ) : (
+      <div class="ph" role="img" aria-label={alt} style={`aspect-ratio: ${ratio}`}>
+        <Icon name="photo" size={32} stroke="var(--fg3)" strokeWidth={1.6} />
+        {todo && <span class="m ph-label">{todo}</span>}
+      </div>
+    )
+  }
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .ph {
+    border-radius: var(--r-panel);
+    background: var(--bg3);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    text-align: center;
+  }
+  .ph-label {
+    font-size: 12px;
+    color: var(--fg3);
+  }
+</style>

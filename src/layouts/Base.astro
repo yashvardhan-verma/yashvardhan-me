@@ -107,7 +107,7 @@ const ldList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <main id="main" data-pagefind-body={noindexSearch ? undefined : ''}>
       <slot />
     </main>
-    <Footer variant={footer}><slot name="footer" /></Footer>
+    {Astro.slots.has('footer') ? <Footer variant={footer}><slot name="footer" /></Footer> : <Footer variant={footer} />}
   </body>
 </html>
 

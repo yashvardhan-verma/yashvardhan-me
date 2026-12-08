@@ -1,0 +1,23 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PostList from '../../../components/PostList.astro';
+import { getAllTags, getPosts, type Post } from '../../../lib/content';
+import { tagLabel, tagSlug } from '../../../lib/format';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const tags = await getAllTags();
+  return tags.map(({ tag, slug }) => ({
+    params: { tag: slug },
+    props: { tag, posts: posts.filter((p) => p.data.tags.some((t) => tagSlug(t) === slug)) },
+  }));
+}
+interface Props {
+  tag: string;
+  posts: Post[];
+}
+const { tag, posts } = Astro.props;
+---
+<Base title={`${tagLabel(tag)} · Writing`} description={`Posts tagged ${tagLabel(tag)}.`} section="writing" noindexSearch>
+  <PostList posts={posts} kicker="~/writing/tags" title={tagLabel(tag)} activeCategory="__none" />
+</Base>

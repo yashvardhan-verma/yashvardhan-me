@@ -1,0 +1,52 @@
+---
+// A real figure, big, with a mono caption. Only figures from the site or from Yashvardhan.
+interface Props {
+  value: string;
+  label: string;
+  accent?: boolean;
+  todo?: boolean;
+  /** row: on list rows (36px). tile: case-study panel (44px). */
+  variant?: 'row' | 'tile';
+}
+const { value, label, accent = true, todo = false, variant = 'row' } = Astro.props;
+---
+<div class:list={['metric', variant]}>
+  <div class:list={['v', { acc: accent && !todo, todo }]}>{value}</div>
+  <div class:list={['l', { m: variant === 'row' }]}>{label}</div>
+</div>
+<style>
+  .metric {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .v {
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .v.acc {
+    color: var(--acc);
+  }
+  .l {
+    font-size: 12px;
+    color: var(--fg3);
+  }
+  .tile {
+    flex: 1 1 280px;
+    padding: 28px;
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-panel);
+    gap: 10px;
+  }
+  .tile .v {
+    font-size: 44px;
+    letter-spacing: -0.035em;
+  }
+  .tile .l {
+    font-size: 15px;
+    color: var(--fg2);
+  }
+</style>

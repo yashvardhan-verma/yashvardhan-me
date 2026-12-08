@@ -1,0 +1,264 @@
+---
+import '../styles/prose.css';
+import Base from './Base.astro';
+import Figure from '../components/Figure.astro';
+import Metric from '../components/Metric.astro';
+import { render } from 'astro:content';
+import { mdxComponents } from '../components/mdx';
+import { formatDate } from '../lib/format';
+import { SITE } from '../site';
+import type { Work } from '../lib/content';
+
+interface Props {
+  entry: Work;
+  prev?: Work;
+  next?: Work;
+}
+const { entry, prev, next } = Astro.props;
+const d = entry.data;
+const { Content, headings } = await render(entry);
+const sections = headings.filter((h) => h.depth === 2);
+const isTodo = (s?: string) => !s || s.trim().startsWith('[');
+const meta = [
+  { k: 'role', v: d.role ?? '[Your role]' },
+  { k: 'timeline', v: d.timeline ?? '[Duration]' },
+  { k: 'team', v: d.team ?? '[Size]' },
+];
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  description: d.summary,
+  datePublished: d.date.toISOString(),
+  author: { '@type': 'Person', name: SITE.name, url: SITE.url },
+  url: new URL(Astro.url.pathname, Astro.site).toString(),
+};
+---
+<Base
+  title={d.title}
+  description={d.summary}
+  section="work"
+  type="article"
+  publishedTime={d.date}
+  image={d.cover?.src}
+  imageAlt={d.cover?.alt}
+  jsonLd={ld}
+>
+  <div class="wrap intro">
+    <nav aria-label="Breadcrumb" class="m crumbs">
+      <a class="nl" href="/">~</a><span>/</span><a class="nl" href="/work/">work</a><span>/</span>
+      <span class="here" aria-current="page">{entry.id}</span>
+    </nav>
+    <div class="m kick">Case study · {d.domain} · {formatDate(d.date)}</div>
+    <h1 class="h1">{d.title}</h1>
+    <p class="lede sf">{d.standfirst ?? d.summary}</p>
+    <dl class="facts">
+      {
+        meta.map((m) => (
+          <div class="fact">
+            <dt class="m">{m.k}</dt>
+            <dd class:list={{ todo: isTodo(m.v) }}>{m.v}</dd>
+          </div>
+        ))
+      }
+      <div class="fact stack">
+        <dt class="m">stack</dt>
+        <dd class="m">{d.stack.join(' · ')}</dd>
+      </div>
+    </dl>
+  </div>
+
+  {
+    d.cover && (
+      <div class="wrap cover">
+        <Figure {...d.cover} width="wide" priority />
+      </div>
+    )
+  }
+
+  {
+    d.metrics.length > 0 && (
+      <div class="wrap tiles">
+        {d.metrics.map((m, i) => (
+          <Metric value={m.value} label={m.label} accent={i === 0 && !m.todo} todo={m.todo} variant="tile" />
+        ))}
+      </div>
+    )
+  }
+
+  <div class="wrap body">
+    <nav aria-label="On this page" class="toc">
+      <div class="m toc-h">on this page</div>
+      {
+        sections.map((h, i) => (
+          <a class="nl" href={`#${h.slug}`}>
+            {String(i + 1).padStart(2, '0')} {h.text.replace(/^The /, '')}
+          </a>
+        ))
+      }
+    </nav>
+    <article class="prose prose--case">
+      <Content components={mdxComponents} />
+    </article>
+  </div>
+
+  {
+    (prev || next) && (
+      <nav aria-label="More case studies" class="more">
+        <div class="wrap more-in">
+          {prev ? (
+            <a href={`/work/${prev.id}/`} class="pn">
+              <span class="m">← previous</span>
+              <span class="pn-t">{prev.data.shortTitle ?? prev.data.title}</span>
+            </a>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <a href={`/work/${next.id}/`} class="pn right">
+              <span class="m">next →</span>
+              <span class="pn-t">{next.data.shortTitle ?? next.data.title}</span>
+            </a>
+          )}
+        </div>
+      </nav>
+    )
+  }
+</Base>
+
+<style>
+  .intro {
+    padding-top: 72px;
+    padding-bottom: 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .crumbs {
+    font-size: 13px;
+    color: var(--fg3);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .here {
+    color: var(--fg2);
+  }
+  .kick {
+    font-size: 13px;
+    color: var(--acc);
+  }
+  .h1 {
+    font-size: clamp(40px, 5vw, 68px);
+    line-height: 1.03;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    max-width: 960px;
+  }
+  .sf {
+    font-size: 20px;
+    max-width: 760px;
+  }
+  .facts {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .fact {
+    flex: 1 1 200px;
+    padding: 20px 24px 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .fact.stack {
+    flex: 2 1 320px;
+    padding-right: 0;
+  }
+  .fact dt {
+    font-size: 12px;
+    color: var(--fg3);
+  }
+  .fact dd {
+    font-size: 16px;
+  }
+  .fact dd.m {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .cover {
+    padding-bottom: 56px;
+  }
+  .tiles {
+    padding-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .body {
+    padding-top: 72px;
+    padding-bottom: var(--section);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 72px;
+    align-items: flex-start;
+  }
+  .toc {
+    flex: 1 1 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: sticky;
+    top: 24px;
+  }
+  .toc a {
+    padding: 8px 0;
+    font-size: 15px;
+  }
+  .toc-h {
+    font-size: 12px;
+    color: var(--fg3);
+    padding-bottom: 8px;
+  }
+  .prose--case {
+    flex: 999 1 640px;
+  }
+  .more {
+    border-top: 1px solid var(--line);
+  }
+  .more-in {
+    padding-top: 48px;
+    padding-bottom: 48px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: space-between;
+  }
+  .pn {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 0;
+  }
+  .pn .m {
+    font-size: 12px;
+    color: var(--fg3);
+  }
+  .pn.right {
+    text-align: right;
+    align-items: flex-end;
+  }
+  .pn-t {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  @media (max-width: 900px) {
+    .toc {
+      position: static;
+    }
+  }
+</style>

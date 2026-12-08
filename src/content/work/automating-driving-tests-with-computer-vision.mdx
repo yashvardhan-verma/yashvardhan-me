@@ -1,0 +1,74 @@
+---
+title: Automating driving tests with computer vision
+shortTitle: Automated driving tests
+summary: Multi-camera RTSP streams and OpenCV pipelines track lanes, stop lines and rule violations, then score each test against the official parameters.
+standfirst: The Automated Driving Test System (ADTS) was built for the Gujarat Motor Vehicle Department to replace manual driving assessments with real-time, camera-based evaluation.
+date: 2025-03-10
+domain: Computer vision
+listKicker: Computer vision · Gujarat Motor Vehicle Dept
+role: "[Your role]"
+timeline: "[Duration]"
+team: "[Size]"
+stack: [OpenCV, RTSP, FastAPI, PostgreSQL]
+metrics:
+  - { value: Real-time, label: scoring against official parameters }
+  - { value: "Zero", label: manual intervention in evaluation }
+metricCaption: scoring · no manual intervention
+cover:
+  alt: Photo from the driving test track
+  todo: "[photo · e.g. the test track or camera rig, 2400×1200]"
+  caption: "[Caption: what the photo shows]"
+featured: 2
+---
+
+## The problem
+
+Traditional driving tests depend heavily on manual supervision, which can be inconsistent and time-consuming. The goal was to automate the process with multi-camera setups and backend systems that evaluate candidates objectively.
+
+## Why it was hard
+
+<Todo>[What made this non-trivial: noisy real-world video, camera placement, lighting, matching the official scoring rules. Two or three sentences.]</Todo>
+
+## Architecture
+
+The system integrates multi-camera RTSP streams for real-time visual analysis, computer-vision pipelines in OpenCV for lane tracking, stop-line detection and rule violations, a Python FastAPI backend for data flow, candidate information and result computation, and PostgreSQL for persistent storage of test results.
+
+<ArchitectureDiagram
+  caption="fig. 1 · from camera streams to a scored test."
+  nodes={[
+    { id: 'cam', x: 24, y: 40, title: 'Camera streams', sub: 'multi-camera RTSP' },
+    { id: 'cv', x: 248, y: 40, title: 'CV pipelines', sub: 'OpenCV', highlight: true },
+    { id: 'api', x: 472, y: 40, title: 'FastAPI backend', sub: 'candidates + scoring' },
+    { id: 'out', x: 696, y: 40, title: 'Test result', sub: 'dashboards' },
+    { id: 'db', x: 472, y: 192, title: 'PostgreSQL', sub: 'test results' },
+  ]}
+  edges={[
+    { from: 'cam', to: 'cv' },
+    { from: 'cv', to: 'api', label: 'events' },
+    { from: 'api', to: 'out' },
+    { from: 'api', to: 'db', label: 'persist' },
+  ]}
+/>
+
+<Figure todo="[screenshot · evaluation view]" alt="Screenshot of the evaluation view" caption="[Caption: what an examiner or candidate sees]" ratio="16 / 9" />
+
+## Key decisions
+
+<Decisions>
+  <Decision title="Multi-camera RTSP streams"><Todo>[Why several cameras, and how streams were synchronised.]</Todo></Decision>
+  <Decision title="OpenCV pipelines per rule"><Todo>[How lane tracking, stop lines and violations were split up.]</Todo></Decision>
+  <Decision title="FastAPI + PostgreSQL"><Todo>[Why this backend shape, and what was stored.]</Todo></Decision>
+</Decisions>
+
+## Challenges
+
+<Challenges>
+  <Challenge problem="[What broke or didn't scale]" fix="[How you solved it]" />
+  <Challenge problem="[Second challenge]" fix="[How you solved it]" />
+</Challenges>
+
+## Results
+
+- Fully automated evaluation with zero manual intervention.
+- Real-time scoring aligned with the official driving parameters.
+- Integrated with government hardware and dashboards.

@@ -1,0 +1,69 @@
+---
+title: Engineering the backend for a digital health platform
+shortTitle: Backend for a digital health platform
+summary: REST APIs and MongoDB aggregation pipelines over large health datasets, tuned with indexing and caching to serve dashboards for health workers and administrators.
+standfirst: Under India's National Health Mission, a digital health application connects health workers, administrators and citizens through central dashboards. Speed and scale were the hard part.
+date: 2025-02-05
+domain: Backend
+listKicker: Backend · National Health Mission
+role: "[Your role]"
+timeline: "[Duration]"
+team: "[Size]"
+stack: [FastAPI, MongoDB, React]
+metrics:
+  - { value: "18 s → 400 ms", label: query latency }
+  - { value: "~45×", label: faster data access }
+metricCaption: query latency · ~45× faster
+cover:
+  alt: Photo for the health platform case study
+  todo: "[photo · 2400×1200]"
+  caption: "[Caption: what the photo shows]"
+featured: 3
+---
+
+## The problem
+
+The platform connects health workers, administrators and citizens through centralised dashboards and analytics. With large volumes of data coming in, slow queries made the dashboards hard to use for people in the field.
+
+## Why it was hard
+
+<Todo>[What made this non-trivial: data volume, query shapes, concurrent load. Two or three sentences.]</Todo>
+
+## Architecture
+
+RESTful APIs in Python (FastAPI) sit in front of MongoDB, with aggregation pipelines over the large health datasets. React dashboards consume the APIs for reporting and visualisation.
+
+<ArchitectureDiagram
+  caption="fig. 1 · dashboard request path."
+  nodes={[
+    { id: 'ui', x: 24, y: 40, title: 'React dashboards', sub: 'workers + admins' },
+    { id: 'api', x: 248, y: 40, title: 'FastAPI', sub: 'REST APIs' },
+    { id: 'agg', x: 472, y: 40, title: 'Aggregation pipelines', sub: 'indexed + cached', highlight: true },
+    { id: 'db', x: 696, y: 40, title: 'MongoDB', sub: 'health datasets' },
+  ]}
+  edges={[
+    { from: 'ui', to: 'api' },
+    { from: 'api', to: 'agg' },
+    { from: 'agg', to: 'db' },
+  ]}
+/>
+
+## Key decisions
+
+<Decisions>
+  <Decision title="Optimised indexing"><Todo>[Which queries were slow and which indexes fixed them.]</Todo></Decision>
+  <Decision title="Caching"><Todo>[What was cached, where, and how it was invalidated.]</Todo></Decision>
+  <Decision title="Aggregation pipelines"><Todo>[How the pipelines were restructured.]</Todo></Decision>
+</Decisions>
+
+## Challenges
+
+<Challenges>
+  <Challenge problem="[What broke or didn't scale]" fix="[How you solved it]" />
+  <Challenge problem="[Second challenge]" fix="[How you solved it]" />
+</Challenges>
+
+## Results
+
+- Data query latency fell from 18 seconds to 400 ms through optimised indexing and caching.
+- The platform handled concurrent user load and made data access much faster for field workers and administrators.

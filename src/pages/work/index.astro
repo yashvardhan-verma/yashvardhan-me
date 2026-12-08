@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import WorkRow from '../../components/WorkRow.astro';
+import { getWork } from '../../lib/content';
+
+const work = await getWork();
+---
+<Base title="Work" description="Case studies: backend systems and applied AI in production." section="work" noindexSearch>
+  <PageIntro
+    kicker="~/work · case studies"
+    title="Work"
+    standfirst="Government platforms, AI-powered internal tools and production apps. The common thread: making slow or manual systems fast and automated."
+  />
+  <div class="wrap list">
+    {work.map((w, i) => <WorkRow entry={w} index={i + 1} />)}
+  </div>
+</Base>
+<style>
+  .list {
+    padding-bottom: var(--section);
+    display: flex;
+    flex-direction: column;
+  }
+  .list > :global(:last-child) {
+    border-bottom: 1px solid var(--line);
+  }
+</style>

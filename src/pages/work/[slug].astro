@@ -1,0 +1,19 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import { getWork, type Work } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const all = await getWork();
+  return all.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, prev: all[i - 1], next: all[i + 1] },
+  }));
+}
+interface Props {
+  entry: Work;
+  prev?: Work;
+  next?: Work;
+}
+const { entry, prev, next } = Astro.props;
+---
+<CaseStudy entry={entry} prev={prev} next={next} />

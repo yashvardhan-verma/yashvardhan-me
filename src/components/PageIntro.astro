@@ -1,0 +1,38 @@
+---
+interface Props {
+  kicker: string;
+  title: string;
+  standfirst?: string;
+  /** life = blue kicker (Journal) */
+  side?: 'engineering' | 'life';
+}
+const { kicker, title, standfirst, side = 'engineering' } = Astro.props;
+---
+<div class="wrap intro">
+  <div class:list={['m', 'k', side]}>{kicker}</div>
+  <h1 class="display">{title}</h1>
+  {standfirst && <p class="s sf">{standfirst}</p>}
+  <slot />
+</div>
+<style>
+  .intro {
+    padding-top: 80px;
+    padding-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .k {
+    font-size: 13px;
+    color: var(--acc);
+  }
+  .k.life {
+    color: var(--acc2);
+  }
+  .sf {
+    font-size: 23px;
+    line-height: 1.5;
+    color: var(--fg2);
+    max-width: 680px;
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+interface Props {
+  label?: string;
+}
+const { label = 'note' } = Astro.props;
+---
+<aside class="callout">
+  <div class="m label">{label}</div>
+  <div class="body"><slot /></div>
+</aside>
+
+<style>
+  .callout {
+    padding: 20px 24px;
+    background: var(--accbg);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .label {
+    font-size: 12px;
+    color: var(--acc);
+  }
+  .body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .body :global(p) {
+    margin: 0;
+  }
+</style>

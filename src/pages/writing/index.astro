@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../lib/content';
+
+const posts = await getPosts();
+---
+<Base title="Writing" description="Posts on backend engineering, system design, AI and programming." section="writing" noindexSearch>
+  <PostList
+    posts={posts}
+    kicker="~/writing"
+    title="Writing & thoughts"
+    standfirst="Notes from building things: backend, system design, AI and the occasional experiment."
+  />
+</Base>

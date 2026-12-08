@@ -1,0 +1,80 @@
+---
+// List row for a case study: index, kicker + title + summary + stack, and one metric.
+import Metric from './Metric.astro';
+import type { Work } from '../lib/content';
+
+interface Props {
+  entry: Work;
+  index: number;
+}
+const { entry, index } = Astro.props;
+const d = entry.data;
+const m = d.metrics[0];
+const hasTodo = (s: string) => s.includes('[');
+---
+<a href={`/work/${entry.id}/`} class="row">
+  <div class="m idx">{String(index).padStart(2, '0')}</div>
+  <div class="main">
+    <div class="kicker">{d.listKicker ?? d.domain} · {d.date.getUTCFullYear()}</div>
+    <h3 class="t">{d.shortTitle ?? d.title}</h3>
+    <p class="sum">{d.summary}</p>
+    <div class="m stack">{d.stack.join(' · ')}</div>
+  </div>
+  {
+    m && (
+      <div class="met">
+        <Metric value={m.value} label={d.metricCaption ?? m.label} todo={m.todo || hasTodo(m.value)} />
+      </div>
+    )
+  }
+</a>
+<style>
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
+    align-items: flex-start;
+  }
+  .row:hover {
+    color: var(--fg);
+  }
+  .row:hover .t {
+    color: var(--acc);
+  }
+  .idx {
+    flex: 0 0 40px;
+    font-size: 13px;
+    color: var(--fg3);
+    padding-top: 4px;
+  }
+  .main {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .t {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    transition: color var(--ease);
+  }
+  .sum {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--fg2);
+    max-width: 560px;
+  }
+  .stack {
+    font-size: 12px;
+    color: var(--fg3);
+  }
+  .met {
+    flex: 0 1 300px;
+  }
+</style>

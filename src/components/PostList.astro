@@ -1,0 +1,38 @@
+---
+import PageIntro from './PageIntro.astro';
+import PostRow from './PostRow.astro';
+import CategoryChips from './CategoryChips.astro';
+import type { Post } from '../lib/content';
+
+interface Props {
+  posts: Post[];
+  kicker: string;
+  title: string;
+  standfirst?: string;
+  activeCategory?: string;
+}
+const { posts, kicker, title, standfirst, activeCategory } = Astro.props;
+---
+<PageIntro kicker={kicker} title={title} standfirst={standfirst}>
+  <div class="filters"><CategoryChips active={activeCategory} /></div>
+</PageIntro>
+<div class="wrap list">
+  {posts.length ? posts.map((p) => <PostRow entry={p} />) : <p class="empty meta">Nothing here yet.</p>}
+</div>
+<style>
+  .filters {
+    padding-top: 16px;
+  }
+  .list {
+    padding-bottom: var(--section);
+    display: flex;
+    flex-direction: column;
+  }
+  .list > :global(a:last-child) {
+    border-bottom: 1px solid var(--line);
+  }
+  .empty {
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+  }
+</style>

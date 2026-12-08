@@ -1,0 +1,33 @@
+# "Beyond engineering" cards on Home. Replace the [bracketed] stats with real ones.
+- id: running
+  title: Running
+  icon: run
+  blurb: Building endurance, one run at a time.
+  journalType: running
+  stats:
+    - { k: this month, v: "[— km]" }
+    - { k: next, v: "[race · date]" }
+- id: swimming
+  title: Swimming
+  icon: swim
+  blurb: Learning to swim, and logging the progress.
+  journalType: swimming
+  stats:
+    - { k: sessions, v: "[—]" }
+    - { k: longest, v: "[— m]" }
+- id: guitar
+  title: Guitar
+  icon: guitar
+  blurb: Chords, songs and exploring music.
+  journalType: music
+  stats:
+    - { k: learning, v: "[song]" }
+    - { k: since, v: "[year]" }
+- id: drums
+  title: Drums
+  icon: drums
+  blurb: Rudiments, grooves and keeping time.
+  journalType: music
+  stats:
+    - { k: groove, v: "[name]" }
+    - { k: tempo, v: "[— bpm]" }

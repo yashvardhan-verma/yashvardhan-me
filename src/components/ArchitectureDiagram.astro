@@ -1,0 +1,172 @@
+---
+// Boxes and arrows as inline SVG. Nodes are 168×72 at (x, y); edges run between box sides.
+// The highlighted node uses --accbg + an accent border. Scrolls sideways in its box on narrow screens.
+interface Node {
+  id: string;
+  x: number;
+  y: number;
+  title: string;
+  sub?: string;
+  highlight?: boolean;
+}
+interface Edge {
+  from: string;
+  to: string;
+  label?: string;
+  highlight?: boolean;
+}
+interface Props {
+  nodes: Node[];
+  edges: Edge[];
+  caption?: string;
+}
+const { nodes, edges, caption } = Astro.props;
+const W = 168;
+const H = 72;
+const width = Math.max(...nodes.map((n) => n.x + W)) + 24;
+const height = Math.max(...nodes.map((n) => n.y + H)) + 36;
+const byId = new Map(nodes.map((n) => [n.id, n]));
+const uid = `ad${Math.abs([...nodes.map((n) => n.id).join()].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7))}`;
+
+const lines = edges.map((e) => {
+  const a = byId.get(e.from)!;
+  const b = byId.get(e.to)!;
+  let x1, y1, x2, y2;
+  if (Math.abs(a.y - b.y) < H) {
+    // horizontal
+    const leftToRight = a.x < b.x;
+    y1 = y2 = a.y + H / 2;
+    x1 = leftToRight ? a.x + W : a.x;
+    x2 = leftToRight ? b.x - 6 : b.x + W + 6;
+  } else {
+    // vertical
+    const down = a.y < b.y;
+    x1 = x2 = a.x + W / 2;
+    y1 = down ? a.y + H : a.y;
+    y2 = down ? b.y - 6 : b.y + H + 6;
+  }
+  const horizontal = y1 === y2;
+  const lx = horizontal ? (x1 + x2) / 2 : x1 + 10;
+  const ly = horizontal ? y1 - 10 : (y1 + y2) / 2 + 4;
+  return { ...e, x1, y1, x2, y2, lx, ly, horizontal };
+});
+const description = edges
+  .map((e) => `${byId.get(e.from)!.title} to ${byId.get(e.to)!.title}${e.label ? ` (${e.label})` : ''}`)
+  .join('; ');
+---
+<figure class="diagram">
+  <div class="scroll" tabindex="0" role="region" aria-label="Architecture diagram, scrolls sideways">
+    <svg
+      role="img"
+      aria-labelledby={`${uid}-t`}
+      viewBox={`0 0 ${width} ${height}`}
+      width={width}
+      height={height}
+    >
+      <title id={`${uid}-t`}>{description}</title>
+      <defs>
+        <marker id={`${uid}-a`} viewBox="0 0 8 8" refX="6" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+          <path d="M0 0 L8 4 L0 8 Z" class="head" />
+        </marker>
+        <marker id={`${uid}-ah`} viewBox="0 0 8 8" refX="6" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+          <path d="M0 0 L8 4 L0 8 Z" class="head hl" />
+        </marker>
+      </defs>
+      {
+        lines.map((l) => (
+          <g>
+            <line
+              x1={l.x1}
+              y1={l.y1}
+              x2={l.x2}
+              y2={l.y2}
+              class:list={['edge', { hl: l.highlight }]}
+              marker-end={`url(#${uid}-${l.highlight ? 'ah' : 'a'})`}
+            />
+            {l.label && (
+              <text x={l.lx} y={l.ly} class:list={['elabel', { hl: l.highlight }]} text-anchor={l.horizontal ? 'middle' : 'start'}>
+                {l.label}
+              </text>
+            )}
+          </g>
+        ))
+      }
+      {
+        nodes.map((n) => (
+          <g>
+            <rect x={n.x} y={n.y} width={W} height={H} rx="10" class:list={['box', { hl: n.highlight }]} />
+            <text x={n.x + W / 2} y={n.y + (n.sub ? 31 : 41)} text-anchor="middle" class="ntitle">
+              {n.title}
+            </text>
+            {n.sub && (
+              <text x={n.x + W / 2} y={n.y + 51} text-anchor="middle" class="nsub">
+                {n.sub}
+              </text>
+            )}
+          </g>
+        ))
+      }
+    </svg>
+  </div>
+  {caption && <figcaption class="m">{caption}</figcaption>}
+</figure>
+
+<style>
+  .diagram {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .scroll {
+    overflow-x: auto;
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-panel);
+  }
+  svg {
+    display: block;
+    max-width: none;
+  }
+  .box {
+    fill: var(--bg);
+    stroke: var(--line2);
+    stroke-width: 1;
+  }
+  .box.hl {
+    fill: var(--accbg);
+    stroke: var(--acc);
+  }
+  .ntitle {
+    fill: var(--fg);
+    font: 600 14px var(--font-sans);
+  }
+  .nsub {
+    fill: var(--fg2);
+    font: 400 13px var(--font-sans);
+  }
+  .edge {
+    stroke: var(--fg3);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .edge.hl {
+    stroke: var(--acc);
+  }
+  .head {
+    fill: var(--fg3);
+  }
+  .head.hl {
+    fill: var(--acc);
+  }
+  .elabel {
+    fill: var(--fg3);
+    font: 400 12px var(--font-mono);
+  }
+  .elabel.hl {
+    fill: var(--acc);
+  }
+  figcaption {
+    font-size: 12px;
+    color: var(--fg3);
+  }
+</style>

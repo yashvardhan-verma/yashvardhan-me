@@ -1,0 +1,37 @@
+---
+// Category chips linking to static category pages. No JS needed.
+import { WRITING_CATEGORIES } from '../site';
+import { categorySlug } from '../lib/content';
+
+interface Props {
+  /** Category currently shown; undefined = "All". */
+  active?: string;
+  showAll?: boolean;
+  label?: string;
+}
+const { active, showAll = true, label } = Astro.props;
+---
+<nav class="chips" aria-label="Writing categories">
+  {label && <span class="m lbl">{label}</span>}
+  {showAll && (
+    <a href="/writing/" class="chip" aria-current={active === undefined ? 'page' : undefined}>All</a>
+  )}
+  {
+    WRITING_CATEGORIES.map((c) => (
+      <a
+        href={`/writing/category/${categorySlug(c)}/`}
+        class="chip"
+        aria-current={active === c ? 'page' : undefined}
+      >
+        {c}
+      </a>
+    ))
+  }
+</nav>
+<style>
+  .lbl {
+    font-size: 12px;
+    color: var(--fg3);
+    margin-right: 8px;
+  }
+</style>

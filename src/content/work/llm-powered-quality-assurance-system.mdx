@@ -1,0 +1,77 @@
+---
+title: Scoring call-centre quality with LLMs
+shortTitle: LLM-powered quality assurance
+summary: QA teams scored calls by listening and filling in forms by hand. A FastAPI and RAG pipeline now scores transcripts consistently, with reasons attached.
+standfirst: QA teams spent hours listening to calls and filling in evaluation forms by hand. The goal was to automate that evaluation with AI without giving up accuracy.
+date: 2025-04-15
+domain: Applied AI
+listKicker: Applied AI · Call centres
+role: "[Your role]"
+timeline: "[Duration]"
+team: "[Size]"
+stack: [FastAPI, LangChain, OpenAI, RAG, PostgreSQL, caching]
+metrics:
+  - { value: "4 min → 8 s", label: evaluation time per call }
+  - { value: "3×", label: QA team productivity }
+  - { value: Explainable, label: "consistent scores, with reasons" }
+metricCaption: evaluation per call · 3× productivity
+cover:
+  alt: Photo of the desk where the system was built
+  todo: "[photo · e.g. your desk, 2400×1200]"
+  caption: "[Caption: the desk where this got built]"
+featured: 1
+---
+
+## The problem
+
+Every call was scored by a person: listen to the recording, fill in the form, repeat. It was slow, and two reviewers could score the same call differently. The system had to take over the evaluation without the scores getting worse.
+
+## Why it was hard
+
+<Todo>[What made this non-trivial: noisy transcripts, ambiguous rubric criteria, latency targets, or trust from the QA team. Two or three sentences.]</Todo>
+
+## Architecture
+
+A FastAPI backend takes in streaming audio and text. For each call, RAG pulls the relevant evaluation context before an LLM scores the transcript. PostgreSQL with a cache layer stores the results for fast access.
+
+<ArchitectureDiagram
+  caption="fig. 1 · request path for one call."
+  nodes={[
+    { id: 'in', x: 24, y: 40, title: 'Call audio', sub: '+ transcripts' },
+    { id: 'api', x: 248, y: 40, title: 'FastAPI ingest', sub: 'streaming' },
+    { id: 'llm', x: 472, y: 40, title: 'LLM evaluator', sub: 'LangChain + OpenAI', highlight: true },
+    { id: 'out', x: 696, y: 40, title: 'Scores + reasons', sub: 'to the QA team' },
+    { id: 'db', x: 248, y: 192, title: 'PostgreSQL', sub: '+ cache' },
+    { id: 'rag', x: 472, y: 192, title: 'RAG retriever', sub: 'evaluation context' },
+  ]}
+  edges={[
+    { from: 'in', to: 'api' },
+    { from: 'api', to: 'llm' },
+    { from: 'llm', to: 'out' },
+    { from: 'rag', to: 'llm', label: 'context', highlight: true },
+    { from: 'api', to: 'db', label: 'persist' },
+  ]}
+/>
+
+<Figure todo="[screenshot · scoring view]" alt="Screenshot of the scoring view" caption="[Caption: what the QA team sees for each call]" ratio="16 / 9" />
+
+## Key decisions
+
+<Decisions>
+  <Decision title="RAG for contextual accuracy"><Todo>[Why retrieval over fine-tuning or a single long prompt, and what was retrieved.]</Todo></Decision>
+  <Decision title="LLMs to understand transcripts"><Todo>[Alternatives considered, such as keyword rules or classifiers, and why they fell short.]</Todo></Decision>
+  <Decision title="PostgreSQL with caching"><Todo>[What was cached and why, and the access pattern it served.]</Todo></Decision>
+</Decisions>
+
+## Challenges
+
+<Challenges>
+  <Challenge problem="[What broke or didn't scale]" fix="[How you solved it]" />
+  <Challenge problem="[Second challenge]" fix="[How you solved it]" />
+</Challenges>
+
+## Results
+
+- Evaluation time fell from about 4 minutes to 8 seconds per call.
+- QA team productivity went up 3×.
+- Call scoring became consistent and explainable, with the reason behind each score.

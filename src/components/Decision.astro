@@ -1,0 +1,33 @@
+---
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+<div class="decision">
+  <div class="title">{title}</div>
+  <div class="why"><slot /></div>
+</div>
+<style>
+  .decision {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+  }
+  .title {
+    flex: 1 1 240px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .why {
+    flex: 2 1 380px;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--fg2);
+  }
+  .why :global(p) {
+    margin: 0;
+  }
+</style>

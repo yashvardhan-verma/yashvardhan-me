@@ -1,0 +1,79 @@
+---
+// List row for a post: date column, title + summary, tags + read time. The whole row is one link.
+import { formatDate, readingTime, tagLabel } from '../lib/format';
+import type { Post } from '../lib/content';
+
+interface Props {
+  entry: Post;
+  /** "More writing": title only, no summary. */
+  compact?: boolean;
+}
+const { entry, compact = false } = Astro.props;
+const d = entry.data;
+---
+<a href={`/writing/${entry.id}/`} class:list={['row', { compact }]}>
+  <time class="m date" datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+  <span class="main">
+    <span class="t">{d.title}</span>
+    {!compact && d.summary && <span class="sum">{d.summary}</span>}
+  </span>
+  <span class="m meta-col">
+    {d.tags.slice(0, 3).map((t) => <span>{tagLabel(t)}</span>)}
+    <span>· {readingTime(entry.body)} min</span>
+  </span>
+</a>
+<style>
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 40px;
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+  }
+  .row.compact {
+    gap: 8px 40px;
+    padding: 24px 0;
+  }
+  .date {
+    flex: 0 0 120px;
+    font-size: 13px;
+    color: var(--fg3);
+    padding-top: 6px;
+  }
+  .main {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .t {
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  .compact .t {
+    font-size: 22px;
+  }
+  .sum {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--fg2);
+  }
+  .meta-col {
+    flex: 0 1 220px;
+    font-size: 12px;
+    color: var(--fg3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding-top: 6px;
+  }
+  .row:hover .t {
+    color: var(--acc);
+  }
+  .row:hover {
+    color: var(--fg);
+  }
+</style>

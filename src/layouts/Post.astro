@@ -1,0 +1,322 @@
+---
+import '../styles/prose.css';
+import Base from './Base.astro';
+import Figure from '../components/Figure.astro';
+import PostRow from '../components/PostRow.astro';
+import CategoryChips from '../components/CategoryChips.astro';
+import { render } from 'astro:content';
+import { mdxComponents } from '../components/mdx';
+import { formatDate, readingTime, tagLabel, tagSlug } from '../lib/format';
+import { categorySlug, type Post } from '../lib/content';
+import { SITE } from '../site';
+
+interface Props {
+  entry: Post;
+  more: Post[];
+}
+const { entry, more } = Astro.props;
+const d = entry.data;
+const { Content, headings } = await render(entry);
+const contents = headings.filter((h) => h.depth === 2);
+const minutes = readingTime(entry.body);
+const url = new URL(Astro.url.pathname, Astro.site).toString();
+const shareX = `https://twitter.com/intent/tweet?text=${encodeURIComponent(d.title)}&url=${encodeURIComponent(url)}`;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  description: d.summary ?? d.standfirst,
+  datePublished: d.date.toISOString(),
+  author: { '@type': 'Person', name: SITE.name, url: SITE.url },
+  url,
+};
+---
+<Base
+  title={d.title}
+  description={d.summary ?? d.standfirst}
+  section="writing"
+  type="article"
+  publishedTime={d.date}
+  image={d.cover?.src}
+  imageAlt={d.cover?.alt}
+  jsonLd={ld}
+  progress
+>
+  <div class="wrap head">
+    <div class="spacer"></div>
+    <div class="title-col">
+      <div class="m kick">
+        <a href={`/writing/category/${categorySlug(d.category)}/`} class="cat">{d.category}</a>
+        <span>·</span>
+        <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+        <span>·</span>
+        <span>{minutes} min read</span>
+      </div>
+      <h1 class="h1">{d.title}</h1>
+      {d.standfirst && <p class="standfirst">{d.standfirst}</p>}
+    </div>
+  </div>
+
+  {
+    d.cover && (
+      <div class="cover">
+        <Figure {...d.cover} width="wide" priority />
+      </div>
+    )
+  }
+
+  <div class="wrap body">
+    <aside class="side">
+      {
+        contents.length > 1 && (
+          <nav aria-label="Contents" class="side-block">
+            <div class="m side-h">contents</div>
+            {contents.map((h) => (
+              <a class="nl toc-a" href={`#${h.slug}`}>
+                {h.text}
+              </a>
+            ))}
+          </nav>
+        )
+      }
+      {
+        d.tags.length > 0 && (
+          <div class="side-block tags">
+            <div class="m side-h">tags</div>
+            <div class="tag-list">
+              {d.tags.map((t) => (
+                <a class="tag" href={`/writing/tags/${tagSlug(t)}/`}>
+                  {tagLabel(t)}
+                </a>
+              ))}
+            </div>
+          </div>
+        )
+      }
+    </aside>
+
+    <div class="col">
+      <article class="prose prose--read">
+        <Content components={mdxComponents} />
+      </article>
+      <div class="share m">
+        <div class="reply">Thoughts? Reply by <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(`Re: ${d.title}`)}`}>email</a></div>
+        <div class="share-links">
+          <button type="button" class="linklike" data-copy-link={url}>Copy link</button>
+          <a href={shareX} rel="noopener" target="_blank">Share on X</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {
+    more.length > 0 && (
+      <section aria-labelledby="more-h" class="more">
+        <div class="wrap more-in">
+          <div class="more-top">
+            <h2 id="more-h" class="more-h">More writing</h2>
+            <CategoryChips />
+          </div>
+          <div class="rows">
+            {more.map((p) => (
+              <PostRow entry={p} compact />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+  <a slot="footer" href="/rss.xml" class="acc">RSS feed</a>
+</Base>
+
+<style>
+  .head {
+    padding-top: 80px;
+    padding-bottom: 48px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 72px;
+  }
+  .spacer {
+    flex: 1 1 200px;
+  }
+  .title-col {
+    flex: 999 1 640px;
+    min-width: 0;
+    max-width: var(--read);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .kick {
+    font-size: 13px;
+    color: var(--fg3);
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .cat {
+    color: var(--acc);
+  }
+  .h1 {
+    font-size: clamp(36px, 4.4vw, 56px);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+  }
+  .cover {
+    max-width: var(--wide);
+    margin: 0 auto;
+    padding: 0 var(--pad) 64px;
+  }
+  .body {
+    padding-bottom: var(--section);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 72px;
+    align-items: flex-start;
+  }
+  .side {
+    flex: 1 1 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    position: sticky;
+    top: 24px;
+  }
+  .side-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .side-block.tags {
+    gap: 10px;
+  }
+  .side-h {
+    font-size: 12px;
+    color: var(--fg3);
+    padding-bottom: 6px;
+  }
+  .toc-a {
+    padding: 6px 0;
+    font-size: 14px;
+  }
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .col {
+    flex: 999 1 640px;
+    min-width: 0;
+    max-width: var(--read);
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  .share {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--fg3);
+  }
+  .reply a {
+    color: var(--acc);
+  }
+  .share-links {
+    display: flex;
+    gap: 16px;
+  }
+  .linklike {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--fg);
+    font: inherit;
+  }
+  .linklike:hover {
+    color: var(--acc);
+  }
+  .more {
+    border-top: 1px solid var(--line);
+    background: var(--bg2);
+  }
+  .more-in {
+    padding-top: 80px;
+    padding-bottom: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .more-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .more-h {
+    font-size: 32px;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+  }
+  .rows {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (max-width: 900px) {
+    .spacer {
+      display: none;
+    }
+    .side {
+      position: static;
+      order: 2;
+    }
+  }
+</style>
+
+<script>
+  import { haptic } from '../lib/haptics';
+
+  // Copy link
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-link]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copyLink!);
+        btn.textContent = 'Copied';
+        haptic();
+        setTimeout(() => (btn.textContent = 'Copy link'), 1600);
+      } catch {}
+    });
+  });
+
+  // Copy button on code blocks (absolutely positioned, so no layout shift)
+  document.querySelectorAll<HTMLElement>('.prose .code').forEach((block) => {
+    const pre = block.querySelector('pre');
+    if (!pre) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'code-copy';
+    btn.setAttribute('aria-label', 'Copy code');
+    btn.innerHTML =
+      '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.innerText);
+        btn.setAttribute('data-copied', '');
+        btn.setAttribute('aria-label', 'Copied');
+        setTimeout(() => {
+          btn.removeAttribute('data-copied');
+          btn.setAttribute('aria-label', 'Copy code');
+        }, 1600);
+      } catch {}
+    });
+    block.append(btn);
+  });
+</script>
