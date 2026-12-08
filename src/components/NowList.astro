@@ -1,0 +1,49 @@
+---
+import { getEntry } from 'astro:content';
+import { formatDate } from '../lib/format';
+
+const now = await getEntry('now', 'now');
+if (!now) throw new Error('src/content/now.md is missing');
+const { items, updated } = now.data;
+const isTodo = (s: string) => s.trim().startsWith('[');
+---
+<div class="m upd">updated <span class:list={{ todo: !updated }}>{updated ? formatDate(updated) : '[date]'}</span></div>
+<dl class="now">
+  {
+    items.map((it) => (
+      <div class="it">
+        <dt class:list={['m', it.side]}>{it.k}</dt>
+        <dd class:list={{ todo: isTodo(it.v) }}>{it.v}</dd>
+      </div>
+    ))
+  }
+</dl>
+<style>
+  .upd {
+    font-size: 12px;
+    color: var(--fg3);
+  }
+  .now {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--line);
+  }
+  .it {
+    display: flex;
+    gap: 24px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+  }
+  dt {
+    flex: 0 0 110px;
+    font-size: 13px;
+    color: var(--acc);
+    padding-top: 2px;
+  }
+  dt.life {
+    color: var(--acc2);
+  }
+  dd {
+    font-size: 16px;
+  }
+</style>

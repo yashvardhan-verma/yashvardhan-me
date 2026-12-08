@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import NowList from '../components/NowList.astro';
+---
+<Base title="Now" description="What I'm focused on right now." section="now">
+  <PageIntro
+    kicker="~/now"
+    title="Now"
+    standfirst="What I'm building, studying and practising at the moment. One file: src/content/now.md."
+  />
+  <div class="wrap body">
+    <div class="list"><NowList /></div>
+  </div>
+</Base>
+<style>
+  .body {
+    padding-bottom: var(--section);
+  }
+  .list {
+    max-width: var(--read);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+</style>

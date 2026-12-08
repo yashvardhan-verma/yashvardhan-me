@@ -1,0 +1,328 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import SectionMarker from '../components/SectionMarker.astro';
+import portrait from '../assets/images/portrait.jpeg';
+import { SITE } from '../site';
+
+const journey = [
+  {
+    when: '[year]',
+    title: '[Where it started]',
+    body: '[The first thing you built, or the moment programming clicked.]',
+    current: false,
+  },
+  {
+    when: '[years]',
+    title: "Master's: graph language models",
+    body: 'Academic work in computer vision and audio classification, and a thesis on graph language models. [University, one line on what you found.]',
+    current: false,
+  },
+  {
+    when: '[year] — now',
+    title: 'Backend & applied AI in production',
+    body: 'Government platforms, AI-powered internal tools and production apps: automated driving tests, LLM call scoring, a health-data backend brought from seconds to milliseconds. [Company or role, if you want it named.]',
+    current: true,
+  },
+];
+const principles = [
+  { k: 'look inside', v: 'Understand how things work internally before trusting them.' },
+  { k: 'build to learn', v: 'Experiment with the technology. Writing a key-value store teaches more than reading about one.' },
+  { k: 'real world first', v: 'Systems are judged in production: scale, latency, messy data, reliability.' },
+  { k: '[your fourth]', v: '[Another principle you actually work by.]' },
+];
+const outside = [
+  { label: 'Running', type: 'running' },
+  { label: 'Swimming', type: 'swimming' },
+  { label: 'Guitar', type: 'music' },
+  { label: 'Drums', type: 'music' },
+  { label: 'Music', type: 'music' },
+];
+const isTodo = (s: string) => s.trim().startsWith('[');
+/** Render "text [todo]" with the bracketed tail muted. */
+const split = (s: string) => {
+  const i = s.indexOf('[');
+  return i <= 0 ? { text: i === 0 ? '' : s, todo: i === 0 ? s : '' } : { text: s.slice(0, i), todo: s.slice(i) };
+};
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  url: SITE.url,
+  jobTitle: 'Software engineer',
+  address: { '@type': 'PostalAddress', addressLocality: 'Noida', addressCountry: 'IN' },
+  sameAs: Object.values(SITE.socials),
+};
+---
+<Base title="About" description="Software engineer in Noida, India, working mostly in backend engineering and applied AI." section="about" jsonLd={ld}>
+  <section class="wrap hero">
+    <div class="hero-text">
+      <div class="m k">~/about</div>
+      <h1 class="h1">Hi, I'm Yashvardhan.</h1>
+      <p class="s sf">
+        I'm a software engineer in Noida, India, working mostly in backend engineering and applied AI. I like
+        understanding how things work inside, experimenting, and building systems that work in the real world.
+      </p>
+    </div>
+    <div class="portrait">
+      <Picture
+        src={portrait}
+        alt="Portrait of Yashvardhan"
+        formats={['avif', 'webp']}
+        widths={[320, 640]}
+        sizes="320px"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </section>
+
+  <section aria-labelledby="journey-h" class="section">
+    <div class="wrap split">
+      <div class="split-l"><SectionMarker index="01" id="journey-h" title="The journey so far" size="md" /></div>
+      <ol class="journey">
+        {
+          journey.map((j) => {
+            const b = split(j.body);
+            return (
+              <li>
+                <span class:list={['jdot', { current: j.current }]} aria-hidden="true" />
+                <span class:list={['m', 'jwhen', { todo: isTodo(j.when) }]}>{j.when}</span>
+                <h3 class:list={['jt', { todo: isTodo(j.title) }]}>{j.title}</h3>
+                <p class="s jb">
+                  {b.text}
+                  {b.todo && <span class="todo">{b.todo}</span>}
+                </p>
+              </li>
+            );
+          })
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="approach-h" class="section">
+    <div class="wrap stack">
+      <SectionMarker index="02" id="approach-h" title="How I learn and solve problems" size="md" />
+      <div class="principles">
+        {
+          principles.map((p) => (
+            <div class="pr">
+              <span class:list={['m', 'pk', { todo: isTodo(p.k) }]}>{p.k}</span>
+              <p class:list={{ todo: isTodo(p.v) }}>{p.v}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="outside-h" class="section">
+    <div class="wrap split">
+      <div class="split-l"><SectionMarker index="03" id="outside-h" title="Outside technology" side="life" size="md" /></div>
+      <div class="split-r">
+        <p class="s big">
+          I run and work on my endurance, I'm learning to swim, and I play guitar and drums. I like picking up new
+          things and trying different interests. <span class="todo">[A sentence in your own voice about why these matter to you.]</span>
+        </p>
+        <div class="chips">
+          {outside.map((o) => <a class="chip chip--life" href={`/journal/?type=${o.type}`}>{o.label}</a>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-h" class="section why">
+    <div class="wrap stack-24">
+      <h2 id="why-h" class="m why-h">04 · what motivates me</h2>
+      <p class="s quote todo">“[In your own words: what keeps you building, learning and writing.]”</p>
+      <div class="contact">
+        <a href={`mailto:${SITE.email}`} class="acc">Say hello →</a>
+        <span class="todo">[Résumé (PDF)]</span>
+        <a href={SITE.socials.github}>GitHub</a>
+        <a href={SITE.socials.linkedin}>LinkedIn</a>
+      </div>
+    </div>
+  </section>
+  <span slot="footer">{SITE.email}</span>
+</Base>
+
+<style>
+  .hero {
+    padding-top: var(--section);
+    padding-bottom: 80px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 72px;
+    align-items: flex-end;
+  }
+  .hero-text {
+    flex: 999 1 560px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .k {
+    font-size: 13px;
+    color: var(--acc);
+  }
+  .h1 {
+    font-size: clamp(44px, 5.6vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+  }
+  .sf {
+    font-size: 26px;
+    line-height: 1.5;
+    color: var(--fg2);
+    max-width: 720px;
+  }
+  .portrait {
+    flex: 1 1 260px;
+    max-width: 320px;
+  }
+  .portrait :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 16px;
+    background: var(--bg2);
+  }
+  .section > .wrap {
+    padding-top: 88px;
+    padding-bottom: 88px;
+  }
+  .split {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 72px;
+  }
+  .split-l {
+    flex: 1 1 280px;
+  }
+  .split-r {
+    flex: 2 1 560px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .journey {
+    flex: 2 1 560px;
+    min-width: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 24px;
+    border-left: 1px solid var(--line2);
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .journey li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .jdot {
+    position: absolute;
+    left: -30px;
+    top: 6px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 2px solid var(--fg3);
+    background: var(--bg);
+  }
+  .jdot.current {
+    border: 0;
+    background: var(--acc);
+  }
+  .jwhen {
+    font-size: 12px;
+    color: var(--fg3);
+  }
+  .jt {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .jb {
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--fg2);
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 40px 32px;
+  }
+  .pr {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line2);
+  }
+  .pk {
+    font-size: 12px;
+    color: var(--acc);
+  }
+  .pk.todo {
+    color: var(--fg3);
+  }
+  .pr p {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .big {
+    font-size: 22px;
+    line-height: 1.6;
+  }
+  .why {
+    background: var(--bg2);
+  }
+  .why > .wrap {
+    padding-top: var(--section);
+    padding-bottom: var(--section);
+  }
+  .stack-24 {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .why-h {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--acc);
+  }
+  .quote {
+    font-size: clamp(28px, 3.4vw, 44px);
+    line-height: 1.3;
+    font-style: italic;
+    max-width: 960px;
+  }
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    padding-top: 24px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .contact > * {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .acc {
+    color: var(--acc);
+  }
+</style>

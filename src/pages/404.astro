@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Not found" noindexSearch>
+  <div class="wrap nf">
+    <div class="m k">404 · span not found</div>
+    <h1 class="display">Nothing at this path.</h1>
+    <p class="lede">Old <code class="m">/projects</code> and <code class="m">/posts</code> links now live under Work and Writing.</p>
+    <div class="links">
+      <a href="/" class="arrow-link">Home</a>
+      <a href="/work/" class="arrow-link">Work</a>
+      <a href="/writing/" class="arrow-link">Writing</a>
+    </div>
+  </div>
+</Base>
+<style>
+  .nf { padding-top: var(--section); padding-bottom: var(--section); display: flex; flex-direction: column; gap: 24px; }
+  .k { font-size: 13px; color: var(--acc); }
+  .links { display: flex; gap: 24px; }
+</style>

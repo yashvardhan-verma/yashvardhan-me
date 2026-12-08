@@ -1,0 +1,200 @@
+---
+// The one technical set piece (docs/HANDOVER.md "Trace hero").
+// Server-renders every span and the root detail; a tiny script handles selection.
+// Without JS the root detail shows and the rows are inert.
+type Kind = 'root' | 'eng' | 'exp' | 'life';
+const spans: { id: string; name: string; kind: Kind; l: number; w: number; title: string; body: string }[] = [
+  { id: 'root', name: 'GET /yashvardhan', kind: 'root', l: 0, w: 100, title: 'Yashvardhan', body: 'Software engineer in Noida, India. Backend engineering and applied AI, plus running, swimming, guitar and drums. Pick a span to see how it breaks down.' },
+  { id: 'backend', name: 'engineer.backend', kind: 'eng', l: 2, w: 66, title: 'Backend & distributed systems', body: 'APIs, databases and services built for scale and latency: FastAPI, Django, Node.js, PostgreSQL, MongoDB.' },
+  { id: 'ai', name: 'engineer.applied_ai', kind: 'eng', l: 18, w: 58, title: 'Applied AI', body: 'LLMs, RAG and computer vision in production: call-quality scoring and camera-based driving tests.' },
+  { id: 'infra', name: 'engineer.infra', kind: 'eng', l: 30, w: 50, title: 'Cloud & infrastructure', body: 'AWS, Azure, Docker, Nginx and Linux. Making slow or manual systems fast and automated.' },
+  { id: 'learn', name: 'explorer.learning', kind: 'exp', l: 6, w: 92, title: 'Learning by building', body: 'A key-value store in C++, state machines, audio classification, and a master’s thesis on graph language models.' },
+  { id: 'run', name: 'life.running', kind: 'life', l: 50, w: 36, title: 'Running', body: 'Building endurance. Milestones and training notes go in the journal.' },
+  { id: 'swim', name: 'life.swimming', kind: 'life', l: 62, w: 22, title: 'Swimming', body: 'Learning to swim, logged session by session.' },
+  { id: 'music', name: 'life.music', kind: 'life', l: 56, w: 42, title: 'Music', body: 'Playing guitar and drums, and exploring music in general.' },
+];
+const root = spans[0];
+---
+<div class="trace" data-trace data-sel="root">
+  <div class="m head">
+    <span><span class="acc">trace</span>&nbsp;&nbsp;GET /yashvardhan</span>
+    <span>200 OK · {spans.length} spans</span>
+  </div>
+  <div class="rows" role="group" aria-label="Trace spans: pick one to see details">
+    {
+      spans.map((s) => (
+        <button
+          type="button"
+          class:list={['span', s.kind]}
+          data-span={s.id}
+          data-title={s.title}
+          data-body={s.body}
+          data-name={s.name}
+          data-kind={s.kind}
+          aria-pressed={s.id === 'root' ? 'true' : 'false'}
+          aria-controls="trace-detail"
+        >
+          <span class="m label">{s.name}</span>
+          <span class="track" aria-hidden="true">
+            <span class="bar" style={`left:${s.l}%;width:${s.w}%`} />
+          </span>
+        </button>
+      ))
+    }
+  </div>
+  <div class="detail" id="trace-detail" aria-live="polite">
+    <div class:list={['m', 'dname', root.kind]} data-dname>{root.name}</div>
+    <div class="dtitle" data-dtitle>{root.title}</div>
+    <p class="dbody" data-dbody>{root.body}</p>
+  </div>
+</div>
+
+<style>
+  .trace {
+    --c-root: var(--fg3);
+    --c-eng: var(--acc);
+    --c-exp: var(--fg2);
+    --c-life: var(--acc2);
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-panel);
+    overflow: hidden;
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--fg3);
+  }
+  .acc {
+    color: var(--acc);
+  }
+  .rows {
+    padding: 10px 8px;
+  }
+  .span {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--fg);
+    text-align: left;
+    transition: background-color var(--ease);
+  }
+  .span:hover,
+  .span[aria-pressed='true'] {
+    background: var(--bg3);
+  }
+  .label {
+    flex: 0 0 168px;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--fg2);
+    transition: color var(--ease);
+  }
+  .track {
+    flex: 1 1 auto;
+    position: relative;
+    height: 12px;
+    background: var(--bg3);
+    border-radius: 3px;
+  }
+  .span[aria-pressed='true'] .track,
+  .span:hover .track {
+    background: var(--line);
+  }
+  .bar {
+    position: absolute;
+    top: 0;
+    height: 12px;
+    border-radius: 3px;
+    transition: opacity var(--ease);
+  }
+  .root .bar { background: var(--c-root); }
+  .eng .bar { background: var(--c-eng); }
+  .exp .bar { background: var(--c-exp); }
+  .life .bar { background: var(--c-life); }
+
+  .root[aria-pressed='true'] .label { color: var(--c-root); }
+  .eng[aria-pressed='true'] .label { color: var(--c-eng); }
+  .exp[aria-pressed='true'] .label { color: var(--c-exp); }
+  .life[aria-pressed='true'] .label { color: var(--c-life); }
+
+  /* A span other than the root is selected: the rest drop to 45%. */
+  .trace:not([data-sel='root']) .span[aria-pressed='false'] .bar {
+    opacity: 0.45;
+  }
+
+  .detail {
+    margin: 0 20px 20px;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-btn);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 140px;
+  }
+  .dname {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .dname.root { color: var(--c-root); }
+  .dname.eng { color: var(--c-eng); }
+  .dname.exp { color: var(--c-exp); }
+  .dname.life { color: var(--c-life); }
+  .dtitle {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .dbody {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--fg2);
+  }
+  @media (max-width: 480px) {
+    .label {
+      flex-basis: 128px;
+    }
+  }
+</style>
+
+<script>
+  import { haptic } from '../lib/haptics';
+
+  document.querySelectorAll<HTMLElement>('[data-trace]').forEach((trace) => {
+    const name = trace.querySelector<HTMLElement>('[data-dname]')!;
+    const title = trace.querySelector<HTMLElement>('[data-dtitle]')!;
+    const body = trace.querySelector<HTMLElement>('[data-dbody]')!;
+    const buttons = [...trace.querySelectorAll<HTMLButtonElement>('[data-span]')];
+
+    // Enter/Space select via native <button>; Tab moves between rows.
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.span!;
+        if (trace.dataset.sel === id) return;
+        trace.dataset.sel = id;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        name.textContent = btn.dataset.name!;
+        name.className = `m dname ${btn.dataset.kind}`;
+        title.textContent = btn.dataset.title!;
+        body.textContent = btn.dataset.body!;
+        haptic();
+      });
+    });
+  });
+</script>

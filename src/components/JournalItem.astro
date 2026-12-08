@@ -1,0 +1,130 @@
+---
+// One journal entry: type chip, title, optional Figure, serif body, stats row (<dl>).
+import { render } from 'astro:content';
+import Figure from './Figure.astro';
+import { formatDate } from '../lib/format';
+import type { JournalEntry } from '../lib/content';
+
+interface Props {
+  entry: JournalEntry;
+  /** On the list the title links to the entry page; on the entry page it is the h1. */
+  standalone?: boolean;
+}
+const { entry, standalone = false } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const isTodo = (s: string) => s.trim().startsWith('[');
+const date = d.draft ? '[date]' : formatDate(d.date);
+---
+<div class="entry" data-type={d.type}>
+  <div class="m when">
+    <time datetime={d.date.toISOString()} class:list={{ todo: d.draft }}>{date}</time>
+    {d.draft && <span class="draft">draft · dev only</span>}
+  </div>
+  <div class="main">
+    <div><span class="type-chip">{d.label ?? d.type}</span></div>
+    {
+      standalone ? (
+        <h1 class:list={['t', 't-lg', { todo: isTodo(d.title) }]}>{d.title}</h1>
+      ) : (
+        <h2 class="t">
+          <a href={`/journal/${entry.id}/`} class:list={{ todo: isTodo(d.title) }}>
+            {d.title}
+          </a>
+        </h2>
+      )
+    }
+    {d.photo && <Figure {...d.photo} ratio="3 / 2" priority={standalone} />}
+    <div class="body s"><Content /></div>
+    {
+      d.stats.length > 0 && (
+        <dl class="m stats">
+          {d.stats.map((s) => (
+            <div>
+              <dt>{s.k}</dt>
+              <dd class:list={{ todo: isTodo(s.v) }}>{s.v}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+  </div>
+</div>
+<style>
+  .entry {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
+  }
+  .when {
+    flex: 0 0 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--fg3);
+    padding-top: 4px;
+  }
+  .draft {
+    font-size: 11px;
+    color: var(--acc);
+  }
+  .main {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .t {
+    font-size: 26px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  .t-lg {
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  .t a.todo {
+    color: var(--fg3);
+  }
+  .t a:hover {
+    color: var(--acc2);
+  }
+  .main :global(.figure) {
+    margin: 4px 0;
+  }
+  .body {
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--fg2);
+  }
+  .body :global(p) {
+    margin: 0 0 0.8em;
+  }
+  .body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+  .stats {
+    margin-top: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    font-size: 13px;
+  }
+  .stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .stats dt {
+    color: var(--fg3);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+</style>

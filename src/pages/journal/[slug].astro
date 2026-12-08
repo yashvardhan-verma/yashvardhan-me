@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import JournalItem from '../../components/JournalItem.astro';
+import { getJournal, type JournalEntry } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getJournal()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+interface Props {
+  entry: JournalEntry;
+}
+const { entry } = Astro.props;
+const d = entry.data;
+---
+<Base
+  title={d.title}
+  description={`Journal · ${d.label ?? d.type}`}
+  section="journal"
+  type="article"
+  publishedTime={d.date}
+  image={d.photo?.src}
+  imageAlt={d.photo?.alt}
+>
+  <div class="wrap page">
+    <nav aria-label="Breadcrumb" class="m crumbs">
+      <a class="nl" href="/">~</a><span>/</span><a class="nl" href="/journal/">journal</a><span>/</span>
+      <a class="nl" href={`/journal/?type=${d.type}`}>{d.type}</a>
+    </nav>
+    <div class="entry-wrap"><JournalItem entry={entry} standalone /></div>
+    <a href="/journal/" class="m back">← all entries</a>
+  </div>
+  <a slot="footer" href="/journal/rss.xml" class="acc">Journal RSS</a>
+</Base>
+<style>
+  .page {
+    padding-top: 72px;
+    padding-bottom: var(--section);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .crumbs {
+    font-size: 13px;
+    color: var(--fg3);
+    display: flex;
+    gap: 8px;
+  }
+  .entry-wrap {
+    max-width: 880px;
+  }
+  .back {
+    font-size: 13px;
+    color: var(--acc2);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+</style>

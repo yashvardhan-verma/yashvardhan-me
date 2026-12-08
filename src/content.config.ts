@@ -63,6 +63,8 @@ const writing = defineCollection({
       category: z.enum(WRITING_CATEGORIES),
       tags: z.array(z.string()).default([]),
       cover: figure(image).optional(),
+      /** false = only on /writing, not on Home or in Recent updates (e.g. LeetCode notes). */
+      home: z.boolean().default(true),
       draft: z.boolean().default(false),
     }),
 });
@@ -104,6 +106,7 @@ const now = defineCollection({
 const interests = defineCollection({
   loader: file('./src/content/interests.yaml'),
   schema: z.object({
+    order: z.number().int(),
     title: z.string(),
     icon: z.enum(['run', 'swim', 'guitar', 'drums']),
     blurb: z.string(),

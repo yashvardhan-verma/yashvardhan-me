@@ -92,7 +92,7 @@ const ld = {
       {
         sections.map((h, i) => (
           <a class="nl" href={`#${h.slug}`}>
-            {String(i + 1).padStart(2, '0')} {h.text.replace(/^The /, '')}
+            {String(i + 1).padStart(2, '0')} {h.text.replace(/^The (.)/, (_, c) => c.toUpperCase())}
           </a>
         ))
       }

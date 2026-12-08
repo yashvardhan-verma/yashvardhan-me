@@ -1,0 +1,220 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import JournalItem from '../../components/JournalItem.astro';
+import { getJournal, journalTotals } from '../../lib/content';
+import { formatDate } from '../../lib/format';
+
+const entries = await getJournal();
+const year = new Date().getUTCFullYear();
+const totals = journalTotals(entries, year);
+const milestones = entries.filter((e) => e.data.milestone);
+const filters: [string, string][] = [
+  ['all', 'All'],
+  ['running', 'Running'],
+  ['swimming', 'Swimming'],
+  ['music', 'Music'],
+  ['books', 'Books'],
+  ['life', 'Life'],
+];
+const isTodo = (s: string) => s.trim().startsWith('[');
+---
+<Base title="Journal" description="A public log of training, music, books, milestones and the occasional random thought." section="journal" noindexSearch>
+  <PageIntro
+    kicker="~/journal · life beyond code"
+    title="Journal"
+    standfirst="A public log of training, music, books, milestones and the occasional random thought. It doesn't need to be technical."
+    side="life"
+  >
+    <div class="chips filters" role="group" aria-label="Filter entries" data-filters>
+      {
+        filters.map(([id, label]) => (
+          <button type="button" class="chip" data-filter={id} aria-pressed={id === 'all' ? 'true' : 'false'}>
+            {label}
+          </button>
+        ))
+      }
+    </div>
+  </PageIntro>
+
+  <div class="wrap layout">
+    <div class="list" data-entries>
+      {entries.length ? entries.map((e) => <JournalItem entry={e} />) : <p class="meta empty">No entries yet.</p>}
+      <p class="meta empty" data-empty hidden>No entries of this type yet.</p>
+    </div>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="m ph">{year} so far</div>
+        <dl class="totals">
+          <div><dt class="m">km run</dt><dd>{totals.km}</dd></div>
+          <div><dt class="m">swims</dt><dd>{totals.swims}</dd></div>
+          <div><dt class="m">books</dt><dd>{totals.books}</dd></div>
+          <div><dt class="m">entries</dt><dd>{totals.entries}</dd></div>
+        </dl>
+        <p class="note">Summed from entry front matter at build time. Drafts don't count.</p>
+      </div>
+      <div class="ms">
+        <div class="m ph">milestones</div>
+        {
+          milestones.length ? (
+            <ul class="ms-list">
+              {milestones.map((m) => (
+                <li>
+                  <a href={`/journal/${m.id}/`} class:list={{ todo: isTodo(m.data.title) }}>{m.data.title}</a>
+                  <span class:list={['m', 'ms-d', { todo: m.data.draft }]}>
+                    {m.data.draft ? '[date]' : formatDate(m.data.date)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="note">None yet. Set <code>milestone: true</code> on an entry.</p>
+          )
+        }
+      </div>
+      <a class="m rss" href="/journal/rss.xml">Subscribe to the journal (RSS) →</a>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .filters {
+    padding-top: 16px;
+  }
+  .layout {
+    padding-top: 24px;
+    padding-bottom: var(--section);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 72px;
+    align-items: flex-start;
+  }
+  .list {
+    flex: 999 1 640px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .empty {
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
+  }
+  .empty[hidden] {
+    display: none;
+  }
+  .side {
+    flex: 1 1 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .panel {
+    padding: 24px;
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-panel);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .ph {
+    font-size: 12px;
+    color: var(--fg3);
+  }
+  .totals {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+  }
+  .totals dt {
+    font-size: 11px;
+    color: var(--fg3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .totals dd {
+    margin-top: 4px;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .note {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--fg3);
+  }
+  .ms {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ms-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .ms-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .ms-d {
+    font-size: 12px;
+    color: var(--fg3);
+    white-space: nowrap;
+  }
+  .rss {
+    font-size: 13px;
+    color: var(--acc2);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  /* Filtered-out entries. With JS off, all entries show. */
+  .list :global([data-type][hidden]) {
+    display: none;
+  }
+</style>
+
+<script>
+  import { haptic } from '../../lib/haptics';
+
+  const group = document.querySelector<HTMLElement>('[data-filters]');
+  const items = [...document.querySelectorAll<HTMLElement>('[data-entries] [data-type]')];
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  const valid = new Set(['all', 'running', 'swimming', 'music', 'books', 'life']);
+
+  function apply(type: string, push: boolean) {
+    if (!valid.has(type)) type = 'all';
+    group?.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.filter === type));
+    });
+    let shown = 0;
+    for (const el of items) {
+      const on = type === 'all' || el.dataset.type === type;
+      el.hidden = !on;
+      if (on) shown++;
+    }
+    if (empty) empty.hidden = shown > 0 || items.length === 0;
+    if (push) {
+      const url = new URL(location.href);
+      if (type === 'all') url.searchParams.delete('type');
+      else url.searchParams.set('type', type);
+      history.replaceState(null, '', url);
+    }
+  }
+
+  group?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-filter]');
+    if (!btn || btn.getAttribute('aria-pressed') === 'true') return;
+    apply(btn.dataset.filter!, true);
+    haptic();
+  });
+
+  apply(new URLSearchParams(location.search).get('type') ?? 'all', false);
+</script>

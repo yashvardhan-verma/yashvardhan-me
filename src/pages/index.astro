@@ -1,4 +1,423 @@
 ---
-import Base from "../layouts/Base.astro";
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import TraceHero from '../components/TraceHero.astro';
+import SectionMarker from '../components/SectionMarker.astro';
+import WorkRow from '../components/WorkRow.astro';
+import PostRow from '../components/PostRow.astro';
+import CategoryChips from '../components/CategoryChips.astro';
+import NowList from '../components/NowList.astro';
+import Timeline, { type TimelineItem } from '../components/Timeline.astro';
+import { getFeaturedWork, getJournal, getPosts, getWork } from '../lib/content';
+import { formatDate } from '../lib/format';
+import { SITE } from '../site';
+
+const featured = await getFeaturedWork();
+const posts = await getPosts();
+const homePosts = posts.filter((p) => p.data.home);
+const latestPosts = homePosts.slice(0, 2);
+const interests = (await getCollection('interests')).sort((a, b) => a.data.order - b.data.order);
+const journal = await getJournal();
+const work = await getWork();
+
+const interests_ = ['distributed systems', 'system design', 'LLMs & RAG', 'computer vision', 'AWS · Linux · DevOps'];
+
+const doRows = [
+  {
+    path: 'backend/',
+    title: 'Backend & distributed systems',
+    body: 'Services, APIs and data layers that stay fast under load: indexing, caching, query tuning and clean service boundaries.',
+    tools: 'Python · FastAPI · Flask · Django · Node.js · PostgreSQL · MongoDB',
+  },
+  {
+    path: 'applied-ai/',
+    title: 'Applied AI',
+    body: 'LLMs, RAG and computer vision built into real products, where results have to be consistent and explainable.',
+    tools: 'LLMs · RAG · LangChain · PyTorch · TensorFlow · OpenCV',
+  },
+  {
+    path: 'infra/',
+    title: 'Cloud & infrastructure',
+    body: 'Shipping it and keeping it running: cloud, containers, Linux and the plumbing that makes deploys boring.',
+    tools: 'AWS · Azure · Docker · Nginx · Linux · Git',
+  },
+];
+
+// Recent updates: journal entries + publish events, newest first.
+type Dated = TimelineItem & { at: number };
+const updates: Dated[] = [
+  ...journal.map((j) => ({
+    at: j.data.date.valueOf(),
+    date: j.data.draft ? '[date]' : formatDate(j.data.date),
+    kind: j.data.label ?? j.data.type,
+    title: j.data.title,
+    href: `/journal/${j.id}/`,
+    side: 'life' as const,
+  })),
+  ...homePosts.map((p) => ({
+    at: p.data.date.valueOf(),
+    date: formatDate(p.data.date),
+    kind: 'writing',
+    title: `Published “${p.data.title}”`,
+    href: `/writing/${p.id}/`,
+    side: 'engineering' as const,
+  })),
+  ...work.map((w) => ({
+    at: w.data.date.valueOf(),
+    date: formatDate(w.data.date),
+    kind: 'work',
+    title: `Case study: ${w.data.shortTitle ?? w.data.title}`,
+    href: `/work/${w.id}/`,
+    side: 'engineering' as const,
+  })),
+]
+  .sort((a, b) => b.at - a.at)
+  .slice(0, 5);
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  url: SITE.url,
+  jobTitle: 'Software engineer',
+  email: `mailto:${SITE.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Noida', addressCountry: 'IN' },
+  sameAs: Object.values(SITE.socials),
+};
+const links = [
+  { label: 'GitHub', href: SITE.socials.github },
+  { label: 'LinkedIn', href: SITE.socials.linkedin },
+  { label: 'X / Twitter', href: SITE.socials.twitter },
+  { label: 'Email', href: `mailto:${SITE.email}` },
+];
+const isTodo = (s: string) => s.trim().startsWith('[');
 ---
-<Base footer="full"><div class="wrap"><h1 class="display">Home (todo)</h1></div></Base>
+<Base footer="full" jsonLd={ld}>
+  <section aria-labelledby="hero-h" class="wrap hero">
+    <div class="hero-text">
+      <div class="m loc">
+        <span class="dot" aria-hidden="true"></span>
+        <span>{SITE.name} · software engineer · {SITE.location}</span>
+      </div>
+      <h1 id="hero-h" class="display">I build backend systems that hold up in production.</h1>
+      <p class="lede intro-p">
+        My work sits where backend engineering meets applied AI: scale, latency, messy data and reliability. I like
+        taking things apart to see how they work, then building the version that survives real traffic.
+      </p>
+      <ul class="m tags" aria-label="Primary interests">
+        {interests_.map((t) => <li class="tag">{t}</li>)}
+      </ul>
+      <div class="links">
+        {
+          links.map((l) => (
+            <a href={l.href} class="arrow-link">
+              {l.label} <Icon name="arrow-up-right" size={14} />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+    <div class="hero-trace">
+      <TraceHero />
+    </div>
+  </section>
+
+  <section aria-labelledby="do-h" class="section">
+    <div class="wrap split">
+      <div class="split-l">
+        <SectionMarker index="01 / engineer" id="do-h" title="What I do">
+          <p class="p17">
+            Government platforms, AI-powered internal tools and production apps. The common thread: making slow or
+            manual systems fast and automated.
+          </p>
+        </SectionMarker>
+      </div>
+      <div class="split-r do-rows">
+        {
+          doRows.map((r) => (
+            <div class="do-row">
+              <div class="m do-path">{r.path}</div>
+              <div class="do-main">
+                <h3 class="h3">{r.title}</h3>
+                <p class="do-body">{r.body}</p>
+                <div class="m do-tools">{r.tools}</div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="work-h" class="section">
+    <div class="wrap stack-40">
+      <div class="sec-head">
+        <SectionMarker index="02 / work" id="work-h" title="Selected work" />
+        <a href="/work/" class="arrow-link">All case studies <Icon name="arrow-right" size={14} /></a>
+      </div>
+      <div class="rows">
+        {featured.map((w, i) => <WorkRow entry={w} index={i + 1} />)}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="write-h" class="section">
+    <div class="wrap stack-40">
+      <div class="sec-head">
+        <SectionMarker index="03 / writing" id="write-h" title="Writing & thoughts" />
+        <a href="/writing/" class="arrow-link">All posts <Icon name="arrow-right" size={14} /></a>
+      </div>
+      <div class="rows">
+        {latestPosts.map((p) => <PostRow entry={p} />)}
+      </div>
+      <CategoryChips showAll={false} label="browse" />
+    </div>
+  </section>
+
+  <section aria-labelledby="life-h" class="section">
+    <div class="wrap stack-48">
+      <div class="sec-head">
+        <div class="life-intro">
+          <SectionMarker index="04 / individual" id="life-h" title="Beyond engineering" side="life">
+            <p class="p17">
+              Running, swimming, guitar and drums. Away from the keyboard I'm still learning in public, and the
+              progress goes in the journal.
+            </p>
+          </SectionMarker>
+        </div>
+        <a href="/journal/" class="arrow-link">Open the journal <Icon name="arrow-right" size={14} /></a>
+      </div>
+      <div class="cards">
+        {
+          interests.map(({ data: c }) => (
+            <a class="card" href={`/journal/?type=${c.journalType}`}>
+              <Icon name={c.icon} size={24} stroke="var(--acc2)" strokeWidth={1.8} />
+              <h3 class="card-t">{c.title}</h3>
+              <p class="card-b">{c.blurb}</p>
+              <dl class="m card-dl">
+                {c.stats.map((s) => (
+                  <>
+                    <dt>{s.k}</dt>
+                    <dd class:list={{ todo: isTodo(s.v) }}>{s.v}</dd>
+                  </>
+                ))}
+              </dl>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="now" aria-labelledby="now-h" class="section">
+    <div class="wrap now-split">
+      <div class="now-l">
+        <SectionMarker index="05 / explorer" id="now-h" title="Currently exploring" side="explorer" />
+        <NowList />
+      </div>
+      <div class="now-r">
+        <SectionMarker index="06 / log" id="log-h" title="Recent updates" side="explorer">
+          <div class="m sub">work, writing and life, newest first</div>
+        </SectionMarker>
+        <Timeline items={updates} />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-top: var(--section);
+    padding-bottom: 104px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px;
+    align-items: center;
+  }
+  .hero-text {
+    flex: 1 1 540px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .hero-trace {
+    flex: 1 1 460px;
+    min-width: 0;
+  }
+  .loc {
+    font-size: 13px;
+    color: var(--fg3);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--acc);
+  }
+  .intro-p {
+    max-width: 580px;
+  }
+  .tags {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tags .tag {
+    font-size: 13px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+  }
+  .p17 {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--fg2);
+  }
+  .split {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 64px;
+  }
+  .split-l {
+    flex: 1 1 300px;
+  }
+  .split-r {
+    flex: 2 1 600px;
+    min-width: 0;
+  }
+  .do-rows {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--line);
+  }
+  .do-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+  }
+  .do-path {
+    flex: 0 0 140px;
+    font-size: 14px;
+    color: var(--acc);
+    padding-top: 4px;
+  }
+  .do-main {
+    flex: 1 1 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .do-body {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--fg2);
+  }
+  .do-tools {
+    font-size: 12px;
+    color: var(--fg3);
+  }
+  .stack-40 {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .stack-48 {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px 64px;
+    flex-wrap: wrap;
+  }
+  .rows {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--line);
+  }
+  .life-intro {
+    max-width: 640px;
+  }
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .card {
+    flex: 1 1 250px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 24px;
+    border-top: 2px solid var(--acc2);
+  }
+  .card:hover {
+    color: var(--fg);
+  }
+  .card:hover .card-t {
+    color: var(--acc2);
+  }
+  .card-t {
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    transition: color var(--ease);
+  }
+  .card-b {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--fg2);
+  }
+  .card-dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 16px;
+    font-size: 12px;
+  }
+  .card-dl dt {
+    color: var(--fg3);
+  }
+  .card-dl dd:not(.todo) {
+    color: var(--acc2);
+  }
+  .now-split {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 64px;
+  }
+  .now-l {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .now-r {
+    flex: 1 1 480px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .sub {
+    font-size: 12px;
+    color: var(--fg3);
+  }
+</style>

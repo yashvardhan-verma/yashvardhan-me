@@ -17,6 +17,8 @@ function canSwitchTick(): boolean {
 }
 
 export function hapticsSupported(): boolean {
+  // Desktop Chrome has navigator.vibrate but no motor: only offer haptics on touch devices.
+  if (!matchMedia('(pointer: coarse)').matches) return false;
   return canVibrate() || canSwitchTick();
 }
 

@@ -1,0 +1,36 @@
+---
+// Mono index line ("02 / work") over the h2. Accent follows the side.
+interface Props {
+  index: string;
+  id: string;
+  title: string;
+  side?: 'engineer' | 'life' | 'explorer';
+  size?: 'lg' | 'md';
+}
+const { index, id, title, side = 'engineer', size = 'lg' } = Astro.props;
+---
+<div class="marker">
+  <div class:list={['m', 'idx', side]}>{index}</div>
+  <h2 id={id} class:list={['h2', size]}>{title}</h2>
+  <slot />
+</div>
+<style>
+  .marker {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .idx {
+    font-size: 13px;
+    color: var(--acc);
+  }
+  .idx.life {
+    color: var(--acc2);
+  }
+  .idx.explorer {
+    color: var(--fg2);
+  }
+  .h2.md {
+    font-size: 36px;
+  }
+</style>

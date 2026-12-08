@@ -1,0 +1,71 @@
+---
+// 1px rail, 11px dots: orange for work/writing, blue for life.
+export interface TimelineItem {
+  date: string;
+  kind: string;
+  title: string;
+  href?: string;
+  side: 'engineering' | 'life';
+}
+interface Props {
+  items: TimelineItem[];
+}
+const { items } = Astro.props;
+const isTodo = (s: string) => s.trim().startsWith('[');
+---
+<ol class="tl">
+  {
+    items.map((it) => (
+      <li>
+        <span class:list={['dot', it.side]} aria-hidden="true" />
+        <span class="m when">
+          <span class:list={{ todo: isTodo(it.date) }}>{it.date}</span> · {it.kind}
+        </span>
+        {it.href ? (
+          <a href={it.href} class:list={['t', { todo: isTodo(it.title) }]}>{it.title}</a>
+        ) : (
+          <span class:list={['t', { todo: isTodo(it.title) }]}>{it.title}</span>
+        )}
+      </li>
+    ))
+  }
+</ol>
+<style>
+  .tl {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 20px;
+    border-left: 1px solid var(--line2);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .dot {
+    position: absolute;
+    left: -26px;
+    top: 5px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--acc);
+  }
+  .dot.life {
+    background: var(--acc2);
+  }
+  .when {
+    font-size: 12px;
+    color: var(--fg3);
+  }
+  .t {
+    font-size: 17px;
+  }
+  a.t.todo:hover {
+    color: var(--acc);
+  }
+</style>
