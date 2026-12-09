@@ -33,12 +33,21 @@ function canSwitchTick(): boolean {
   return 'switch' in input; // Safari 17.4+
 }
 
-/** iOS path: no vibrate, but native switches. */
-const useSwitch = () => coarse() && !canVibrate() && canSwitchTick();
+/** iPhone/iPad (every iOS browser is WebKit; iPadOS reports itself as a Mac with touch). */
+function isIOS(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  return (
+    /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  );
+}
+
+/** iOS path: the native-switch tick. Feature check first, user agent as the fallback. */
+const useSwitch = () => !canVibrate() && (isIOS() || (coarse() && canSwitchTick()));
 
 export function hapticsSupported(): boolean {
-  // Desktop Chrome has navigator.vibrate but no motor: only offer haptics on touch devices.
-  return coarse() && (canVibrate() || canSwitchTick());
+  if (useSwitch()) return true;
+  // Desktop Chrome has navigator.vibrate but no motor: only offer it on touch devices.
+  return coarse() && canVibrate();
 }
 
 export function hapticsEnabled(): boolean {

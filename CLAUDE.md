@@ -28,7 +28,8 @@ Schemas in `src/content.config.ts`; a bad frontmatter field fails the build.
 
 - Invent nothing: no metrics, dates, stories or skills that aren't on the old site or given by Yashvardhan. `[bracketed]` text is a placeholder and must stay visible as a TODO (`<Todo>` or `.todo` class), never be replaced with made-up copy.
 - Tokens live only in `src/styles/tokens.css` (`.t-dark` default / `.t-light` on `<html>`). Orange `--acc` = engineering, blue `--acc2` = life; nothing else is coloured.
-- Only four things use client JS: trace hero, theme toggle, haptics toggle, journal filters (+ Pagefind, copy buttons). Keep it under 50 KB per page; no framework islands.
+- Only four things use client JS: trace hero, theme toggle, haptics toggle, journal filters (+ Pagefind, copy buttons, and the Umami analytics script in production builds, see `Base.astro`). Keep it under 50 KB per page; no framework islands.
+- iOS haptics only fire from a real tap on a switch label: `src/lib/haptics.ts` overlays invisible labels on the controls in `HAPTIC_TARGETS`. A scripted `label.click()` is silent on iOS.
 - Transitions ≤ 200ms on colour/opacity/background only; all neutralised under `prefers-reduced-motion`.
 - Ask before adding npm dependencies beyond the stack in docs/HANDOVER.md.
 
