@@ -16,9 +16,9 @@ metrics:
   - { value: Explainable, label: "consistent scores, with reasons" }
 metricCaption: evaluation per call · 3× productivity
 cover:
-  alt: Photo of the desk where the system was built
-  todo: "[photo · e.g. your desk, 2400×1200]"
-  caption: "[Caption: the desk where this got built]"
+  src: ./llm-qa-desk.jpg
+  alt: Office desk with a monitor and laptop showing code, a tablet playing music and a backlit keyboard
+  caption: The desk where this got built
 featured: 1
 ---
 
@@ -52,8 +52,6 @@ A FastAPI backend takes in streaming audio and text. For each call, RAG pulls th
     { from: 'api', to: 'db', label: 'persist' },
   ]}
 />
-
-<Figure todo="[screenshot · scoring view]" alt="Screenshot of the scoring view" caption="[Caption: what the QA team sees for each call]" ratio="16 / 9" />
 
 ## Key decisions
 

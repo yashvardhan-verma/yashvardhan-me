@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
-    "strava": "node scripts/fetch-strava.ts"
+    "strava": "node scripts/fetch-strava.ts",
+    "img": "node scripts/img.ts"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",
