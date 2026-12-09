@@ -15,11 +15,13 @@ metrics:
   - { value: "Zero", label: manual intervention in evaluation }
 metricCaption: scoring · no manual intervention
 cover:
-  alt: Photo from the driving test track
-  todo: "[photo · e.g. the test track or camera rig, 2400×1200]"
-  caption: "[Caption: what the photo shows]"
+  src: ./adts-team.jpg
+  alt: Group photo of six people standing outdoors under a tree
+  caption: "The team who built it. From left to right: Me, Aditya, Kartik, Abhishek, Prashant and Avinash."
 featured: 2
 ---
+
+import modasa from './adts-modasa.jpg';
 
 ## The problem
 
@@ -50,7 +52,7 @@ The system integrates multi-camera RTSP streams for real-time visual analysis, c
   ]}
 />
 
-<Figure todo="[screenshot · evaluation view]" alt="Screenshot of the evaluation view" caption="[Caption: what an examiner or candidate sees]" ratio="16 / 9" />
+<Figure src={modasa} alt="Four people crouching in front of an I ♥ MODASA sign" caption="Our internal team surviving in Modasa, 19 April 2025." ratio="4 / 3" />
 
 ## Key decisions
 
