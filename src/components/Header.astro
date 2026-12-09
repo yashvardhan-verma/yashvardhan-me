@@ -244,7 +244,7 @@ const { section } = Astro.props;
 </style>
 
 <script>
-  import { haptic, hapticsEnabled, hapticsSupported, setHapticsEnabled } from '../lib/haptics';
+  import { haptic, hapticsEnabled, hapticsSupported, initHaptics, setHapticsEnabled } from '../lib/haptics';
 
   // ---------- theme ----------
   const root = document.documentElement;
@@ -298,6 +298,7 @@ const { section } = Astro.props;
       renderHaptics(on);
       if (on) haptic(true);
     });
+    initHaptics(); // iOS: overlay labels on every control that ticks
   }
 
   // ---------- search (Pagefind, loaded on first open) ----------

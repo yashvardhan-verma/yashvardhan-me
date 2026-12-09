@@ -1,25 +1,44 @@
 // Haptic ticks — docs/HANDOVER.md "Haptics toggle".
-// Android/Chrome: navigator.vibrate. iOS Safari has no Vibration API; on iOS 18+ toggling a
-// hidden <input type="checkbox" switch> produces a system tick (see switchTick).
+//
+// Android: navigator.vibrate, called from the element's own click handler via haptic().
+//
+// iOS has no Vibration API. Safari plays its system tick only when the user's finger *natively*
+// activates the label of an <input type="checkbox" switch>; a scripted label.click() is silent.
+// So on iOS, while haptics are on, every tappable element in HAPTIC_TARGETS gets an invisible
+// <label for="haptic-switch"> laid over it. The real tap hits the label (tick), the switch's
+// change event fires inside that same tap, and we then click the element underneath so its own
+// handlers run (still inside the user gesture, which clipboard writes need).
+// The phone's Settings → Sounds & Haptics → System Haptics must be on.
 
 const KEY = 'haptics';
+const SWITCH_ID = 'haptic-switch';
 
-function canVibrate(): boolean {
-  return typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
-}
+/** Everything that should tick (handover: theme, trace spans, journal filters, chips; plus copy link). */
+const HAPTIC_TARGETS = [
+  '[data-theme-toggle]',
+  '[data-haptics-toggle]',
+  '[data-span]',
+  '[data-filter]',
+  'a.chip',
+  '[data-copy-link]',
+].join(',');
+
+const coarse = () => typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
+const canVibrate = () => typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
 
 function canSwitchTick(): boolean {
   if (typeof document === 'undefined') return false;
   const input = document.createElement('input');
   input.setAttribute('switch', '');
-  // Safari 17.4+ exposes the `switch` IDL attribute; only touch devices give a tick.
-  return 'switch' in input && matchMedia('(pointer: coarse)').matches;
+  return 'switch' in input; // Safari 17.4+
 }
+
+/** iOS path: no vibrate, but native switches. */
+const useSwitch = () => coarse() && !canVibrate() && canSwitchTick();
 
 export function hapticsSupported(): boolean {
   // Desktop Chrome has navigator.vibrate but no motor: only offer haptics on touch devices.
-  if (!matchMedia('(pointer: coarse)').matches) return false;
-  return canVibrate() || canSwitchTick();
+  return coarse() && (canVibrate() || canSwitchTick());
 }
 
 export function hapticsEnabled(): boolean {
@@ -37,31 +56,74 @@ export function setHapticsEnabled(on: boolean): void {
   try {
     localStorage.setItem(KEY, on ? 'on' : 'off');
   } catch {}
+  syncSwitchOverlays();
 }
 
-/**
- * iOS 18+: clicking the label of a native switch makes Safari play its system tick.
- * Same shape as the known-working technique: a fresh, display:none label + switch in <head>,
- * clicked synchronously inside the user's tap, then removed. The tap must not have passed
- * through an `await` first, or Safari treats it as script-initiated and stays silent.
- * The phone's Settings → Sounds & Haptics → System Haptics must be on.
- */
-function switchTick(): void {
-  const label = document.createElement('label');
-  label.setAttribute('aria-hidden', 'true');
-  label.style.display = 'none';
-  const input = document.createElement('input');
-  input.type = 'checkbox';
-  input.setAttribute('switch', '');
-  label.append(input);
-  document.head.append(label);
-  label.click();
-  label.remove();
-}
-
-/** Fire one short tick, if the user has haptics on. Call only from a user gesture. */
+/** Android tick, from inside an element's click handler. On iOS the overlay label already ticked. */
 export function haptic(force = false): void {
   if (!force && !hapticsEnabled()) return;
   if (canVibrate()) navigator.vibrate(10);
-  else if (canSwitchTick()) switchTick();
+}
+
+// ---------- iOS overlay labels ----------
+
+type Hit = HTMLLabelElement & { _target?: HTMLElement };
+let pending: HTMLElement | null = null;
+let pendingTimer = 0;
+
+function flush() {
+  clearTimeout(pendingTimer);
+  const el = pending;
+  pending = null;
+  el?.click();
+}
+
+function attach(el: HTMLElement) {
+  if (el.dataset.hapticWired) return;
+  el.dataset.hapticWired = '1';
+  const display = getComputedStyle(el).display;
+  const wrap = document.createElement('span');
+  wrap.className = 'haptic-wrap';
+  // Keep the element's box: block-level stays block, everything else sits inline.
+  wrap.style.display = display === 'block' || display === 'flex' || display === 'grid' ? 'block' : 'inline-flex';
+  el.replaceWith(wrap);
+  wrap.append(el);
+  const hit = document.createElement('label') as Hit;
+  hit.className = 'haptic-hit';
+  hit.setAttribute('aria-hidden', 'true');
+  hit.htmlFor = SWITCH_ID;
+  hit._target = el;
+  wrap.append(hit);
+}
+
+function syncSwitchOverlays() {
+  if (typeof document === 'undefined') return;
+  document.documentElement.classList.toggle('has-ios-haptics', useSwitch() && hapticsEnabled());
+}
+
+/** Call once per page, after the DOM is parsed (Header does this). */
+export function initHaptics(): void {
+  if (!useSwitch()) return;
+  const sw = document.createElement('input');
+  sw.type = 'checkbox';
+  sw.setAttribute('switch', '');
+  sw.id = SWITCH_ID;
+  sw.className = 'haptic-switch';
+  sw.tabIndex = -1;
+  sw.setAttribute('aria-hidden', 'true');
+  document.body.prepend(sw);
+  sw.addEventListener('change', flush); // fires synchronously inside the tap
+
+  document.querySelectorAll<HTMLElement>(HAPTIC_TARGETS).forEach(attach);
+
+  document.addEventListener('click', (e) => {
+    const hit = (e.target as HTMLElement).closest?.('.haptic-hit') as Hit | null;
+    if (!hit?._target) return;
+    // Don't preventDefault: the label's native activation is what plays the tick.
+    pending = hit._target;
+    clearTimeout(pendingTimer);
+    pendingTimer = window.setTimeout(flush, 45); // fallback if no change event arrives
+  });
+
+  syncSwitchOverlays();
 }
