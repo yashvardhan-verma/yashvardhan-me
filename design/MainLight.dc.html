@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Yashvardhan — Home (light)</title>
-<script src="./support.js"></script>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
 </head>
 <body>
 <x-dc>
@@ -253,18 +255,68 @@ button{font:inherit;cursor:pointer}
 </div>
 <a href="JournalLight.dc.html" style="font-size: 15px; font-weight: 500; display: flex; align-items: center; gap: 6px; min-height: 44px">Open the journal <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
+<section aria-labelledby="run-h" style="background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: baseline">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 id="run-h" style="margin: 0; font-size: 22px; letter-spacing: -0.02em; font-weight: 600">Running, last 3 months</h3>
+<span class="m" style="font-size: 12px; color: var(--fg3)">9 Sep – 9 Dec 2026 · data from Strava, synced at build time</span>
+</div>
+<a class="m" href="https://www.strava.com/athletes/504547408" style="font-size: 13px; color: var(--acc2); min-height: 44px; display: flex; align-items: center">Follow on Strava →</a>
+</div>
+<dl style="margin: 0; display: flex; flex-wrap: wrap; gap: 24px 48px">
+<div style="display: flex; flex-direction: column; gap: 4px"><dt class="m" style="font-size: 11px; color: var(--fg3); text-transform: uppercase; letter-spacing: 0.06em">distance</dt><dd style="margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; color: var(--acc2)">129.9 km</dd></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><dt class="m" style="font-size: 11px; color: var(--fg3); text-transform: uppercase; letter-spacing: 0.06em">runs</dt><dd style="margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1">17</dd></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><dt class="m" style="font-size: 11px; color: var(--fg3); text-transform: uppercase; letter-spacing: 0.06em">moving time</dt><dd style="margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1">13h 36m</dd></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><dt class="m" style="font-size: 11px; color: var(--fg3); text-transform: uppercase; letter-spacing: 0.06em">avg pace</dt><dd style="margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1">6:17 /km</dd></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><dt class="m" style="font-size: 11px; color: var(--fg3); text-transform: uppercase; letter-spacing: 0.06em">longest run</dt><dd style="margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1">12.52 km</dd></div>
+</dl>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<figcaption class="m" style="font-size: 12px; color: var(--fg3)">weekly distance, km (weeks start Monday)</figcaption>
+<div role="img" aria-label="Weekly running distance from 7 September to 7 December 2026, peaking at 28.6 km in the week of 5 October" style="display: flex; align-items: flex-end; gap: 6px; height: 160px; border-bottom: 1px solid var(--line2)">
+<sc-for list="{{ weeks }}" as="w" hint-placeholder-count="14">
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; height: 100%">
+<span class="m" style="font-size: 11px; color: var(--fg2)">{{ w.v }}</span>
+<span style="width: 100%; max-width: 44px; border-radius: 4px 4px 0 0; background: var(--acc2); {{ w.barStyle }}"></span>
+</div>
+</sc-for>
+</div>
+<div aria-hidden="true" style="display: flex; gap: 6px">
+<sc-for list="{{ weeks }}" as="w" hint-placeholder-count="14">
+<span class="m" style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 10px; color: var(--fg3); white-space: nowrap; overflow: hidden">{{ w.label }}</span>
+</sc-for>
+</div>
+</figure>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 48px">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 12px">
+<div class="m" style="font-size: 12px; color: var(--fg3)">personal records</div>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<div><dt class="m" style="font-size: 11px; color: var(--fg3)">1 mile</dt><dd style="margin: 4px 0 0; font-size: 22px; font-weight: 600">8:22</dd></div>
+<div><dt class="m" style="font-size: 11px; color: var(--fg3)">5K</dt><dd style="margin: 4px 0 0; font-size: 22px; font-weight: 600">28:48</dd></div>
+<div><dt class="m" style="font-size: 11px; color: var(--fg3)">10K</dt><dd style="margin: 4px 0 0; font-size: 22px; font-weight: 600">59:26</dd></div>
+<div><dt class="m" style="font-size: 11px; color: var(--fg3)">25 m free</dt><dd style="margin: 4px 0 0; font-size: 22px; font-weight: 600">22 s</dd></div>
+</dl>
+<span class="m" style="font-size: 11px; color: var(--fg3)">Running PRs from Strava, set 2 Oct 2026. Swim PR self-logged.</span>
+</div>
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 4px">
+<div class="m" style="font-size: 12px; color: var(--fg3); padding-bottom: 8px">race days</div>
+<div style="display: flex; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px"><span class="m" style="flex: 0 0 64px; font-size: 12px; color: var(--fg3); padding-top: 2px">4 Oct</span><span style="flex: 1 1 auto">Fit Gurugram Marathon</span><span class="m" style="font-size: 12px; color: var(--fg2); padding-top: 2px">10.63 km · 5:31 /km</span></div>
+<div style="display: flex; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px"><span class="m" style="flex: 0 0 64px; font-size: 12px; color: var(--fg3); padding-top: 2px">2 Oct</span><span style="flex: 1 1 auto">Apeejay Half Marathon</span><span class="m" style="font-size: 12px; color: var(--fg2); padding-top: 2px">10.58 km · 5:49 /km</span></div>
+<div style="display: flex; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 15px"><span class="m" style="flex: 0 0 64px; font-size: 12px; color: var(--fg3); padding-top: 2px">27 Sep</span><span style="flex: 1 1 auto">Run Yodha Marathon</span><span class="m" style="font-size: 12px; color: var(--fg2); padding-top: 2px">10.75 km · 6:17 /km</span></div>
+</div>
+</div>
+</section>
 <div style="display: flex; flex-wrap: wrap; gap: 24px">
 <div style="flex: 1 1 250px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 2px solid var(--acc2)">
 <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--acc2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg>
 <h3 style="margin: 0; font-size: 22px; letter-spacing: -0.02em; font-weight: 600">Running</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--fg2)">Building endurance, one run at a time.</p>
-<dl class="m" style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 12px"><dt style="color: var(--fg3)">this month</dt><dd style="margin: 0">[— km]</dd><dt style="color: var(--fg3)">next</dt><dd style="margin: 0">[race · date]</dd></dl>
+<dl class="m" style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 12px"><dt style="color: var(--fg3)">3 months</dt><dd style="margin: 0">129.9 km</dd><dt style="color: var(--fg3)">10K PR</dt><dd style="margin: 0">59:26</dd></dl>
 </div>
 <div style="flex: 1 1 250px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 2px solid var(--acc2)">
 <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--acc2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M2 16c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"></path></svg>
 <h3 style="margin: 0; font-size: 22px; letter-spacing: -0.02em; font-weight: 600">Swimming</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--fg2)">Learning to swim, and logging the progress.</p>
-<dl class="m" style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 12px"><dt style="color: var(--fg3)">sessions</dt><dd style="margin: 0">[—]</dd><dt style="color: var(--fg3)">longest</dt><dd style="margin: 0">[— m]</dd></dl>
+<dl class="m" style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 12px"><dt style="color: var(--fg3)">25 m free PR</dt><dd style="margin: 0">22 s</dd><dt style="color: var(--fg3)">stroke</dt><dd style="margin: 0">freestyle</dd></dl>
 </div>
 <div style="flex: 1 1 250px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 2px solid var(--acc2)">
 <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--acc2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>
@@ -338,7 +390,7 @@ button{font:inherit;cursor:pointer}
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"light"},"haptics":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":5000}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"light"},"haptics":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":5700}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -367,8 +419,8 @@ class Component extends DCLogic {
       { id: 'ai', name: 'engineer.applied_ai', kind: 'eng', l: 18, w: 58, title: 'Applied AI', body: 'LLMs, RAG and computer vision in production: call-quality scoring and camera-based driving tests.' },
       { id: 'infra', name: 'engineer.infra', kind: 'eng', l: 30, w: 50, title: 'Cloud & infrastructure', body: 'AWS, Azure, Docker, Nginx and Linux. Making slow or manual systems fast and automated.' },
       { id: 'learn', name: 'explorer.learning', kind: 'exp', l: 6, w: 92, title: 'Learning by building', body: 'A key-value store in C++, state machines, audio classification, and a master’s thesis on graph language models.' },
-      { id: 'run', name: 'life.running', kind: 'life', l: 50, w: 36, title: 'Running', body: 'Building endurance. Milestones and training notes go in the journal.' },
-      { id: 'swim', name: 'life.swimming', kind: 'life', l: 62, w: 22, title: 'Swimming', body: 'Learning to swim, logged session by session.' },
+      { id: 'run', name: 'life.running', kind: 'life', l: 50, w: 36, title: 'Running', body: '129.9 km over 17 runs in the last three months, 10K best 59:26. Milestones go in the journal.' },
+      { id: 'swim', name: 'life.swimming', kind: 'life', l: 62, w: 22, title: 'Swimming', body: 'Learning to swim. Best so far: 25 m freestyle in 22 seconds.' },
       { id: 'music', name: 'life.music', kind: 'life', l: 56, w: 42, title: 'Music', body: 'Playing guitar and drums, and exploring music in general.' }
     ];
     const spans = data.map((s) => {
@@ -382,10 +434,13 @@ class Component extends DCLogic {
         pick: () => this.setState({ sel: s.id })
       };
     });
+    const wk = [['7 Sep', 0], ['14 Sep', 10.4], ['21 Sep', 10.8], ['28 Sep', 24.1], ['5 Oct', 28.6], ['12 Oct', 20.3], ['19 Oct', 10.2], ['26 Oct', 11.8], ['2 Nov', 0], ['9 Nov', 5.5], ['16 Nov', 0], ['23 Nov', 8.2], ['30 Nov', 0], ['7 Dec', 0]];
+    const weeks = wk.map(([label, km]) => ({ label, v: km ? String(km) : '', barStyle: 'height: ' + (km ? Math.max(4, Math.round(km / 28.6 * 120)) : 2) + 'px; opacity: ' + (km ? 1 : 0.35) }));
     const cur = data.find((s) => s.id === this.state.sel) || data[0];
     return {
       ...ui,
       spans,
+      weeks,
       sel: { name: cur.name, title: cur.title, body: cur.body, labelStyle: 'color: ' + colors[cur.kind] }
     };
   }

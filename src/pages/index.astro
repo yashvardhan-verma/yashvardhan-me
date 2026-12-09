@@ -11,6 +11,8 @@ import NowList from '../components/NowList.astro';
 import Timeline, { type TimelineItem } from '../components/Timeline.astro';
 import { getFeaturedWork, getJournal, getPosts, getWork } from '../lib/content';
 import { formatDate } from '../lib/format';
+import RunningPanel from '../components/RunningPanel.astro';
+import { liveStats } from '../lib/running';
 import { SITE } from '../site';
 
 const featured = await getFeaturedWork();
@@ -188,6 +190,7 @@ const isTodo = (s: string) => s.trim().startsWith('[');
         </div>
         <a href="/journal/" class="arrow-link">Open the journal <Icon name="arrow-right" size={14} /></a>
       </div>
+      <RunningPanel />
       <div class="cards">
         {
           interests.map(({ data: c }) => (
@@ -196,7 +199,7 @@ const isTodo = (s: string) => s.trim().startsWith('[');
               <h3 class="card-t">{c.title}</h3>
               <p class="card-b">{c.blurb}</p>
               <dl class="m card-dl">
-                {c.stats.map((s) => (
+                {(c.live ? liveStats[c.live] : c.stats).map((s) => (
                   <>
                     <dt>{s.k}</dt>
                     <dd class:list={{ todo: isTodo(s.v) }}>{s.v}</dd>

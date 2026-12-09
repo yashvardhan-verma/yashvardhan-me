@@ -110,7 +110,9 @@ const interests = defineCollection({
     title: z.string(),
     icon: z.enum(['run', 'swim', 'guitar', 'drums']),
     blurb: z.string(),
-    stats: z.array(z.object({ k: z.string(), v: z.string() })).max(2),
+    stats: z.array(z.object({ k: z.string(), v: z.string() })).max(2).default([]),
+    /** Take stats from src/data instead (see src/lib/running.ts). */
+    live: z.enum(['running', 'swimming']).optional(),
     /** Journal filter this card links to. */
     journalType: z.enum(JOURNAL_TYPES),
   }),

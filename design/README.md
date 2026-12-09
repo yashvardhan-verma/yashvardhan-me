@@ -15,3 +15,7 @@ Read them for markup structure, tokens, copy and spacing; build real components 
 | About.dc.html / AboutLight.dc.html | About |
 | System.dc.html | Tokens and components |
 | canvas.json | Canvas layout (ignore for the build) |
+
+The artboards load `./_runtime/*.js` (React + the canvas runtime). That folder is in the
+export zip but not copied here: it isn't part of the design. To click through the prototype,
+open the canvas link above.

@@ -1,0 +1,350 @@
+---
+// "Running, last 3 months" panel on Home (Main.dc.html, inside "Beyond engineering").
+// All figures come from src/data/strava.json at build time; no client JS.
+// Display rules (docs/HANDOVER.md): aggregates and race names only, computed values labelled,
+// "data from Strava" with the sync date and a link to the profile, Powered by Strava attribution.
+import {
+  strava,
+  stravaProfile,
+  rangeLabel,
+  shortDay,
+  longDay,
+  clock,
+  duration,
+  km,
+  avgPaceSec,
+  prs,
+  prDatesLabel,
+  swimLabel,
+  swimValue,
+} from '../lib/running';
+
+const { totals, weeks, races, range, syncedAt } = strava;
+const peak = weeks.reduce((a, w) => (w.km > a.km ? w : a), { start: '', km: 0 });
+const BAR_MAX = 120;
+const bars = weeks.map((w) => ({
+  label: shortDay(w.start),
+  v: w.km ? km(w.km) : '',
+  h: w.km ? Math.max(4, Math.round((w.km / (peak.km || 1)) * BAR_MAX)) : 2,
+  empty: !w.km,
+  peak: w.km > 0 && w.km === peak.km,
+}));
+const chartLabel = weeks.length
+  ? `Weekly running distance from ${longDay(weeks[0].start)} to ${longDay(weeks.at(-1)!.start)}` +
+    (peak.km ? `, peaking at ${km(peak.km)} km in the week of ${longDay(peak.start)}` : '') +
+    `. ${weeks.filter((w) => !w.km).length} weeks with no runs.`
+  : 'No runs in this period.';
+const synced = longDay(syncedAt.slice(0, 10));
+---
+<section class="run" aria-labelledby="run-h">
+  <div class="head">
+    <div class="ht">
+      <h3 id="run-h">Running, last 3 months</h3>
+      <span class="m sub">
+        {rangeLabel(range.from, range.to)} · data from Strava, synced {synced}
+      </span>
+    </div>
+    <a class="m follow" href={stravaProfile} rel="me noopener">Follow on Strava →</a>
+  </div>
+
+  <dl class="big">
+    <div><dt class="m">distance</dt><dd class="acc2">{km(totals.km)} km</dd></div>
+    <div><dt class="m">runs</dt><dd>{totals.runs}</dd></div>
+    <div><dt class="m">moving time</dt><dd>{duration(totals.movingSec)}</dd></div>
+    <div><dt class="m">avg pace <span class="computed">computed</span></dt><dd>{clock(avgPaceSec)} /km</dd></div>
+    <div><dt class="m">longest run</dt><dd>{km(totals.longestKm)} km</dd></div>
+  </dl>
+
+  <figure class="chart">
+    <figcaption class="m">weekly distance, km (weeks start Monday)</figcaption>
+    <div class="bars" role="img" aria-label={chartLabel}>
+      {
+        bars.map((b) => (
+          <div class="col">
+            <span class:list={['m bv', { peak: b.peak }]}>{b.v}</span>
+            <span class:list={['bar', { empty: b.empty }]} style={`height: ${b.h}px`} />
+          </div>
+        ))
+      }
+    </div>
+    <div class="labels" aria-hidden="true">
+      {bars.map((b) => <span class="m">{b.label}</span>)}
+    </div>
+  </figure>
+
+  <div class="foot">
+    <div class="prs">
+      <div class="m ph">personal records</div>
+      <dl>
+        {
+          prs.map((p) => (
+            <div>
+              <dt class="m">{p.label}</dt>
+              <dd>{p.value}</dd>
+            </div>
+          ))
+        }
+        <div><dt class="m">{swimLabel}</dt><dd>{swimValue}</dd></div>
+      </dl>
+      <span class="m note">Running PRs from Strava{prs.length ? `, ${prDatesLabel()}` : ''}. Swim PR self-logged.</span>
+    </div>
+    {
+      races.length > 0 && (
+        <div class="races">
+          <div class="m ph">race days</div>
+          <ul>
+            {races.map((r) => (
+              <li>
+                <span class="m rd">{shortDay(r.date)}</span>
+                <span class="rn">{r.name}</span>
+                <span class="m rs">{km(r.km)} km · {clock(r.paceSec)} /km</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+
+  <p class="m attr">
+    Avg pace and race paces are computed (moving time ÷ distance). <a href="https://www.strava.com" rel="noopener">Powered by Strava</a>
+  </p>
+</section>
+
+<style>
+  .run {
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .ht {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  h3 {
+    margin: 0;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  .sub {
+    font-size: 12px;
+    color: var(--fg3);
+  }
+  .follow {
+    font-size: 13px;
+    color: var(--acc2);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .big {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 48px;
+  }
+  .big > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .big dt {
+    font-size: 11px;
+    color: var(--fg3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .computed {
+    text-transform: none;
+    letter-spacing: 0;
+    border: 1px solid var(--line2);
+    border-radius: 6px;
+    padding: 0 5px;
+    margin-left: 4px;
+  }
+  .big dd {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .acc2 {
+    color: var(--acc2);
+  }
+  .chart {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .chart figcaption {
+    font-size: 12px;
+    color: var(--fg3);
+  }
+  .bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 160px;
+    border-bottom: 1px solid var(--line2);
+  }
+  .col {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    height: 100%;
+  }
+  .bv {
+    font-size: 11px;
+    color: var(--fg2);
+  }
+  .bar {
+    width: 100%;
+    max-width: 44px;
+    border-radius: 4px 4px 0 0;
+    background: var(--acc2);
+  }
+  .bar.empty {
+    opacity: 0.35;
+  }
+  .labels {
+    display: flex;
+    gap: 6px;
+  }
+  .labels span {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+    font-size: 10px;
+    color: var(--fg3);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 48px;
+  }
+  .ph {
+    font-size: 12px;
+    color: var(--fg3);
+  }
+  .prs {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .prs dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .prs dt {
+    font-size: 11px;
+    color: var(--fg3);
+  }
+  .prs dd {
+    margin: 4px 0 0;
+    font-size: 22px;
+    font-weight: 600;
+  }
+  .note,
+  .attr {
+    font-size: 11px;
+    color: var(--fg3);
+  }
+  .attr {
+    margin: 0;
+  }
+  .attr a {
+    color: var(--fg2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .races {
+    flex: 1 1 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .races .ph {
+    padding-bottom: 8px;
+  }
+  .races ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .races li {
+    display: flex;
+    gap: 16px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .rd {
+    flex: 0 0 64px;
+    font-size: 12px;
+    color: var(--fg3);
+    padding-top: 2px;
+  }
+  .rn {
+    flex: 1 1 auto;
+  }
+  .rs {
+    font-size: 12px;
+    color: var(--fg2);
+    padding-top: 2px;
+    white-space: nowrap;
+  }
+  @media (max-width: 480px) {
+    .run {
+      padding: 20px;
+    }
+    .big dd {
+      font-size: 28px;
+    }
+    .prs dl {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .bars,
+    .labels {
+      gap: 3px;
+    }
+    .bv:not(.peak) {
+      visibility: hidden;
+    }
+    .labels span {
+      overflow: visible;
+      text-align: left;
+    }
+    .labels span:not(:nth-child(4n + 1)) {
+      visibility: hidden;
+    }
+    .races li {
+      flex-wrap: wrap;
+      gap: 4px 16px;
+    }
+  }
+</style>

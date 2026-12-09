@@ -2,12 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import JournalItem from '../../components/JournalItem.astro';
-import { getJournal, journalTotals } from '../../lib/content';
+import { getJournal } from '../../lib/content';
+import { strava, km, prs, swimLabel, swimValue, stravaProfile } from '../../lib/running';
 import { formatDate } from '../../lib/format';
 
 const entries = await getJournal();
-const year = new Date().getUTCFullYear();
-const totals = journalTotals(entries, year);
+const tenK = prs.find((p) => p.label === '10K');
 const milestones = entries.filter((e) => e.data.milestone);
 const filters: [string, string][] = [
   ['all', 'All'],
@@ -45,14 +45,16 @@ const isTodo = (s: string) => s.trim().startsWith('[');
 
     <aside class="side">
       <div class="panel">
-        <div class="m ph">{year} so far</div>
+        <div class="m ph">last 3 months</div>
         <dl class="totals">
-          <div><dt class="m">km run</dt><dd>{totals.km}</dd></div>
-          <div><dt class="m">swims</dt><dd>{totals.swims}</dd></div>
-          <div><dt class="m">books</dt><dd>{totals.books}</dd></div>
-          <div><dt class="m">entries</dt><dd>{totals.entries}</dd></div>
+          <div><dt class="m">km run</dt><dd class="acc2">{km(strava.totals.km)}</dd></div>
+          <div><dt class="m">runs</dt><dd>{strava.totals.runs}</dd></div>
+          {tenK && <div><dt class="m">10K PR</dt><dd>{tenK.value}</dd></div>}
+          <div><dt class="m">{swimLabel}</dt><dd>{swimValue}</dd></div>
         </dl>
-        <p class="note">Summed from entry front matter at build time. Drafts don't count.</p>
+        <p class="m note">
+          Running from <a href={stravaProfile} rel="noopener">Strava</a>, synced at build time. Swim PR self-logged.
+        </p>
       </div>
       <div class="ms">
         <div class="m ph">milestones</div>
@@ -139,10 +141,18 @@ const isTodo = (s: string) => s.trim().startsWith('[');
     font-weight: 600;
     letter-spacing: -0.02em;
   }
+  .totals .acc2 {
+    color: var(--acc2);
+  }
   .note {
-    font-size: 13px;
+    margin: 0;
+    font-size: 11px;
     line-height: 1.5;
     color: var(--fg3);
+  }
+  .note a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .ms {
     display: flex;

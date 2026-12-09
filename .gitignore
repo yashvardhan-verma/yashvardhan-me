@@ -10,5 +10,6 @@ node_modules/
 .env
 .env.*
 
-# handover bundle (already extracted to design/)
+# handover bundles (already extracted to design/)
 yashvardhan-design-handover.zip
+yashvardhan.me — redesign-project.zip

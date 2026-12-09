@@ -1,22 +1,19 @@
 # "Beyond engineering" cards on Home. Replace the [bracketed] stats with real ones.
+# `live` cards take their stats from src/data (running: strava.json, swimming: manual-stats.json).
 - id: running
   order: 1
   title: Running
   icon: run
   blurb: Building endurance, one run at a time.
   journalType: running
-  stats:
-    - { k: this month, v: "[— km]" }
-    - { k: next, v: "[race · date]" }
+  live: running
 - id: swimming
   order: 2
   title: Swimming
   icon: swim
   blurb: Learning to swim, and logging the progress.
   journalType: swimming
-  stats:
-    - { k: sessions, v: "[—]" }
-    - { k: longest, v: "[— m]" }
+  live: swimming
 - id: guitar
   order: 3
   title: Guitar

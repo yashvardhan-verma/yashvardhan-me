@@ -273,6 +273,37 @@ The Medium pattern: picture, centred italic caption under it, then the text cont
 - Corners 12–14px; caption in Newsreader italic, 16px, `--fg3`, centred; 14px gap. Always set `alt`. Lazy-load everything below the first screen; give the cover `fetchpriority="high"`.
 - Examples planned: a desk photo on a case study, a marathon photo on a running entry, a pool photo on a swimming entry.
 
+## Strava running stats
+
+Home and the Journal sidebar show the last 90 days of running from Strava. The token stays server-side: fetch at build time, write a JSON file, rebuild daily. The design shows the real snapshot as of 9 Dec 2026 (athlete 504547408, metric units).
+
+| Shown | Value in design | Source |
+| --- | --- | --- |
+| Distance | 129.9 km | Sum of Run, TrailRun, VirtualRun `distance` |
+| Runs | 17 | Count |
+| Moving time | 13h 36m | Sum of `moving_time` |
+| Avg pace | 6:17 /km | Computed: total moving time ÷ total distance |
+| Longest run | 12.52 km | Max `distance` |
+| Weekly distance | 14 bars, Monday weeks, peak 28.6 km (week of 5 Oct) | Grouped by local start date |
+| PRs | Mile 8:22, 5K 28:48, 10K 59:26 (all 2 Oct 2026) | Strava best efforts |
+| Race days | Fit Gurugram Marathon, Apeejay Half Marathon, Run Yodha Marathon (10.6–10.8 km each) | Activities tagged as races, or a name list in config |
+| Swim PR | 25 m freestyle, 22 s | Manual: `src/data/manual-stats.json` (swimming isn't on Strava) |
+
+**Implementation**
+
+1. `scripts/fetch-strava.ts` swaps the refresh token for an access token (`POST https://www.strava.com/oauth/token`), then reads `GET /api/v3/athlete/activities?after=<now − 90 days>&per_page=200`.
+2. Keep running sports only. Compute the totals and weekly buckets above. Read PRs from each new activity's `best_efforts` (detailed activity), keeping the fastest per distance in the cache.
+3. Write `src/data/strava.json`: `{ syncedAt, range: {from, to}, totals: {km, runs, movingSec, longestKm}, weeks: [{start, km}], prs: [{distance, sec, date}], races: [{date, name, km, paceSec}] }`. Commit it, so a failed fetch falls back to the last good file.
+4. Secrets `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET`, `STRAVA_REFRESH_TOKEN` live in CI or the host's env, never in the repo or the client bundle. Save the rotated refresh token Strava returns.
+5. A scheduled CI job (daily, e.g. GitHub Actions cron) runs the script and redeploys. Stay well inside Strava's API rate limits; one list call plus details for new activities is enough.
+
+**Display rules**
+
+- Label it "data from Strava" with the sync date, linking to the Strava profile, and follow Strava's API brand guidelines ("Powered by Strava" attribution).
+- Show aggregates and race names only: no maps, polylines or start locations, since most runs start near home.
+- The chart is server-rendered HTML/SVG with an `aria-label` summary; weeks with no runs show a faint stub, not a gap.
+- Label computed values (avg pace) as computed, not as Strava figures.
+
 ## Quality requirements
 
 Performance comes before effects: if an animation or font costs a budget below, it goes.
@@ -293,7 +324,7 @@ Yashvardhan fills these in; Claude Code leaves them as visible TODOs and invents
 - [ ] Portrait photo for About (the one from the old homepage)
 - [ ] Case-study details: role, timeline, team, why it was hard, key decisions, challenges, screenshots, cover photos
 - [ ] Cough sound classification: summary, stack and result
-- [ ] Running, swimming, guitar and drums stats on Home; the Now list and its date
+- [ ] Guitar and drums stats on Home; the Now list and its date (running comes from Strava; swim PR is set)
 - [ ] Journal entries and photos (the six in the design are templates)
 - [ ] About: where it started, university, company or role, fourth principle, motivation quote, résumé PDF
 - [ ] Footer "built with" line, filled automatically from the stack and deploy date

@@ -9,6 +9,7 @@ Yashvardhan's personal site (yashvardhan.me): case studies, writing and a public
 - `npm run dev` — dev server (shows `draft: true` entries; search is not available in dev)
 - `npm run build` — `astro build && pagefind --site dist`; this is what Netlify runs. Build failure = a bad content entry or template error.
 - `npm run preview` — serve `dist/` (runs detached; `npx astro preview stop` to stop). Use this to test search.
+- `npm run strava` — refresh `src/data/strava.json` from Strava (needs `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET`, `STRAVA_REFRESH_TOKEN`). CI runs it daily (`.github/workflows/strava.yml`) and commits the file.
 
 No test suite: verify with `npm run build`, then look at pages in both themes at 1440px and 390px.
 
@@ -19,7 +20,8 @@ Schemas in `src/content.config.ts`; a bad frontmatter field fails the build.
 - `src/content/work/*.mdx` — case studies. Body uses `## ` headings (auto-numbered 01–06 by CSS) plus MDX components available without import: `Todo`, `Figure`, `Callout`, `ArchitectureDiagram`, `Decisions`/`Decision`, `Challenges`/`Challenge` (map in `src/components/mdx.ts`). `featured: n` orders them on Home.
 - `src/content/writing/*.md|mdx` — posts. `category` must be one of `WRITING_CATEGORIES` in `src/site.ts`. `home: false` keeps a post off Home and Recent updates (used for the LeetCode notes).
 - `src/content/journal/*.md` — journal entries. The `template-*.md` files are the design's placeholder entries, marked `draft: true` (dev only).
-- `src/content/now.md`, `src/content/interests.yaml` — Now list and Home's "Beyond engineering" cards.
+- `src/content/now.md`, `src/content/interests.yaml` — Now list and Home's "Beyond engineering" cards (cards with `live:` take stats from `src/data`).
+- `src/data/strava.json` (generated, committed: last good sync), `manual-stats.json` (swim PR, hand-edited), `strava-config.json` (athlete id, race names, tracked PR distances). Validated in `src/lib/running.ts`; feeds the Home running panel, the running/swimming cards and trace spans, and the Journal sidebar. Show aggregates and race names only, no maps or locations; label computed values (avg pace, race pace).
 - Images: put next to the content file and reference relatively; `cover`/`photo` take `{ src, alt, caption }`, or `{ todo, alt, caption }` to show a placeholder box until the photo exists.
 
 ## Rules from the handover

@@ -40,32 +40,3 @@ export function categorySlug(c: string): string {
   return c.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
-/** Parse "42.2 km" / "1500 m" into km. Placeholders like "[— km]" give null. */
-function toKm(v: string): number | null {
-  const m = v.match(/^\s*([\d.]+)\s*(km|m)?\s*$/i);
-  if (!m) return null;
-  const n = parseFloat(m[1]);
-  return m[2]?.toLowerCase() === 'm' ? n / 1000 : n;
-}
-
-/** Journal side-panel totals for one year, summed from `type` and `stats` at build time. */
-export function journalTotals(entries: JournalEntry[], year: number) {
-  const inYear = entries.filter((e) => e.data.date.getUTCFullYear() === year && !e.data.draft);
-  let km = 0;
-  let kmKnown = false;
-  for (const e of inYear) {
-    if (e.data.type !== 'running') continue;
-    const d = e.data.stats.find((s) => s.k === 'distance');
-    const v = d ? toKm(d.v) : null;
-    if (v !== null) {
-      km += v;
-      kmKnown = true;
-    }
-  }
-  return {
-    km: kmKnown ? (Math.round(km * 10) / 10).toString() : '—',
-    swims: inYear.filter((e) => e.data.type === 'swimming').length,
-    books: inYear.filter((e) => e.data.type === 'books').length,
-    entries: inYear.length,
-  };
-}

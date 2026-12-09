@@ -2,6 +2,7 @@
 // The one technical set piece (docs/HANDOVER.md "Trace hero").
 // Server-renders every span and the root detail; a tiny script handles selection.
 // Without JS the root detail shows and the rows are inert.
+import { traceCopy } from '../lib/running';
 type Kind = 'root' | 'eng' | 'exp' | 'life';
 const spans: { id: string; name: string; kind: Kind; l: number; w: number; title: string; body: string }[] = [
   { id: 'root', name: 'GET /yashvardhan', kind: 'root', l: 0, w: 100, title: 'Yashvardhan', body: 'Software engineer in Noida, India. Backend engineering and applied AI, plus running, swimming, guitar and drums. Pick a span to see how it breaks down.' },
@@ -9,8 +10,8 @@ const spans: { id: string; name: string; kind: Kind; l: number; w: number; title
   { id: 'ai', name: 'engineer.applied_ai', kind: 'eng', l: 18, w: 58, title: 'Applied AI', body: 'LLMs, RAG and computer vision in production: call-quality scoring and camera-based driving tests.' },
   { id: 'infra', name: 'engineer.infra', kind: 'eng', l: 30, w: 50, title: 'Cloud & infrastructure', body: 'AWS, Azure, Docker, Nginx and Linux. Making slow or manual systems fast and automated.' },
   { id: 'learn', name: 'explorer.learning', kind: 'exp', l: 6, w: 92, title: 'Learning by building', body: 'A key-value store in C++, state machines, audio classification, and a master’s thesis on graph language models.' },
-  { id: 'run', name: 'life.running', kind: 'life', l: 50, w: 36, title: 'Running', body: 'Building endurance. Milestones and training notes go in the journal.' },
-  { id: 'swim', name: 'life.swimming', kind: 'life', l: 62, w: 22, title: 'Swimming', body: 'Learning to swim, logged session by session.' },
+  { id: 'run', name: 'life.running', kind: 'life', l: 50, w: 36, title: 'Running', body: traceCopy.running },
+  { id: 'swim', name: 'life.swimming', kind: 'life', l: 62, w: 22, title: 'Swimming', body: traceCopy.swimming },
   { id: 'music', name: 'life.music', kind: 'life', l: 56, w: 42, title: 'Music', body: 'Playing guitar and drums, and exploring music in general.' },
 ];
 const root = spans[0];

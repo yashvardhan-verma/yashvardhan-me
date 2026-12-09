@@ -1,0 +1,64 @@
+# Daily Strava sync (docs/HANDOVER.md "Strava running stats").
+# Fetches the last 90 days of running, commits src/data/strava.json, and the push makes Netlify redeploy.
+# If the fetch fails, nothing is committed and the site keeps the last good file.
+#
+# Repository secrets: STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET, STRAVA_REFRESH_TOKEN.
+# Optional GH_SECRETS_PAT (fine-grained token, "Secrets: read and write" on this repo) so a refresh
+# token rotated by Strava is saved back automatically; without it the job warns and you update it by hand.
+name: Strava sync
+
+on:
+  schedule:
+    - cron: '30 0 * * *' # 06:00 IST daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: strava-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Fetch from Strava
+        env:
+          STRAVA_CLIENT_ID: ${{ secrets.STRAVA_CLIENT_ID }}
+          STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
+          STRAVA_REFRESH_TOKEN: ${{ secrets.STRAVA_REFRESH_TOKEN }}
+          STRAVA_TOKEN_OUT: ${{ runner.temp }}/strava-refresh-token
+        run: node scripts/fetch-strava.ts
+
+      - name: Save rotated refresh token
+        env:
+          GH_TOKEN: ${{ secrets.GH_SECRETS_PAT }}
+          TOKEN_FILE: ${{ runner.temp }}/strava-refresh-token
+        run: |
+          [ -f "$TOKEN_FILE" ] || exit 0
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::Strava rotated the refresh token; set STRAVA_REFRESH_TOKEN by hand (no GH_SECRETS_PAT)."
+          else
+            gh secret set STRAVA_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < "$TOKEN_FILE"
+          fi
+          rm -f "$TOKEN_FILE"
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- src/data/strava.json; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "strava-sync[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/strava.json
+          git commit -m "Sync Strava running stats"
+          git push

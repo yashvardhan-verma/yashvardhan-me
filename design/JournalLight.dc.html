@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Journal — life beyond code (light)</title>
-<script src="./support.js"></script>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
 </head>
 <body>
 <x-dc>
@@ -90,14 +92,14 @@ button{font:inherit;cursor:pointer}
 
 <aside style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 32px">
 <div style="padding: 24px; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; gap: 18px">
-<div class="m" style="font-size: 12px; color: var(--fg3)">2026 so far</div>
+<div class="m" style="font-size: 12px; color: var(--fg3)">last 3 months</div>
 <dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px">
-<div><dt class="m" style="font-size: 11px; color: var(--fg3); text-transform: uppercase; letter-spacing: 0.06em">km run</dt><dd style="margin: 4px 0 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">[—]</dd></div>
-<div><dt class="m" style="font-size: 11px; color: var(--fg3); text-transform: uppercase; letter-spacing: 0.06em">swims</dt><dd style="margin: 4px 0 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">[—]</dd></div>
-<div><dt class="m" style="font-size: 11px; color: var(--fg3); text-transform: uppercase; letter-spacing: 0.06em">books</dt><dd style="margin: 4px 0 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">[—]</dd></div>
-<div><dt class="m" style="font-size: 11px; color: var(--fg3); text-transform: uppercase; letter-spacing: 0.06em">entries</dt><dd style="margin: 4px 0 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">{{ total }}</dd></div>
+<div><dt class="m" style="font-size: 11px; color: var(--fg3); text-transform: uppercase; letter-spacing: 0.06em">km run</dt><dd style="margin: 4px 0 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; color: var(--acc2)">129.9</dd></div>
+<div><dt class="m" style="font-size: 11px; color: var(--fg3); text-transform: uppercase; letter-spacing: 0.06em">runs</dt><dd style="margin: 4px 0 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">17</dd></div>
+<div><dt class="m" style="font-size: 11px; color: var(--fg3); text-transform: uppercase; letter-spacing: 0.06em">10K PR</dt><dd style="margin: 4px 0 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">59:26</dd></div>
+<div><dt class="m" style="font-size: 11px; color: var(--fg3); text-transform: uppercase; letter-spacing: 0.06em">25 m free</dt><dd style="margin: 4px 0 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">22 s</dd></div>
 </dl>
-<p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--fg3)">Totals can be computed from entry front-matter at build time.</p>
+<p class="m" style="margin: 0; font-size: 11px; line-height: 1.5; color: var(--fg3)">Running from Strava, synced at build time. Swim PR self-logged.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px">
 <div class="m" style="font-size: 12px; color: var(--fg3)">milestones</div>

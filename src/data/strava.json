@@ -1,0 +1,32 @@
+{
+  "syncedAt": "2026-12-09T00:00:00.000Z",
+  "range": { "from": "2026-09-09", "to": "2026-12-09" },
+  "checkedUntil": "2026-12-09T00:00:00.000Z",
+  "totals": { "km": 129.9, "runs": 17, "movingSec": 48960, "longestKm": 12.52 },
+  "weeks": [
+    { "start": "2026-09-07", "km": 0 },
+    { "start": "2026-09-14", "km": 10.4 },
+    { "start": "2026-09-21", "km": 10.8 },
+    { "start": "2026-09-28", "km": 24.1 },
+    { "start": "2026-10-05", "km": 28.6 },
+    { "start": "2026-10-12", "km": 20.3 },
+    { "start": "2026-10-19", "km": 10.2 },
+    { "start": "2026-10-26", "km": 11.8 },
+    { "start": "2026-11-02", "km": 0 },
+    { "start": "2026-11-09", "km": 5.5 },
+    { "start": "2026-11-16", "km": 0 },
+    { "start": "2026-11-23", "km": 8.2 },
+    { "start": "2026-11-30", "km": 0 },
+    { "start": "2026-12-07", "km": 0 }
+  ],
+  "prs": [
+    { "distance": "1 mile", "sec": 502, "date": "2026-10-02" },
+    { "distance": "5k", "sec": 1728, "date": "2026-10-02" },
+    { "distance": "10k", "sec": 3566, "date": "2026-10-02" }
+  ],
+  "races": [
+    { "date": "2026-10-04", "name": "Fit Gurugram Marathon", "km": 10.63, "paceSec": 331 },
+    { "date": "2026-10-02", "name": "Apeejay Half Marathon", "km": 10.58, "paceSec": 349 },
+    { "date": "2026-09-27", "name": "Run Yodha Marathon", "km": 10.75, "paceSec": 377 }
+  ]
+}
