@@ -21,8 +21,8 @@
   blurb: Chords, songs and exploring music.
   journalType: music
   stats:
-    - { k: learning, v: "[song]" }
-    - { k: since, v: "[year]" }
+    - { k: learning, v: "Hotel California" }
+    - { k: since, v: "2026" }
 - id: drums
   order: 4
   title: Drums
@@ -30,5 +30,5 @@
   blurb: Rudiments, grooves and keeping time.
   journalType: music
   stats:
-    - { k: groove, v: "[name]" }
-    - { k: tempo, v: "[— bpm]" }
+    - { k: Song, v: "Float On" }
+    - { k: tempo, v: "95" }

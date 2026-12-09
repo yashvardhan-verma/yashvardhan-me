@@ -5,11 +5,12 @@ import SectionMarker from '../components/SectionMarker.astro';
 import portrait from '../assets/images/portrait.jpeg';
 import { SITE } from '../site';
 
-const journey = [
+const journey: { when: string; title: string; body: string; link?: { href: string; label: string }; current: boolean }[] = [
   {
     when: '[year]',
-    title: '[Where it started]',
-    body: '[The first thing you built, or the moment programming clicked.]',
+    title: 'MLH hackathons',
+    body: 'MLH introduced me to my first international, week-long hackathon, and I went on to win two more MLH hackathons. The challenges were interesting enough to push me beyond my limits.',
+    link: { href: 'https://devpost.com/iamyashvardhan6', label: 'Projects on Devpost →' },
     current: false,
   },
   {
@@ -93,6 +94,11 @@ const ld = {
                   {b.text}
                   {b.todo && <span class="todo">{b.todo}</span>}
                 </p>
+                {j.link && (
+                  <a class="m jlink" href={j.link.href} rel="me noopener">
+                    {j.link.label}
+                  </a>
+                )}
               </li>
             );
           })
@@ -134,8 +140,13 @@ const ld = {
 
   <section aria-labelledby="why-h" class="section why">
     <div class="wrap stack-24">
-      <h2 id="why-h" class="m why-h">04 · what motivates me</h2>
-      <p class="s quote todo">“[In your own words: what keeps you building, learning and writing.]”</p>
+      <h2 id="why-h" class="m why-h">04 · a quote I find interesting</h2>
+      <figure class="qfig">
+        <blockquote class="s quote"><p>“Monads are monoids in the category of endofunctors.”</p></blockquote>
+        <figcaption class="m qcite">
+          Introduced to me by my friend <a href="https://siddharthsabron.in" rel="noopener">Siddharth</a>
+        </figcaption>
+      </figure>
       <div class="contact">
         <a href={`mailto:${SITE.email}`} class="acc">Say hello →</a>
         <span class="todo">[Résumé (PDF)]</span>
@@ -301,6 +312,32 @@ const ld = {
   .why-h {
     font-size: 13px;
     font-weight: 400;
+    color: var(--acc);
+  }
+  .qfig,
+  .quote,
+  .quote p {
+    margin: 0;
+  }
+  .qfig {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .qcite {
+    font-size: 13px;
+    color: var(--fg3);
+  }
+  .qcite a {
+    color: var(--fg2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .jlink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 13px;
     color: var(--acc);
   }
   .quote {
