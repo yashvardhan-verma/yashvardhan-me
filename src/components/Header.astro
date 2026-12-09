@@ -283,6 +283,12 @@ const { section } = Astro.props;
     hapBtn.setAttribute('aria-label', label);
     hapBtn.setAttribute('title', label);
   }
+  // Chip taps (category chips, About's "Outside technology" links) tick before navigating.
+  // Journal filter chips are buttons and fire their own tick.
+  document.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a.chip')) haptic();
+  });
+
   if (hapBtn && hapticsSupported()) {
     hapBtn.hidden = false;
     renderHaptics(hapticsEnabled());

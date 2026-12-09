@@ -1,6 +1,6 @@
 // Haptic ticks — docs/HANDOVER.md "Haptics toggle".
 // Android/Chrome: navigator.vibrate. iOS Safari has no Vibration API; on iOS 18+ toggling a
-// hidden <input type="checkbox" switch> produces a system tick. TODO: verify on a real iPhone.
+// hidden <input type="checkbox" switch> produces a system tick (see switchTick).
 
 const KEY = 'haptics';
 
@@ -39,21 +39,24 @@ export function setHapticsEnabled(on: boolean): void {
   } catch {}
 }
 
-let switchLabel: HTMLLabelElement | null = null;
-
+/**
+ * iOS 18+: clicking the label of a native switch makes Safari play its system tick.
+ * Same shape as the known-working technique: a fresh, display:none label + switch in <head>,
+ * clicked synchronously inside the user's tap, then removed. The tap must not have passed
+ * through an `await` first, or Safari treats it as script-initiated and stays silent.
+ * The phone's Settings → Sounds & Haptics → System Haptics must be on.
+ */
 function switchTick(): void {
-  if (!switchLabel) {
-    switchLabel = document.createElement('label');
-    switchLabel.setAttribute('aria-hidden', 'true');
-    switchLabel.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;pointer-events:none';
-    const input = document.createElement('input');
-    input.type = 'checkbox';
-    input.setAttribute('switch', '');
-    input.tabIndex = -1;
-    switchLabel.append(input);
-    document.body.append(switchLabel);
-  }
-  switchLabel.click();
+  const label = document.createElement('label');
+  label.setAttribute('aria-hidden', 'true');
+  label.style.display = 'none';
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.setAttribute('switch', '');
+  label.append(input);
+  document.head.append(label);
+  label.click();
+  label.remove();
 }
 
 /** Fire one short tick, if the user has haptics on. Call only from a user gesture. */

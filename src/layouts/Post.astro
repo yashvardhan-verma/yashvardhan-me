@@ -287,10 +287,10 @@ const ld = {
   // Copy link
   document.querySelectorAll<HTMLButtonElement>('[data-copy-link]').forEach((btn) => {
     btn.addEventListener('click', async () => {
+      haptic(); // before the await: iOS only ticks inside the tap itself
       try {
         await navigator.clipboard.writeText(btn.dataset.copyLink!);
         btn.textContent = 'Copied';
-        haptic();
         setTimeout(() => (btn.textContent = 'Copy link'), 1600);
       } catch {}
     });
