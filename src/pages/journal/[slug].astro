@@ -1,58 +1,225 @@
 ---
+// Single journal entry (design/JournalEntry.dc.html): back link, chip + date · place, h1, italic summary,
+// big stats row, wide photo, serif body, then newer/older links.
+import { render } from 'astro:content';
+import '../../styles/prose.css';
 import Base from '../../layouts/Base.astro';
-import JournalItem from '../../components/JournalItem.astro';
+import Figure from '../../components/Figure.astro';
 import { getJournal, type JournalEntry } from '../../lib/content';
+import { formatDate } from '../../lib/format';
 
 export async function getStaticPaths() {
-  return (await getJournal()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  const all = await getJournal(); // newest first
+  return all.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, newer: all[i - 1], older: all[i + 1] },
+  }));
 }
 interface Props {
   entry: JournalEntry;
+  newer?: JournalEntry;
+  older?: JournalEntry;
 }
-const { entry } = Astro.props;
+const { entry, newer, older } = Astro.props;
 const d = entry.data;
+const { Content } = await render(entry);
+const isTodo = (s: string) => s.trim().startsWith('[');
+const date = d.draft ? '[date]' : formatDate(d.date);
 ---
 <Base
   title={d.title}
-  description={`Journal · ${d.label ?? d.type}`}
+  description={d.summary ?? `Journal · ${d.label ?? d.type}`}
   section="journal"
   type="article"
   publishedTime={d.date}
   image={d.photo?.src}
   imageAlt={d.photo?.alt}
 >
-  <div class="wrap page">
-    <nav aria-label="Breadcrumb" class="m crumbs">
-      <a class="nl" href="/">~</a><span>/</span><a class="nl" href="/journal/">journal</a><span>/</span>
-      <a class="nl" href={`/journal/?type=${d.type}`}>{d.type}</a>
-    </nav>
-    <div class="entry-wrap"><JournalItem entry={entry} standalone /></div>
-    <a href="/journal/" class="m back">← all entries</a>
-  </div>
+  <article>
+    <header class="head">
+      <a class="m nl back" href="/journal/">← Journal</a>
+      <div class="kick">
+        <a class="type-chip" href={`/journal/?type=${d.type}`}>{d.label ?? d.type}</a>
+        <span class="m when">
+          <time datetime={d.date.toISOString()} class:list={{ todo: d.draft }}>{date}</time>
+          {d.place && <> · {d.place}</>}
+          {d.draft && <span class="draft"> · draft, dev only</span>}
+        </span>
+      </div>
+      <h1 class:list={['h1', { todo: isTodo(d.title) }]}>{d.title}</h1>
+      {d.summary && <p class:list={['s', 'sf', { todo: isTodo(d.summary) }]}>{d.summary}</p>}
+      {
+        d.stats.length > 0 && (
+          <dl class="stats">
+            {d.stats.map((s, i) => (
+              <div>
+                <dt class="m">{s.k}</dt>
+                <dd class:list={{ first: i === 0, todo: isTodo(s.v) }}>{s.v}</dd>
+              </div>
+            ))}
+          </dl>
+        )
+      }
+      {d.statsSource && <span class="m src">stats from {d.statsSource}</span>}
+    </header>
+
+    {
+      d.photo && (
+        <div class="photo">
+          <Figure {...d.photo} width="wide" ratio="3 / 2" priority />
+        </div>
+      )
+    }
+
+    <div class="body">
+      <div class="prose prose--read"><Content /></div>
+    </div>
+  </article>
+
+  {
+    (newer || older) && (
+      <nav aria-label="More entries" class="more">
+        <div class="wrap more-in">
+          {newer ? (
+            <a href={`/journal/${newer.id}/`} class="pn">
+              <span class="m">← newer</span>
+              <span class:list={['pn-t', { todo: isTodo(newer.data.title) }]}>{newer.data.title}</span>
+            </a>
+          ) : (
+            <span />
+          )}
+          {older && (
+            <a href={`/journal/${older.id}/`} class="pn right">
+              <span class="m">older →</span>
+              <span class:list={['pn-t', { todo: isTodo(older.data.title) }]}>{older.data.title}</span>
+            </a>
+          )}
+        </div>
+      </nav>
+    )
+  }
   <a slot="footer" href="/journal/rss.xml" class="acc">Journal RSS</a>
 </Base>
 <style>
-  .page {
-    padding-top: 72px;
-    padding-bottom: var(--section);
+  .head,
+  .body {
+    max-width: 760px;
+    margin: 0 auto;
+    padding-left: clamp(20px, 4vw, 48px);
+    padding-right: clamp(20px, 4vw, 48px);
+  }
+  .head {
+    padding-top: 56px;
+    padding-bottom: 40px;
     display: flex;
     flex-direction: column;
-    gap: 24px;
-  }
-  .crumbs {
-    font-size: 13px;
-    color: var(--fg3);
-    display: flex;
-    gap: 8px;
-  }
-  .entry-wrap {
-    max-width: 880px;
+    gap: 20px;
   }
   .back {
     font-size: 13px;
-    color: var(--acc2);
     min-height: 44px;
     display: flex;
     align-items: center;
+    align-self: flex-start;
+  }
+  .kick {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .when {
+    font-size: 13px;
+    color: var(--fg3);
+  }
+  .draft {
+    color: var(--acc);
+  }
+  .h1 {
+    font-size: clamp(40px, 5vw, 60px);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+  }
+  .sf {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.5;
+    font-style: italic;
+    color: var(--fg2);
+  }
+  .sf.todo {
+    color: var(--fg3);
+  }
+  .stats {
+    margin: 8px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .stats dt {
+    font-size: 11px;
+    color: var(--fg3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .stats dd {
+    margin: 4px 0 0;
+    font-size: 24px;
+    font-weight: 600;
+  }
+  .stats dd.first:not(.todo) {
+    color: var(--acc2);
+  }
+  .src {
+    font-size: 11px;
+    color: var(--fg3);
+  }
+  .photo {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 48px) 48px;
+  }
+  /* Portrait photos: cap the height instead of filling the 1040px width. */
+  .photo :global(.figure img) {
+    width: auto;
+    max-width: 100%;
+    max-height: 85vh;
+    margin: 0 auto;
+  }
+  .body {
+    padding-bottom: 72px;
+  }
+  .more {
+    border-top: 1px solid var(--line);
+  }
+  .more-in {
+    padding-top: 40px;
+    padding-bottom: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: space-between;
+  }
+  .pn {
+    flex: 1 1 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .pn .m {
+    font-size: 12px;
+    color: var(--fg3);
+  }
+  .pn.right {
+    text-align: right;
+    align-items: flex-end;
+  }
+  .pn-t {
+    font-size: 20px;
+    font-weight: 600;
   }
 </style>

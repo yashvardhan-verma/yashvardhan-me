@@ -3,9 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Journal — life beyond code</title>
-<script src="./_runtime/react.js"></script>
-<script src="./_runtime/react-dom.js"></script>
-<script src="./_runtime/support.js"></script>
+<script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
@@ -66,26 +64,28 @@ button{font:inherit;cursor:pointer}
 <div style="max-width: 1200px; margin: 0 auto; padding: 24px clamp(20px, 4vw, 48px) 96px; display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: flex-start">
 <ol style="flex: 999 1 640px; min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
 <sc-for list="{{ shown }}" as="e" hint-placeholder-count="6">
-<li style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 32px 0; border-top: 1px solid var(--line)">
-<div class="m" style="flex: 0 0 120px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--fg3); padding-top: 4px"><span>{{ e.date }}</span></div>
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; align-items: center; gap: 10px">
-<span class="m" style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 8px; border-radius: 5px; background: var(--acc2bg); color: var(--acc2)">{{ e.kindLabel }}</span>
-</div>
-<h2 style="margin: 0; font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600">{{ e.title }}</h2>
-<sc-if value="{{ e.hasPhoto }}" hint-placeholder-val="{{ false }}">
-<figure style="margin: 4px 0; display: flex; flex-direction: column; gap: 12px">
-<div role="img" aria-label="{{ e.photoAlt }}" style="aspect-ratio: 3 / 2; border-radius: 12px; background: var(--bg3); display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--fg3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-9 9"></path></svg><span class="m" style="font-size: 12px; color: var(--fg3)">{{ e.photoLabel }}</span></div>
-<figcaption class="s" style="font-size: 16px; line-height: 1.5; color: var(--fg3); text-align: center; font-style: italic">{{ e.caption }}</figcaption>
-</figure>
+<li style="border-top: 1px solid var(--line)">
+<a href="JournalEntry.dc.html" style="display: flex; flex-wrap: wrap; gap: 16px 32px; padding: 28px 0; align-items: flex-start">
+<div class="m" style="flex: 0 0 120px; font-size: 13px; color: var(--fg3); padding-top: 4px">{{ e.date }}</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<span class="m" style="align-self: flex-start; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 8px; border-radius: 5px; background: var(--acc2bg); color: var(--acc2)">{{ e.kindLabel }}</span>
+<h2 style="margin: 0; font-size: 24px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 600">{{ e.title }}</h2>
+<sc-if value="{{ e.hasSummary }}" hint-placeholder-val="{{ true }}">
+<p class="s" style="margin: 0; font-size: 18px; line-height: 1.5; color: var(--fg2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ e.summary }}</p>
 </sc-if>
-<p class="s" style="margin: 0; font-size: 19px; line-height: 1.6; color: var(--fg2)">{{ e.body }}</p>
-<dl class="m" style="margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 13px">
+<sc-if value="{{ e.hasStats }}" hint-placeholder-val="{{ true }}">
+<dl class="m" style="margin: 2px 0 0; display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 13px">
 <sc-for list="{{ e.stats }}" as="st" hint-placeholder-count="3">
-<div style="display: flex; flex-direction: column; gap: 2px"><dt style="color: var(--fg3); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em">{{ st.k }}</dt><dd style="margin: 0">{{ st.v }}</dd></div>
+<div style="display: flex; gap: 6px; align-items: baseline"><dt style="color: var(--fg3); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em">{{ st.k }}</dt><dd style="margin: 0">{{ st.v }}</dd></div>
 </sc-for>
 </dl>
+</sc-if>
+<span class="m" style="font-size: 12px; color: var(--acc2)">Read entry →</span>
 </div>
+<sc-if value="{{ e.hasPhoto }}" hint-placeholder-val="{{ false }}">
+<div role="img" aria-label="{{ e.photoAlt }}" style="flex: 0 0 200px; aspect-ratio: 3 / 2; border-radius: 10px; background: var(--bg3); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--fg3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-9 9"></path></svg></div>
+</sc-if>
+</a>
 </li>
 </sc-for>
 </ol>
@@ -122,7 +122,7 @@ button{font:inherit;cursor:pointer}
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"haptics":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":2200}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"haptics":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":2300}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -145,13 +145,14 @@ class Component extends DCLogic {
       toggleHaptics: () => this.setState({ haptics: !hap })
     };
     const entries = [
-      { kind: 'running', kindLabel: 'running', date: '[date]', title: '[Marathon: name and city]', hasPhoto: true, photoAlt: 'Photo from the marathon', photoLabel: '[photo · from the marathon]', caption: '[Caption: crossing the finish line at km 42]', body: '[How it felt, what went well, what to change next time.]', stats: [{ k: 'distance', v: '[— km]' }, { k: 'time', v: '[h:mm]' }, { k: 'pace', v: '[—/km]' }] },
-      { kind: 'music', kindLabel: 'drums', date: '[date]', title: '[A new groove or rudiment]', body: '[What you worked on and where it clicked.]', stats: [{ k: 'tempo', v: '[— bpm]' }, { k: 'practice', v: '[— min]' }] },
-      { kind: 'swimming', kindLabel: 'swimming', date: '[date]', title: '[Pool session]', hasPhoto: true, photoAlt: 'Photo from the pool', photoLabel: '[photo · from the pool]', caption: '[Caption: the pool, and what you worked on]', body: '[Technique focus and progress since last time.]', stats: [{ k: 'distance', v: '[— m]' }, { k: 'lengths', v: '[—]' }] },
-      { kind: 'books', kindLabel: 'reading', date: '[date]', title: '[Book title]', body: '[One idea worth keeping from it.]', stats: [{ k: 'author', v: '[name]' }, { k: 'status', v: '[finished]' }] },
-      { kind: 'music', kindLabel: 'guitar', date: '[date]', title: '[A song you learned]', body: '[The tricky part and how you got past it.]', stats: [{ k: 'chords', v: '[—]' }] },
-      { kind: 'life', kindLabel: 'life', date: '[date]', title: '[A milestone, an experience or a random thought]', body: '[Anything that does not fit elsewhere.]', stats: [] }
+      { kind: 'running', kindLabel: 'running', date: '4 Oct 2026', title: 'Fit Gurugram Marathon', summary: '[One line: how the race went]', hasPhoto: true, photoAlt: 'Photo from the race', stats: [{ k: 'distance', v: '10.63 km' }, { k: 'time', v: '58:41' }, { k: 'pace', v: '5:31 /km' }, { k: 'temp', v: '24°C' }] },
+      { kind: 'music', kindLabel: 'drums', date: '[date]', title: '[A new groove or rudiment]', summary: '[Optional one-liner]', stats: [{ k: 'tempo', v: '[— bpm]' }, { k: 'practice', v: '[— min]' }] },
+      { kind: 'swimming', kindLabel: 'swimming', date: '[date]', title: '25 m freestyle in 22 seconds', summary: '[Optional one-liner]', hasPhoto: true, photoAlt: 'Photo from the pool', stats: [{ k: 'distance', v: '25 m' }, { k: 'time', v: '22 s' }, { k: 'stroke', v: 'freestyle' }] },
+      { kind: 'books', kindLabel: 'reading', date: '[date]', title: '[Book title]', stats: [{ k: 'author', v: '[name]' }] },
+      { kind: 'music', kindLabel: 'guitar', date: '[date]', title: '[A song you learned]', summary: '[Optional one-liner]', stats: [{ k: 'practice', v: '[— min]' }] },
+      { kind: 'life', kindLabel: 'life', date: '[date]', title: '[A milestone, an experience or a random thought]', stats: [] }
     ];
+    entries.forEach((e) => { e.hasPhoto = !!e.hasPhoto; e.hasSummary = !!e.summary; e.hasStats = e.stats.length > 0; });
     const opts = [['all', 'All'], ['running', 'Running'], ['swimming', 'Swimming'], ['music', 'Music'], ['books', 'Books'], ['life', 'Life']];
     const filters = opts.map(([id, label]) => {
       const on = this.state.filter === id;
@@ -162,7 +163,6 @@ class Component extends DCLogic {
         pick: () => this.setState({ filter: id })
       };
     });
-    entries.forEach((e) => { if (!e.hasPhoto) e.hasPhoto = false; });
     const shown = this.state.filter === 'all' ? entries : entries.filter((e) => e.kind === this.state.filter);
     return {
       ...ui,

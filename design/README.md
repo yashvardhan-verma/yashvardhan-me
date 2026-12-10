@@ -12,10 +12,11 @@ Read them for markup structure, tokens, copy and spacing; build real components 
 | Project.dc.html / ProjectLight.dc.html | Work case study |
 | Post.dc.html / PostLight.dc.html | Writing post |
 | Journal.dc.html / JournalLight.dc.html | Journal |
+| JournalEntry.dc.html / JournalEntryLight.dc.html | Single journal entry |
 | About.dc.html / AboutLight.dc.html | About |
 | System.dc.html | Tokens and components |
 | canvas.json | Canvas layout (ignore for the build) |
 
-The artboards load `./_runtime/*.js` (React + the canvas runtime). That folder is in the
-export zip but not copied here: it isn't part of the design. To click through the prototype,
+The artboards load `./support.js` (the canvas runtime). It isn't copied here: it isn't part
+of the design. To click through the prototype,
 open the canvas link above.

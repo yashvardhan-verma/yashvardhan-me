@@ -1,62 +1,72 @@
 ---
-// One journal entry: type chip, title, optional Figure, serif body, stats row (<dl>).
-import { render } from 'astro:content';
-import Figure from './Figure.astro';
+// One row of the journal list (design/Journal.dc.html): the whole row links to the entry page.
+// Date column; chip, title, optional 2-line summary, inline stats, "Read entry →"; optional 200px thumbnail.
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
 import { formatDate } from '../lib/format';
 import type { JournalEntry } from '../lib/content';
 
 interface Props {
   entry: JournalEntry;
-  /** On the list the title links to the entry page; on the entry page it is the h1. */
-  standalone?: boolean;
 }
-const { entry, standalone = false } = Astro.props;
+const { entry } = Astro.props;
 const d = entry.data;
-const { Content } = await render(entry);
 const isTodo = (s: string) => s.trim().startsWith('[');
 const date = d.draft ? '[date]' : formatDate(d.date);
 ---
-<div class="entry" data-type={d.type}>
-  <div class="m when">
-    <time datetime={d.date.toISOString()} class:list={{ todo: d.draft }}>{date}</time>
-    {d.draft && <span class="draft">draft · dev only</span>}
-  </div>
-  <div class="main">
-    <div><span class="type-chip">{d.label ?? d.type}</span></div>
+<li class="entry" data-type={d.type}>
+  <a href={`/journal/${entry.id}/`} class="row">
+    <div class="m when">
+      <time datetime={d.date.toISOString()} class:list={{ todo: d.draft }}>{date}</time>
+      {d.draft && <span class="draft">draft · dev only</span>}
+    </div>
+    <div class="main">
+      <span class="type-chip">{d.label ?? d.type}</span>
+      <h2 class:list={['t', { todo: isTodo(d.title) }]}>{d.title}</h2>
+      {d.summary && <p class:list={['s', 'sum', { todo: isTodo(d.summary) }]}>{d.summary}</p>}
+      {
+        d.stats.length > 0 && (
+          <dl class="m stats">
+            {d.stats.map((s) => (
+              <div>
+                <dt>{s.k}</dt>
+                <dd class:list={{ todo: isTodo(s.v) }}>{s.v}</dd>
+              </div>
+            ))}
+          </dl>
+        )
+      }
+      <span class="m more">Read entry →</span>
+    </div>
     {
-      standalone ? (
-        <h1 class:list={['t', 't-lg', { todo: isTodo(d.title) }]}>{d.title}</h1>
-      ) : (
-        <h2 class="t">
-          <a href={`/journal/${entry.id}/`} class:list={{ todo: isTodo(d.title) }}>
-            {d.title}
-          </a>
-        </h2>
-      )
+      d.photo &&
+        (d.photo.src ? (
+          <Picture
+            src={d.photo.src}
+            alt={d.photo.alt}
+            formats={['avif', 'webp']}
+            widths={[200, 400]}
+            sizes="200px"
+            class="thumb"
+          />
+        ) : (
+          <div class="thumb ph" role="img" aria-label={d.photo.alt}>
+            <Icon name="photo" size={28} stroke="var(--fg3)" strokeWidth={1.6} />
+          </div>
+        ))
     }
-    {d.photo && <Figure {...d.photo} ratio="3 / 2" priority={standalone} />}
-    <div class="body s"><Content /></div>
-    {
-      d.stats.length > 0 && (
-        <dl class="m stats">
-          {d.stats.map((s) => (
-            <div>
-              <dt>{s.k}</dt>
-              <dd class:list={{ todo: isTodo(s.v) }}>{s.v}</dd>
-            </div>
-          ))}
-        </dl>
-      )
-    }
-  </div>
-</div>
+  </a>
+</li>
 <style>
   .entry {
+    border-top: 1px solid var(--line);
+  }
+  .row {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 32px;
-    padding: 32px 0;
-    border-top: 1px solid var(--line);
+    gap: 16px 32px;
+    padding: 28px 0;
+    align-items: flex-start;
   }
   .when {
     flex: 0 0 120px;
@@ -72,59 +82,78 @@ const date = d.draft ? '[date]' : formatDate(d.date);
     color: var(--acc);
   }
   .main {
-    flex: 1 1 420px;
+    flex: 1 1 300px;
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
+  }
+  .main .type-chip {
+    align-self: flex-start;
   }
   .t {
-    font-size: 26px;
-    line-height: 1.2;
+    font-size: 24px;
+    line-height: 1.25;
     letter-spacing: -0.02em;
     font-weight: 600;
   }
-  .t-lg {
-    font-size: clamp(32px, 4vw, 48px);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-  }
-  .t a.todo {
-    color: var(--fg3);
-  }
-  .t a:hover {
+  .row:hover .t:not(.todo) {
     color: var(--acc2);
   }
-  .main :global(.figure) {
-    margin: 4px 0;
-  }
-  .body {
-    font-size: 19px;
-    line-height: 1.6;
+  .sum {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.5;
     color: var(--fg2);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
-  .body :global(p) {
-    margin: 0 0 0.8em;
-  }
-  .body :global(p:last-child) {
-    margin-bottom: 0;
+  .sum.todo {
+    color: var(--fg3);
   }
   .stats {
-    margin-top: 4px;
+    margin-top: 2px;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 28px;
+    gap: 6px 24px;
     font-size: 13px;
+    color: var(--fg);
   }
   .stats div {
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    gap: 6px;
+    align-items: baseline;
   }
   .stats dt {
     color: var(--fg3);
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.06em;
+  }
+  .more {
+    font-size: 12px;
+    color: var(--acc2);
+  }
+  .row :global(picture) {
+    flex: 0 0 200px;
+    display: block;
+  }
+  .row :global(.thumb) {
+    flex: 0 0 200px;
+    width: 200px;
+    aspect-ratio: 3 / 2;
+    border-radius: 10px;
+    background: var(--bg3);
+  }
+  .row :global(img.thumb) {
+    height: auto;
+    object-fit: cover;
+  }
+  .ph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 </style>

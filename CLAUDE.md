@@ -9,7 +9,7 @@ Yashvardhan's personal site (yashvardhan.me): case studies, writing and a public
 - `npm run dev` — dev server (shows `draft: true` entries; search is not available in dev)
 - `npm run build` — `astro build && pagefind --site dist`; this is what Netlify runs. Build failure = a bad content entry or template error.
 - `npm run preview` — serve `dist/` (runs detached; `npx astro preview stop` to stop). Use this to test search.
-- `npm run img -- <in> <out.jpg> [maxWidth]` — resize a photo (default 2400px), fix rotation and strip EXIF/GPS before committing it next to its content file. Uses the sharp that Astro installs.
+- `npm run img -- <in> <out.jpg> [maxWidth]` — resize a photo (default 2400px), fix rotation and strip EXIF/GPS; write the output into `src/assets/images/<collection>/`. Uses the sharp that Astro installs.
 - `npm run strava` — refresh `src/data/strava.json` from Strava (needs `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET`, `STRAVA_REFRESH_TOKEN`). CI runs it daily (`.github/workflows/strava.yml`) and commits the file.
 
 No test suite: verify with `npm run build`, then look at pages in both themes at 1440px and 390px.
@@ -20,10 +20,10 @@ Schemas in `src/content.config.ts`; a bad frontmatter field fails the build.
 
 - `src/content/work/*.mdx` — case studies. Body uses `## ` headings (auto-numbered 01–06 by CSS) plus MDX components available without import: `Todo`, `Figure`, `Callout`, `ArchitectureDiagram`, `Decisions`/`Decision`, `Challenges`/`Challenge` (map in `src/components/mdx.ts`). `featured: n` orders them on Home.
 - `src/content/writing/*.md|mdx` — posts. `category` must be one of `WRITING_CATEGORIES` in `src/site.ts`. `home: false` keeps a post off Home and Recent updates (used for the LeetCode notes).
-- `src/content/journal/*.md` — journal entries. The `template-*.md` files are the design's placeholder entries, marked `draft: true` (dev only).
+- `src/content/journal/*.md` — journal entries (design: `Journal.dc.html` list, `JournalEntry.dc.html` entry page). The list shows chip, title, `summary`, inline `stats`, a 200px thumbnail of `photo` and links to the entry; the body only appears on the entry page. Optional `summary` (one line; italic standfirst on the entry page), `place` (after the date), `statsSource` ("stats from …" under the stats), `order` (same-day tie-break, higher first). `draft: true` = dev only.
 - `src/content/now.md`, `src/content/interests.yaml` — Now list and Home's "Beyond engineering" cards (cards with `live:` take stats from `src/data`).
 - `src/data/strava.json` (generated, committed: last good sync), `manual-stats.json` (swim PR, hand-edited), `strava-config.json` (athlete id, race names, tracked PR distances). Validated in `src/lib/running.ts`; feeds the Home running panel, the running/swimming cards and trace spans, and the Journal sidebar. Show aggregates and race names only, no maps or locations; label computed values (avg pace, race pace).
-- Images: put next to the content file and reference relatively; `cover`/`photo` take `{ src, alt, caption }`, or `{ todo, alt, caption }` to show a placeholder box until the photo exists.
+- Images and other media: all live in `src/assets/` (photos in `src/assets/images/<collection>/`, e.g. `work/`, `journal/`; site-wide ones like `portrait.jpeg` at the top), never next to content files or in `public/`. One place so a future move to a CDN only touches that folder and its references. Reference them relatively from content, e.g. `src: ../../assets/images/journal/rockathon-stage.jpg`, `![alt](../../assets/images/journal/x.jpg "Caption")` or `import x from '../../assets/images/work/x.jpg'` in MDX. `cover`/`photo` take `{ src, alt, caption }`, or `{ todo, alt, caption }` to show a placeholder box until the photo exists.
 
 ## Rules from the handover
 

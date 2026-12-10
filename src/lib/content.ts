@@ -27,7 +27,7 @@ export async function getPosts(): Promise<Post[]> {
 }
 
 export async function getJournal(): Promise<JournalEntry[]> {
-  return (await getCollection('journal', visible)).sort(byDateDesc);
+  return (await getCollection('journal', visible)).sort((a, b) => byDateDesc(a, b) || b.data.order - a.data.order);
 }
 
 export async function getAllTags(): Promise<{ tag: string; slug: string; count: number }[]> {

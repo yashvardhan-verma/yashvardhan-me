@@ -78,10 +78,18 @@ const journal = defineCollection({
       type: z.enum(JOURNAL_TYPES),
       /** Chip text, e.g. "drums" or "guitar" for music. Defaults to `type`. */
       label: z.string().optional(),
+      /** One line: shown (clamped to 2 lines) in the list and as the italic standfirst on the entry page. */
+      summary: z.string().optional(),
+      /** Shown after the date on the entry page, e.g. "Gurugram". */
+      place: z.string().optional(),
+      /** Shown under the stats row on the entry page as "stats from …", e.g. "Strava". */
+      statsSource: z.string().optional(),
       stats: z.array(z.object({ k: z.string(), v: z.string() })).default([]),
       photo: figure(image).optional(),
       milestone: z.boolean().default(false),
-      /** Drafts show in `npm run dev` only. The design's template entries are drafts. */
+      /** Same-day tie-break: higher shows first. Leave out unless two entries share a date. */
+      order: z.number().default(0),
+      /** Drafts show in `npm run dev` only. */
       draft: z.boolean().default(false),
     }),
 });

@@ -2,7 +2,7 @@
 // (EXIF, GPS location, camera info) and write a JPEG. Astro makes the AVIF/WebP sizes at build time.
 //
 //   npm run img -- <input> <output.jpg> [maxWidth]
-//   npm run img -- ~/Downloads/IMG_1457.JPG src/content/work/llm-qa-desk.jpg
+//   npm run img -- ~/Downloads/IMG_1457.JPG src/assets/images/work/llm-qa-desk.jpg
 
 import sharp from 'sharp';
 import { statSync } from 'node:fs';

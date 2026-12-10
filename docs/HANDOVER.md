@@ -37,6 +37,7 @@ Rebuild yashvardhan.me as a personal site with three sides: the engineer (case s
 | `Project.dc.html` | Work case study (LLM QA) | `ProjectLight.dc.html` |
 | `Post.dc.html` | Writing, reading view | `PostLight.dc.html` |
 | `Journal.dc.html` | Journal | `JournalLight.dc.html` |
+| `JournalEntry.dc.html` | Journal entry | `JournalEntryLight.dc.html` |
 | `About.dc.html` | About | `AboutLight.dc.html` |
 | `System.dc.html` | Tokens and components | none |
 
@@ -95,7 +96,7 @@ src/
   layouts/      # Base, CaseStudy, Post, JournalEntry
   pages/        # routes from the table above
   styles/       # tokens.css, base.css, prose.css
-public/images/  # or src/assets/ for optimised images
+  assets/images/ # all photos and media, by collection (work/, journal/); see CLAUDE.md
 design/         # the handover bundle, reference only
 ```
 
@@ -176,7 +177,11 @@ Breadcrumb, kicker (type · domain · date), h1, standfirst, meta row (role, tim
 
 ### Journal (`Journal.dc.html`)
 
-h1 "Journal", serif standfirst, filter chips (All, Running, Swimming, Music, Books, Life). Entry list beside a side panel: yearly totals (km run, swims, books, entries) computed at build time, a milestones list and the journal RSS link.
+h1 "Journal", serif standfirst, filter chips (All, Running, Swimming, Music, Books, Life). Entry list beside a side panel: yearly totals (km run, swims, books, entries) computed at build time, a milestones list and the journal RSS link. Each list row is one link: date column; chip, title, optional 2-line summary, inline stats, "Read entry →"; optional 200px 3:2 thumbnail on the right. The body is not shown in the list.
+
+### Journal entry (`JournalEntry.dc.html`)
+
+760px column: "← Journal", chip + date · place, h1, italic serif summary, stats row with large values (first in `--acc2`) between rules, optional "stats from …" note. Photo up to 1040px with caption, then the serif body. Newer / older links at the bottom.
 
 ### Now
 
@@ -255,6 +260,9 @@ title: "[Marathon: name and city]"
 date: 2026-03-01
 type: running              # running | swimming | music | books | life
 label: running             # chip text, e.g. drums or guitar for music
+summary: "…"               # optional one line: list row (2-line clamp) + entry standfirst
+place: "…"                 # optional, after the date on the entry page
+statsSource: Strava        # optional, "stats from …" under the stats row
 stats:                     # optional, shown as the stats row
   - { k: distance, v: "42.2 km" }
   - { k: time, v: "…" }
