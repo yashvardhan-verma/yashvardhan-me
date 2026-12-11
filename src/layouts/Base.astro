@@ -27,6 +27,8 @@ interface Props {
   progress?: boolean;
   /** Exclude from the Pagefind index (index pages, tag pages). */
   noindexSearch?: boolean;
+  /** Show the Noida clock in the header (Home). */
+  clock?: boolean;
 }
 
 const {
@@ -41,6 +43,7 @@ const {
   footer = 'line',
   progress = false,
   noindexSearch = false,
+  clock = false,
 } = Astro.props;
 
 const fullTitle = title ? `${title} — ${SITE.name}` : SITE.title;
@@ -97,6 +100,10 @@ const ldList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
         if (t === 'light') {
           document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#F4F2ED');
         }
+        // Scroll reveals (src/lib/motion.ts): opt in before paint so revealed content never flashes.
+        if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          r.classList.add('m-on');
+        }
       })();
     </script>
     {
@@ -116,7 +123,7 @@ const ldList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     {progress && <div class="progress" aria-hidden="true"><div class="progress-bar" data-progress /></div>}
-    <Header section={section} />
+    <Header section={section} clock={clock} />
     <main id="main" data-pagefind-body={noindexSearch ? undefined : ''}>
       <slot />
     </main>
@@ -142,6 +149,8 @@ const ldList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 </style>
 
 <script>
+  import '../lib/motion';
+
   // Reading progress (posts only). Transform, not width, so it never triggers layout.
   const bar = document.querySelector<HTMLElement>('[data-progress]');
   if (bar) {

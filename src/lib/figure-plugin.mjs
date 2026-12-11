@@ -24,7 +24,7 @@ export const figurePlugin = {
       ctx.replaceNode(node, {
         type: 'element',
         tagName: 'figure',
-        properties: { className: ['figure', 'figure--text'] },
+        properties: { className: ['figure', 'figure--text'], dataR: '' },
         children,
       });
     },

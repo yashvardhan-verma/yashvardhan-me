@@ -15,8 +15,8 @@ const isTodo = (s: string) => s.trim().startsWith('[');
 ---
 <ol class="tl">
   {
-    items.map((it) => (
-      <li>
+    items.map((it, i) => (
+      <li data-r style={`--i: ${i}`}>
         <span class:list={['dot', it.side]} aria-hidden="true" />
         <span class="m when">
           <span class:list={{ todo: isTodo(it.date) }}>{it.date}</span> · {it.kind}

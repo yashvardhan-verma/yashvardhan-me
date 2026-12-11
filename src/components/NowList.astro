@@ -10,8 +10,8 @@ const isTodo = (s: string) => s.trim().startsWith('[');
 <div class="m upd">updated <span class:list={{ todo: !updated }}>{updated ? formatDate(updated) : '[date]'}</span></div>
 <dl class="now">
   {
-    items.map((it) => (
-      <div class="it">
+    items.map((it, i) => (
+      <div class="it" data-r style={`--i: ${i}`}>
         <dt class:list={['m', it.side]}>{it.k}</dt>
         <dd class:list={{ todo: isTodo(it.v) }}>{it.v}</dd>
       </div>

@@ -13,7 +13,7 @@
 const KEY = 'haptics';
 const SWITCH_ID = 'haptic-switch';
 
-/** Everything that should tick (handover: theme, trace spans, journal filters, chips; plus copy link). */
+/** Everything that should tick (handover: theme, trace spans, journal filters, chips; plus copy link and Home's "How I work" tabs). */
 const HAPTIC_TARGETS = [
   '[data-theme-toggle]',
   '[data-haptics-toggle]',
@@ -21,6 +21,7 @@ const HAPTIC_TARGETS = [
   '[data-filter]',
   'a.chip',
   '[data-copy-link]',
+  '[data-how-tabs] [role="tab"]',
 ].join(',');
 
 const coarse = () => typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;

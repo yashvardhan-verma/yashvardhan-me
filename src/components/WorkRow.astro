@@ -12,11 +12,11 @@ const d = entry.data;
 const m = d.metrics[0];
 const hasTodo = (s: string) => s.includes('[');
 ---
-<a href={`/work/${entry.id}/`} class="row">
+<a href={`/work/${entry.id}/`} class="row row-link" data-r>
   <div class="m idx">{String(index).padStart(2, '0')}</div>
   <div class="main">
     <div class="kicker">{d.listKicker ?? d.domain} · {d.date.getUTCFullYear()}</div>
-    <h3 class="t">{d.shortTitle ?? d.title}</h3>
+    <h3 class="t">{d.shortTitle ?? d.title} <span class="go" aria-hidden="true">→</span></h3>
     <p class="sum">{d.summary}</p>
     <div class="m stack">{d.stack.join(' · ')}</div>
   </div>

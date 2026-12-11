@@ -14,14 +14,14 @@ interface Props {
   width?: 'wide' | 'text';
   /** Placeholder aspect ratio. Real images keep their own. */
   ratio?: string;
-  /** The cover: eager + fetchpriority=high. Everything else lazy-loads. */
+  /** The cover: eager + fetchpriority=high, shown at once. Everything else lazy-loads and fades up on scroll. */
   priority?: boolean;
   class?: string;
 }
 const { src, alt, caption, todo, width = 'text', ratio = '2 / 1', priority = false, class: cls } = Astro.props;
 const sizes = width === 'wide' ? '(min-width: 1200px) 1200px, 100vw' : '(min-width: 760px) 720px, 100vw';
 ---
-<figure class:list={['figure', `figure--${width}`, cls]}>
+<figure class:list={['figure', `figure--${width}`, cls]} data-r={priority ? undefined : ''}>
   {
     src ? (
       <Picture

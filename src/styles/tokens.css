@@ -16,7 +16,9 @@
   --r-btn: 10px;
   --r-panel: 14px;
 
-  --ease: 150ms ease;
+  /* One ease (design/System.dc.html): 240ms hovers, 700ms reveals, once each. Off under reduced motion. */
+  --curve: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease: 240ms var(--curve);
 }
 
 .t-dark {

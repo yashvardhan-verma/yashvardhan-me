@@ -19,10 +19,13 @@ const d = entry.data;
 const { Content, headings } = await render(entry);
 const sections = headings.filter((h) => h.depth === 2);
 const isTodo = (s?: string) => !s || s.trim().startsWith('[');
+// "Project information" (design/Project.dc.html). Missing values stay visible as [placeholders].
 const meta = [
-  { k: 'role', v: d.role ?? '[Your role]' },
-  { k: 'timeline', v: d.timeline ?? '[Duration]' },
-  { k: 'team', v: d.team ?? '[Size]' },
+  { k: 'industry', v: d.industry ?? '[Industry]' },
+  { k: 'duration', v: d.timeline ?? '[Duration]' },
+  { k: 'team', v: d.team ?? '[Size and roles]' },
+  { k: 'my role', v: d.role ?? '[Your role]' },
+  { k: 'users', v: d.users ?? '[Users]' },
 ];
 const ld = {
   '@context': 'https://schema.org',
@@ -52,20 +55,23 @@ const ld = {
     <div class="m kick">Case study · {d.domain} · {formatDate(d.date)}</div>
     <h1 class="h1">{d.title}</h1>
     <p class="lede sf">{d.standfirst ?? d.summary}</p>
-    <dl class="facts">
-      {
-        meta.map((m) => (
-          <div class="fact">
-            <dt class="m">{m.k}</dt>
-            <dd class:list={{ todo: isTodo(m.v) }}>{m.v}</dd>
-          </div>
-        ))
-      }
-      <div class="fact stack">
-        <dt class="m">stack</dt>
-        <dd class="m">{d.stack.join(' · ')}</dd>
-      </div>
-    </dl>
+    <div class="info" data-rs>
+      <h2 class="info-h"><span class="ln"><span>Project information</span></span></h2>
+      <dl class="facts">
+        {
+          meta.map((m) => (
+            <div class="fact">
+              <dt class="m">{m.k}</dt>
+              <dd class:list={{ todo: isTodo(m.v) }}>{m.v}</dd>
+            </div>
+          ))
+        }
+        <div class="fact">
+          <dt class="m">stack</dt>
+          <dd class="m">{d.stack.join(' · ')}</dd>
+        </div>
+      </dl>
+    </div>
   </div>
 
   {
@@ -89,13 +95,15 @@ const ld = {
   <div class="wrap body">
     <nav aria-label="On this page" class="toc">
       <div class="m toc-h">on this page</div>
-      {
-        sections.map((h, i) => (
-          <a class="nl" href={`#${h.slug}`}>
-            {String(i + 1).padStart(2, '0')} {h.text.replace(/^The (.)/, (_, c) => c.toUpperCase())}
-          </a>
-        ))
-      }
+      <div class="toc-list" data-toc>
+        {
+          sections.map((h) => (
+            <a class="nl" href={`#${h.slug}`}>
+              {h.text.replace(/^The (.)/, (_, c) => c.toUpperCase())}
+            </a>
+          ))
+        }
+      </div>
     </nav>
     <article class="prose prose--case">
       <Content components={mdxComponents} />
@@ -151,42 +159,50 @@ const ld = {
   .h1 {
     font-size: clamp(40px, 5vw, 68px);
     line-height: 1.03;
-    letter-spacing: -0.035em;
-    font-weight: 600;
+    letter-spacing: -0.04em;
+    font-weight: 300;
     max-width: 960px;
+  }
+  .info {
+    padding-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .info-h {
+    margin-bottom: 12px;
+    font-size: 24px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
   }
   .sf {
     font-size: 20px;
     max-width: 760px;
   }
   .facts {
-    margin-top: 16px;
-    display: flex;
-    flex-wrap: wrap;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0 32px;
   }
   .fact {
-    flex: 1 1 200px;
-    padding: 20px 24px 20px 0;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
     display: flex;
     flex-direction: column;
     gap: 6px;
   }
-  .fact.stack {
-    flex: 2 1 320px;
-    padding-right: 0;
-  }
   .fact dt {
-    font-size: 12px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--fg3);
   }
   .fact dd {
     font-size: 16px;
+    line-height: 1.5;
   }
   .fact dd.m {
     font-size: 14px;
-    line-height: 1.6;
   }
   .cover {
     padding-bottom: 56px;
@@ -209,18 +225,30 @@ const ld = {
     flex: 1 1 200px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
     position: sticky;
     top: 24px;
   }
-  .toc a {
-    padding: 8px 0;
-    font-size: 15px;
-  }
   .toc-h {
-    font-size: 12px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--fg3);
-    padding-bottom: 8px;
+    padding-bottom: 12px;
+  }
+  .toc-list {
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--line);
+  }
+  .toc-list a {
+    padding: 8px 0 8px 16px;
+    margin-left: -1px;
+    font-size: 15px;
+    transition: color var(--ease), box-shadow var(--ease);
+  }
+  .toc-list a[aria-current='location'] {
+    color: var(--fg);
+    box-shadow: inset 2px 0 0 var(--fg);
   }
   .prose--case {
     flex: 999 1 640px;
@@ -262,3 +290,34 @@ const ld = {
     }
   }
 </style>
+
+<script>
+  // Contents list: mark the section being read (the last h2 above the top third of the screen).
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc] a')];
+  const heads = links
+    .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+    .filter((h): h is HTMLElement => !!h);
+  if (heads.length) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const line = innerHeight / 3;
+      let cur = -1;
+      heads.forEach((h, i) => {
+        if (h.getBoundingClientRect().top <= line) cur = i;
+      });
+      links.forEach((a, i) => (i === cur ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+    };
+    addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    update();
+  }
+</script>

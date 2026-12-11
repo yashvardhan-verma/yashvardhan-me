@@ -17,7 +17,12 @@ const builtWith = `built with Astro ${Astro.generator.replace(/^Astro v?/, '')} 
       <div class="wrap inner">
         <div class="top">
           <div class="cta">
-            <h2 class="cta-h">Working on a backend or applied-AI problem? Let's talk.</h2>
+            <p class="cta-p">Working on a backend or applied-AI problem?</p>
+            <h2 class="cta-h">
+              <a class="row-link" href={`mailto:${SITE.email}`}>
+                Let's talk <span class="go-r" aria-hidden="true">→</span>
+              </a>
+            </h2>
             <a class="m email" href={`mailto:${SITE.email}`}>{SITE.email}</a>
           </div>
           <nav aria-label="Elsewhere" class="elsewhere">
@@ -72,11 +77,26 @@ const builtWith = `built with Astro ${Astro.generator.replace(/^Astro v?/, '')} 
     flex-direction: column;
     gap: 20px;
   }
-  .cta-h {
-    font-size: clamp(32px, 3.6vw, 48px);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-    font-weight: 600;
+  .cta-p {
+    font-size: 20px;
+    color: var(--fg2);
+  }
+  .cta-h a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.3em;
+    font-size: clamp(64px, 9vw, 136px);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    font-weight: 300;
+  }
+  .go-r {
+    font-size: 0.7em;
+    display: inline-block;
+    transition: transform var(--ease);
+  }
+  .cta-h a:hover .go-r {
+    transform: translateX(8px);
   }
   .email {
     font-size: 16px;

@@ -133,16 +133,24 @@
 .prose--case h2 {
   counter-increment: cs;
   margin-top: 52px;
-  font-size: 32px;
+  font-size: 36px;
   line-height: 1.15;
-  letter-spacing: -0.025em;
-  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-weight: 300;
   color: var(--fg);
   scroll-margin-top: 24px;
 }
 
 .prose--case h2:first-child {
   margin-top: 0;
+}
+
+/* The opening paragraph of the problem reads as a lead (design/Project.dc.html). */
+.prose--case h2:first-child + p {
+  font-size: 24px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--fg);
 }
 
 .prose--case h2::before {

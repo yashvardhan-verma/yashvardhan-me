@@ -130,7 +130,7 @@ Orange marks engineering and blue marks life outside work; nothing else is colou
 | Long-form reading | Newsreader | 21px / 1.7; standfirst 24px italic | 400 |
 | Metadata | JetBrains Mono | 12–13px | 400; uppercase labels +0.05em |
 
-**Layout and motion:** content max-width 1200px; reading column 720px; side padding `clamp(20px, 4vw, 48px)`; sections 96px apart; 8px spacing grid; radii 6 (tags), 10 (buttons), 14 (panels). Transitions only on colour, opacity and background, 200ms or less, and none under `prefers-reduced-motion`. No gradients, glows or glass.
+**Layout and motion:** content max-width 1200px; reading column 720px; side padding `clamp(20px, 4vw, 48px)`; sections 96px apart; 8px spacing grid; radii 6 (tags), 10 (buttons), 14 (panels). One ease, `cubic-bezier(.22,1,.36,1)` (`--curve`, `--ease` in tokens.css): 240ms hovers; 700ms reveals that run once each (hero lines rise on load; on scroll, `[data-r]` fades up, `[data-rs]` sections slide their `.ln` heading lines up and grow `.bar` bars, `[data-count]` numbers count up), all in `src/lib/motion.ts` + base.css. Nothing moves under `prefers-reduced-motion`. Headings use two weights: section h2s 48px Light 300; the hero's first line in 300, the rest 600. No gradients, glows or glass.
 
 ## Components
 
@@ -159,17 +159,20 @@ Each page's artboard in `design/` is the reference; these are the parts that mat
 
 ### Home (`Main.dc.html`)
 
-1. **Intro:** location line, h1 "I build backend systems that hold up in production.", one paragraph, five interest tags, links (GitHub, LinkedIn, X, Email). TraceHero beside it; stacks below on narrow screens.
-2. **01 / engineer, What I do:** three rows (backend/, applied-ai/, infra/) with tool lists.
-3. **02 / work, Selected work:** four case-study rows with a Metric each, from `content/work` (featured, sorted).
-4. **03 / writing, Writing & thoughts:** latest posts + category chips.
-5. **04 / individual, Beyond engineering:** Running, Swimming, Guitar, Drums, each with an icon and a two-line stats list in blue.
-6. **05 / explorer, Currently exploring** (from `now.md`) beside **06 / log, Recent updates** (latest journal entries + publish events, newest first).
-7. **Footer:** "Working on a backend or applied-AI problem? Let's talk." + email + socials.
+Header on Home also shows the local time ("Noida · 16:58 IST"). Section headings have no index line.
+
+1. **Intro:** location line, h1 in two lines ("I build backend systems" in 300 / "that hold up in production." in 600), one paragraph, interests as one mono line, links (GitHub, LinkedIn, X, Email). TraceHero beside it; stacks below on narrow screens.
+2. **How I work:** three tabs (Make it fast, Put AI to work, Automate the manual), each a problem → system → change → result strip from one case study, with a link to it.
+3. **Selected work:** four case-study rows with a Metric each, from `content/work` (featured, sorted). Hover: title in accent, arrow slides in.
+4. **Where the work runs:** domains (with where) beside the stack grouped as backend, data, applied ai, infrastructure.
+5. **Writing & thoughts:** latest posts + category chips.
+6. **Beyond engineering:** running panel, then Running, Swimming, Guitar, Drums cards.
+7. **Currently exploring** (from `now.md`) beside **Recent updates** (latest journal entries + publish events, newest first).
+8. **Footer:** "Working on a backend or applied-AI problem?" then a huge light "Let's talk →" (mailto), email, socials.
 
 ### Work case study (`Project.dc.html`)
 
-Breadcrumb, kicker (type · domain · date), h1, standfirst, meta row (role, timeline, team, stack), wide cover Figure, three Metric tiles. Then a side "On this page" nav and an article in six numbered sections: Problem, Why it was hard, Architecture (diagram + screenshot Figure), Key decisions, Challenges (problem → fix pairs), Results. Previous and next case study links at the end.
+Breadcrumb, kicker (type · domain · date), h1 in Light 300, standfirst, a "Project information" grid (industry, duration, team, my role, users, stack), wide cover Figure, three Metric tiles. Then a side "On this page" list (left rule; the section being read is marked) and an article in six numbered sections with 36px Light h2s; the Problem's first paragraph is a 24px lead: Problem, Why it was hard, Architecture (diagram + screenshot Figure), Key decisions, Challenges (problem → fix pairs), Results. Previous and next case study links at the end.
 
 ### Writing post (`Post.dc.html`)
 
@@ -193,7 +196,7 @@ h1 "Hi, I'm Yashvardhan." with serif standfirst and a 4:5 portrait (the photo fr
 
 ## Interactions
 
-Only four things need client JavaScript: the trace hero, the theme toggle, the haptics toggle and the journal filters (plus Pagefind search). Build each as a small island; everything else is static HTML.
+Client JavaScript is limited to: the trace hero, the theme toggle, the haptics toggle, the journal filters, Home's "How I work" tabs and clock, scroll reveals (`motion.ts`) and the case-study contents highlight (plus Pagefind search). Build each as a small island; everything else is static HTML.
 
 ### Trace hero (Home)
 

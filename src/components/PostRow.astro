@@ -11,10 +11,10 @@ interface Props {
 const { entry, compact = false } = Astro.props;
 const d = entry.data;
 ---
-<a href={`/writing/${entry.id}/`} class:list={['row', { compact }]}>
+<a href={`/writing/${entry.id}/`} class:list={['row', 'row-link', { compact }]} data-r>
   <time class="m date" datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
   <span class="main">
-    <span class="t">{d.title}</span>
+    <span class="t">{d.title} <span class="go" aria-hidden="true">→</span></span>
     {!compact && d.summary && <span class="sum">{d.summary}</span>}
   </span>
   <span class="m meta-col">
@@ -69,6 +69,9 @@ const d = entry.data;
     flex-wrap: wrap;
     gap: 6px 12px;
     padding-top: 6px;
+  }
+  .t {
+    transition: color var(--ease);
   }
   .row:hover .t {
     color: var(--acc);

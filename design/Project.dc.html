@@ -14,12 +14,15 @@ body{margin:0}
 .t-dark{--bg:#0B0C0E;--bg2:#131519;--bg3:#1B1E23;--line:#24272D;--line2:#363A42;--fg:#ECEAE4;--fg2:#A6AAB1;--fg3:#868B94;--acc:#FF6A3D;--acc2:#6EA8FF;--accbg:rgba(255,106,61,.12);--acc2bg:rgba(110,168,255,.12)}
 .t-light{--bg:#F4F2ED;--bg2:#ECE9E2;--bg3:#E3DFD6;--line:#DAD5CB;--line2:#C6C0B4;--fg:#131416;--fg2:#45484E;--fg3:#5C6067;--acc:#C2410C;--acc2:#1F5FCC;--accbg:rgba(194,65,12,.1);--acc2bg:rgba(31,95,204,.1)}
 .m{font-family:'JetBrains Mono',ui-monospace,monospace}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes lineup{from{transform:translateY(105%)}to{transform:none}}@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes swapA{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@keyframes swapB{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}.ln>span{display:block}.bar{transform-origin:bottom}
+@media (prefers-reduced-motion: no-preference){.hero-l>span{animation:lineup .9s cubic-bezier(.22,1,.36,1) both}.hero-l+.hero-l>span{animation-delay:.08s}.hero-f{animation:rise .7s cubic-bezier(.22,1,.36,1) .3s both}.m-on [data-r]{opacity:0}.m-on [data-r].in{animation:rise .6s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*60ms)}.m-on [data-rs] .ln>span{transform:translateY(105%)}.m-on [data-rs].in .ln>span{animation:lineup .7s cubic-bezier(.22,1,.36,1) both}.m-on [data-rs] .bar{transform:scaleY(0)}.m-on [data-rs].in .bar{animation:grow .6s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*30ms)}}
 a{color:var(--fg);text-decoration:none}a:hover{color:var(--acc)}
 .nl{color:var(--fg2)}.nl:hover{color:var(--fg)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </style>
 </helmet>
-<div class="{{themeClass}}" style="background: var(--bg); color: var(--fg); font-family: 'Inter Tight', system-ui, sans-serif; min-height: 100vh">
+<div class="{{themeClass}} {{motionClass}}" style="background: var(--bg); color: var(--fg); font-family: 'Inter Tight', system-ui, sans-serif; min-height: 100vh">
 
 <header style="border-bottom: 1px solid var(--line)">
 <div style="max-width: 1200px; margin: 0 auto; padding: 14px clamp(20px, 4vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
@@ -51,14 +54,12 @@ a{color:var(--fg);text-decoration:none}a:hover{color:var(--acc)}
 <div style="max-width: 1200px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 48px) 56px; display: flex; flex-direction: column; gap: 28px">
 <nav aria-label="Breadcrumb" class="m" style="font-size: 13px; color: var(--fg3); display: flex; gap: 8px; flex-wrap: wrap"><a class="nl" href="Main.dc.html">~</a><span>/</span><a class="nl" href="#">work</a><span>/</span><span style="color: var(--fg2)">llm-powered-quality-assurance</span></nav>
 <div class="m" style="font-size: 13px; color: var(--acc)">Case study · Applied AI · 15 Apr 2025</div>
-<h1 style="margin: 0; font-size: clamp(40px, 5vw, 68px); line-height: 1.03; letter-spacing: -0.035em; font-weight: 600; max-width: 960px">Scoring call-centre quality with LLMs</h1>
+<h1 style="margin: 0; font-size: clamp(40px, 5vw, 68px); line-height: 1.03; letter-spacing: -0.04em; font-weight: 300; max-width: 960px">Scoring call-centre quality with LLMs</h1>
 <p style="margin: 0; font-size: 20px; line-height: 1.6; color: var(--fg2); max-width: 760px">QA teams spent hours listening to calls and filling in evaluation forms by hand. The goal was to automate that evaluation with AI without giving up accuracy.</p>
-<dl style="margin: 16px 0 0; display: flex; flex-wrap: wrap; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
-<div style="flex: 1 1 200px; padding: 20px 24px 20px 0; display: flex; flex-direction: column; gap: 6px"><dt class="m" style="font-size: 12px; color: var(--fg3)">role</dt><dd style="margin: 0; font-size: 16px">[Your role]</dd></div>
-<div style="flex: 1 1 200px; padding: 20px 24px 20px 0; display: flex; flex-direction: column; gap: 6px"><dt class="m" style="font-size: 12px; color: var(--fg3)">timeline</dt><dd style="margin: 0; font-size: 16px">[Duration]</dd></div>
-<div style="flex: 1 1 200px; padding: 20px 24px 20px 0; display: flex; flex-direction: column; gap: 6px"><dt class="m" style="font-size: 12px; color: var(--fg3)">team</dt><dd style="margin: 0; font-size: 16px">[Size]</dd></div>
-<div style="flex: 2 1 320px; padding: 20px 0; display: flex; flex-direction: column; gap: 6px"><dt class="m" style="font-size: 12px; color: var(--fg3)">stack</dt><dd class="m" style="margin: 0; font-size: 14px; line-height: 1.6">FastAPI · LangChain · OpenAI · RAG · PostgreSQL · caching</dd></div>
-</dl>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 24px">
+<h2 style="margin: 0 0 12px; font-size: 24px; font-weight: 300; letter-spacing: -0.02em"><span class="ln"><span>Project information</span></span></h2>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 32px"><div style="padding: 16px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px"><dt class="m" style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg3)">industry</dt><dd style="margin: 0; font-size: 16px; line-height: 1.5; color: var(--fg)">Customer support · call centres</dd></div><div style="padding: 16px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px"><dt class="m" style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg3)">duration</dt><dd style="margin: 0; font-size: 16px; line-height: 1.5; color: var(--fg3)">[Duration]</dd></div><div style="padding: 16px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px"><dt class="m" style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg3)">team</dt><dd style="margin: 0; font-size: 16px; line-height: 1.5; color: var(--fg3)">[Size and roles]</dd></div><div style="padding: 16px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px"><dt class="m" style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg3)">my role</dt><dd style="margin: 0; font-size: 16px; line-height: 1.5; color: var(--fg3)">[Your role]</dd></div><div style="padding: 16px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px"><dt class="m" style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg3)">users</dt><dd style="margin: 0; font-size: 16px; line-height: 1.5; color: var(--fg)">Call-centre QA teams</dd></div><div style="padding: 16px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px"><dt class="m" style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg3)">stack</dt><dd class="m" style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--fg)">FastAPI · LangChain · OpenAI · RAG · PostgreSQL</dd></div></dl>
+</div>
 </div>
 
 <figure style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px) 56px; display: flex; flex-direction: column; gap: 14px">
@@ -67,42 +68,44 @@ a{color:var(--fg);text-decoration:none}a:hover{color:var(--acc)}
 </figure>
 
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px) 24px; display: flex; flex-wrap: wrap; gap: 24px">
-<div style="flex: 1 1 280px; padding: 28px; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 44px; font-weight: 600; letter-spacing: -0.035em; line-height: 1; color: var(--acc)">4 min → 8 s</div><div style="font-size: 15px; color: var(--fg2)">evaluation time per call</div></div>
-<div style="flex: 1 1 280px; padding: 28px; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 44px; font-weight: 600; letter-spacing: -0.035em; line-height: 1">3×</div><div style="font-size: 15px; color: var(--fg2)">QA team productivity</div></div>
+<div style="flex: 1 1 280px; padding: 28px; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 44px; font-weight: 600; letter-spacing: -0.035em; line-height: 1; color: var(--acc)" data-count="">4 min → 8 s</div><div style="font-size: 15px; color: var(--fg2)">evaluation time per call</div></div>
+<div style="flex: 1 1 280px; padding: 28px; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 44px; font-weight: 600; letter-spacing: -0.035em; line-height: 1" data-count="">3×</div><div style="font-size: 15px; color: var(--fg2)">QA team productivity</div></div>
 <div style="flex: 1 1 280px; padding: 28px; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 44px; font-weight: 600; letter-spacing: -0.035em; line-height: 1">Explainable</div><div style="font-size: 15px; color: var(--fg2)">consistent scores, with reasons</div></div>
 </div>
 
 <div style="max-width: 1200px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 48px) 96px; display: flex; flex-wrap: wrap; gap: 48px 72px">
-<nav aria-label="On this page" style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 4px">
-<div class="m" style="font-size: 12px; color: var(--fg3); padding-bottom: 8px">on this page</div>
-<a class="nl" href="#problem" style="padding: 8px 0; font-size: 15px">01 Problem</a>
-<a class="nl" href="#hard" style="padding: 8px 0; font-size: 15px">02 Why it was hard</a>
-<a href="#arch" style="padding: 8px 0; font-size: 15px; color: var(--acc)">03 Architecture</a>
-<a class="nl" href="#decisions" style="padding: 8px 0; font-size: 15px">04 Key decisions</a>
-<a class="nl" href="#challenges" style="padding: 8px 0; font-size: 15px">05 Challenges</a>
-<a class="nl" href="#results" style="padding: 8px 0; font-size: 15px">06 Results</a>
+<nav aria-label="On this page" style="flex: 1 1 200px; display: flex; flex-direction: column">
+<div class="m" style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg3); padding-bottom: 12px">on this page</div>
+<div style="display: flex; flex-direction: column; border-left: 1px solid var(--line)">
+<a class="nl" href="#problem" style="padding: 8px 0 8px 16px; font-size: 15px">Problem</a>
+<a class="nl" href="#hard" style="padding: 8px 0 8px 16px; font-size: 15px">Why it was hard</a>
+<a href="#arch" aria-current="location" style="padding: 8px 0 8px 16px; margin-left: -1px; font-size: 15px; color: var(--fg); box-shadow: inset 2px 0 0 var(--fg)">Architecture</a>
+<a class="nl" href="#decisions" style="padding: 8px 0 8px 16px; font-size: 15px">Key decisions</a>
+<a class="nl" href="#challenges" style="padding: 8px 0 8px 16px; font-size: 15px">Challenges</a>
+<a class="nl" href="#results" style="padding: 8px 0 8px 16px; font-size: 15px">Results</a>
+</div>
 </nav>
 
 <article style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 72px">
-<section id="problem" style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
+<section id="problem" data-rs="" style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
 <div class="m" style="font-size: 13px; color: var(--acc)">01</div>
-<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.025em; font-weight: 600">The problem</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.7; color: var(--fg2)">Every call was scored by a person: listen to the recording, fill in the form, repeat. It was slow, and two reviewers could score the same call differently. The system had to take over the evaluation without the scores getting worse.</p>
+<h2 style="margin: 0; font-size: 36px; letter-spacing: -0.03em; font-weight: 300"><span class="ln"><span>The problem</span></span></h2>
+<p style="margin: 0; font-size: 24px; line-height: 1.5; letter-spacing: -0.01em; color: var(--fg)">Every call was scored by a person: listen to the recording, fill in the form, repeat. It was slow, and two reviewers could score the same call differently. The system had to take over the evaluation without the scores getting worse.</p>
 </section>
 
-<section id="hard" style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
+<section id="hard" data-rs="" style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
 <div class="m" style="font-size: 13px; color: var(--acc)">02</div>
-<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.025em; font-weight: 600">Why it was hard</h2>
+<h2 style="margin: 0; font-size: 36px; letter-spacing: -0.03em; font-weight: 300"><span class="ln"><span>Why it was hard</span></span></h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.7; color: var(--fg3)">[What made this non-trivial: noisy transcripts, ambiguous rubric criteria, latency targets, or trust from the QA team. Two or three sentences.]</p>
 </section>
 
-<section id="arch" style="display: flex; flex-direction: column; gap: 24px">
+<section id="arch" data-rs="" style="display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
 <div class="m" style="font-size: 13px; color: var(--acc)">03</div>
-<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.025em; font-weight: 600">Architecture</h2>
+<h2 style="margin: 0; font-size: 36px; letter-spacing: -0.03em; font-weight: 300"><span class="ln"><span>Architecture</span></span></h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.7; color: var(--fg2)">A FastAPI backend takes in streaming audio and text. For each call, RAG pulls the relevant evaluation context before an LLM scores the transcript. PostgreSQL with a cache layer stores the results for fast access.</p>
 </div>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<figure data-r="" style="margin: 0; display: flex; flex-direction: column; gap: 12px">
 <div style="overflow-x: auto; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px">
 <div style="position: relative; width: 888px; height: 300px">
 <svg role="img" aria-label="From Call audio and transcripts to FastAPI ingest" width="55" height="8" viewBox="0 0 55 8" preserveAspectRatio="none" style="position: absolute; left: 192px; top: 72px; width: 55px; height: 8px; overflow: visible; fill: none; stroke: var(--fg3); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#868B94" stroke="none" style="stroke: none; fill: #868B94; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 51 4" marker-end="url(#dc-arrow-head-filled-1)"></path></svg>
@@ -122,15 +125,15 @@ a{color:var(--fg);text-decoration:none}a:hover{color:var(--acc)}
 </div>
 <figcaption class="m" style="font-size: 12px; color: var(--fg3)">fig. 1 · request path for one call. Edit the boxes to match the real system.</figcaption>
 </figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
+<figure data-r="" style="margin: 0; display: flex; flex-direction: column; gap: 14px">
 <div role="img" aria-label="Screenshot: scoring view" style="aspect-ratio: 16 / 9; border-radius: 14px; background: var(--bg3); display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--fg3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-9 9"></path></svg><span class="m" style="font-size: 12px; color: var(--fg3)">[screenshot · scoring view]</span></div>
 <figcaption class="s" style="font-size: 16px; line-height: 1.5; color: var(--fg3); text-align: center; font-style: italic">[Caption: what the QA team sees for each call]</figcaption>
 </figure>
 </section>
 
-<section id="decisions" style="display: flex; flex-direction: column; gap: 20px">
+<section id="decisions" data-rs="" style="display: flex; flex-direction: column; gap: 20px">
 <div class="m" style="font-size: 13px; color: var(--acc)">04</div>
-<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.025em; font-weight: 600">Key decisions</h2>
+<h2 style="margin: 0; font-size: 36px; letter-spacing: -0.03em; font-weight: 300"><span class="ln"><span>Key decisions</span></span></h2>
 <div style="display: flex; flex-direction: column">
 <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid var(--line)"><div style="flex: 1 1 240px; font-size: 18px; font-weight: 600">RAG for contextual accuracy</div><p style="flex: 2 1 380px; margin: 0; font-size: 16px; line-height: 1.65; color: var(--fg3)">[Why retrieval over fine-tuning or a single long prompt, and what was retrieved.]</p></div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid var(--line)"><div style="flex: 1 1 240px; font-size: 18px; font-weight: 600">LLMs to understand transcripts</div><p style="flex: 2 1 380px; margin: 0; font-size: 16px; line-height: 1.65; color: var(--fg3)">[Alternatives considered, such as keyword rules or classifiers, and why they fell short.]</p></div>
@@ -138,18 +141,18 @@ a{color:var(--fg);text-decoration:none}a:hover{color:var(--acc)}
 </div>
 </section>
 
-<section id="challenges" style="display: flex; flex-direction: column; gap: 20px">
+<section id="challenges" data-rs="" style="display: flex; flex-direction: column; gap: 20px">
 <div class="m" style="font-size: 13px; color: var(--acc)">05</div>
-<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.025em; font-weight: 600">Challenges</h2>
+<h2 style="margin: 0; font-size: 36px; letter-spacing: -0.03em; font-weight: 300"><span class="ln"><span>Challenges</span></span></h2>
 <div style="display: flex; flex-wrap: wrap; gap: 24px">
 <div style="flex: 1 1 300px; padding: 24px; border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; gap: 12px"><div class="m" style="font-size: 12px; color: var(--fg3)">problem</div><p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--fg3)">[What broke or didn't scale]</p><div class="m" style="font-size: 12px; color: var(--acc)">fix</div><p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--fg3)">[How you solved it]</p></div>
 <div style="flex: 1 1 300px; padding: 24px; border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; gap: 12px"><div class="m" style="font-size: 12px; color: var(--fg3)">problem</div><p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--fg3)">[Second challenge]</p><div class="m" style="font-size: 12px; color: var(--acc)">fix</div><p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--fg3)">[How you solved it]</p></div>
 </div>
 </section>
 
-<section id="results" style="display: flex; flex-direction: column; gap: 20px; max-width: 720px">
+<section id="results" data-rs="" style="display: flex; flex-direction: column; gap: 20px; max-width: 720px">
 <div class="m" style="font-size: 13px; color: var(--acc)">06</div>
-<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.025em; font-weight: 600">Results</h2>
+<h2 style="margin: 0; font-size: 36px; letter-spacing: -0.03em; font-weight: 300"><span class="ln"><span>Results</span></span></h2>
 <ul style="margin: 0; padding: 0 0 0 20px; font-size: 18px; line-height: 1.7; color: var(--fg2); display: flex; flex-direction: column; gap: 8px">
 <li>Evaluation time fell from about 4 minutes to 8 seconds per call.</li>
 <li>QA team productivity went up 3×.</li>
@@ -181,6 +184,43 @@ class Component extends DCLogic {
     super(props);
     this.state = { theme: null, haptics: null };
   }
+  componentDidMount() {
+    this.initMotion();
+  }
+  componentWillUnmount() {
+    if (this.io) this.io.disconnect();
+  }
+  initMotion() {
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    this.setState({ motion: true });
+    const ease = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+    const count = (el) => {
+      const node = el.firstChild;
+      if (!node || node.nodeType !== 3) return;
+      const final = node.nodeValue;
+      const nums = final.match(/\d+(\.\d+)?/g);
+      if (!nums) return;
+      const t0 = performance.now();
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / 900);
+        let i = 0;
+        node.nodeValue = final.replace(/\d+(\.\d+)?/g, (m) => {
+          const d = (m.split('.')[1] || '').length;
+          return (parseFloat(nums[i++]) * ease(p)).toFixed(d);
+        });
+        if (p < 1) requestAnimationFrame(step); else node.nodeValue = final;
+      };
+      requestAnimationFrame(step);
+    };
+    this.io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      if (e.target.hasAttribute('data-count')) count(e.target);
+      this.io.unobserve(e.target);
+    }), { rootMargin: '0px 0px -8% 0px' });
+    requestAnimationFrame(() => document.querySelectorAll('[data-r],[data-rs],[data-count]').forEach((el) => this.io.observe(el)));
+  }
   renderVals() {
     const theme = this.state.theme || this.props.theme || 'dark';
     const hap = this.state.haptics ?? (this.props.haptics ?? true);
@@ -197,6 +237,7 @@ class Component extends DCLogic {
       hapticsStyle: hap ? 'color: var(--acc)' : 'color: var(--fg3)',
       toggleHaptics: () => this.setState({ haptics: !hap })
     };
+    ui.motionClass = this.state.motion ? 'm-on' : '';
     return ui;
   }
 }

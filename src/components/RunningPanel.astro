@@ -1,6 +1,6 @@
 ---
 // "Running, last 3 months" panel on Home (Main.dc.html, inside "Beyond engineering").
-// All figures come from src/data/strava.json at build time; no client JS.
+// All figures come from src/data/strava.json at build time. Bars grow and totals count up on scroll (src/lib/motion.ts).
 // Display rules (docs/HANDOVER.md): aggregates and race names only, computed values labelled,
 // "data from Strava" with the sync date and a link to the profile, Powered by Strava attribution.
 import {
@@ -36,7 +36,7 @@ const chartLabel = weeks.length
   : 'No runs in this period.';
 const synced = longDay(syncedAt.slice(0, 10));
 ---
-<section class="run" aria-labelledby="run-h">
+<section class="run" aria-labelledby="run-h" data-rs>
   <div class="head">
     <div class="ht">
       <h3 id="run-h">Running, last 3 months</h3>
@@ -48,21 +48,21 @@ const synced = longDay(syncedAt.slice(0, 10));
   </div>
 
   <dl class="big">
-    <div><dt class="m">distance</dt><dd class="acc2">{km(totals.km)} km</dd></div>
-    <div><dt class="m">runs</dt><dd>{totals.runs}</dd></div>
+    <div><dt class="m">distance</dt><dd class="acc2" data-count>{km(totals.km)} km</dd></div>
+    <div><dt class="m">runs</dt><dd data-count>{totals.runs}</dd></div>
     <div><dt class="m">moving time</dt><dd>{duration(totals.movingSec)}</dd></div>
     <div><dt class="m">avg pace <span class="computed">computed</span></dt><dd>{clock(avgPaceSec)} /km</dd></div>
-    <div><dt class="m">longest run</dt><dd>{km(totals.longestKm)} km</dd></div>
+    <div><dt class="m">longest run</dt><dd data-count>{km(totals.longestKm)} km</dd></div>
   </dl>
 
   <figure class="chart">
     <figcaption class="m">weekly distance, km (weeks start Monday)</figcaption>
     <div class="bars" role="img" aria-label={chartLabel}>
       {
-        bars.map((b) => (
+        bars.map((b, i) => (
           <div class="col">
             <span class:list={['m bv', { peak: b.peak }]}>{b.v}</span>
-            <span class:list={['bar', { empty: b.empty }]} style={`height: ${b.h}px`} />
+            <span class:list={['bar', { empty: b.empty }]} style={`height: ${b.h}px; --i: ${i}`} />
           </div>
         ))
       }

@@ -29,14 +29,14 @@ Schemas in `src/content.config.ts`; a bad frontmatter field fails the build.
 
 - Invent nothing: no metrics, dates, stories or skills that aren't on the old site or given by Yashvardhan. `[bracketed]` text is a placeholder and must stay visible as a TODO (`<Todo>` or `.todo` class), never be replaced with made-up copy.
 - Tokens live only in `src/styles/tokens.css` (`.t-dark` default / `.t-light` on `<html>`). Orange `--acc` = engineering, blue `--acc2` = life; nothing else is coloured.
-- Only four things use client JS: trace hero, theme toggle, haptics toggle, journal filters (+ Pagefind, copy buttons, and the Umami analytics script in production builds, see `Base.astro`). Keep it under 50 KB per page; no framework islands.
+- Client JS only for: trace hero, theme toggle, haptics toggle, journal filters, Home's "How I work" tabs and Noida clock, scroll reveals (`src/lib/motion.ts`), case-study contents highlight (+ Pagefind, copy buttons, and the Umami analytics script in production builds, see `Base.astro`). Keep it under 50 KB per page; no framework islands.
 - iOS haptics only fire from a real tap on a switch label: `src/lib/haptics.ts` overlays invisible labels on the controls in `HAPTIC_TARGETS`. A scripted `label.click()` is silent on iOS.
-- Transitions ≤ 200ms on colour/opacity/background only; all neutralised under `prefers-reduced-motion`.
+- Motion (design/System.dc.html "one ease"): `--curve` / `--ease` in tokens.css, 240ms hovers, 700ms reveals once each. Reveal hooks: `data-r` (fade up, stagger with `style="--i: n"`), `data-rs` on a section (its `.ln` lines slide up, `.bar`s grow), `data-count` (numbers count up). Headings use `<span class="ln"><span>…</span></span>`; Markdown `##` gets it from `src/lib/heading-plugin.mjs`. `<html>.m-on` is set before paint in `Base.astro`; nothing moves under `prefers-reduced-motion`.
 - Ask before adding npm dependencies beyond the stack in docs/HANDOVER.md.
 
 ## Gotchas
 
-- Astro 7's default Markdown processor is **Sätteri**, not remark/rehype: `markdown.remarkPlugins` is deprecated and plugins go in `satteri({ hastPlugins })` in `astro.config.mjs`. Ours: `src/lib/figure-plugin.mjs` (image-only paragraph → `<figure>` with the title as caption) and `src/lib/code-plugin.mjs` (code panel + language bar).
+- Astro 7's default Markdown processor is **Sätteri**, not remark/rehype: `markdown.remarkPlugins` is deprecated and plugins go in `satteri({ hastPlugins })` in `astro.config.mjs`. Ours: `src/lib/figure-plugin.mjs` (image-only paragraph → `<figure>` with the title as caption), `src/lib/code-plugin.mjs` (code panel + language bar) and `src/lib/heading-plugin.mjs` (h2 line reveal). Use `ctx.replaceNode` — mutating the node in place is ignored.
 - After changing a Markdown plugin, `rm -rf node_modules/.astro .astro` — rendered Markdown is cached and won't pick up plugin changes otherwise.
 - Shiki emits both themes as CSS variables (`defaultColor: false`); `src/styles/prose.css` picks one per theme class.
 - No-flash theme: the inline script in `src/layouts/Base.astro` sets `t-dark`/`t-light` before paint. Keep it inline (`is:inline`).

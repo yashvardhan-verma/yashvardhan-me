@@ -1,7 +1,8 @@
 ---
-// Mono index line ("02 / work") over the h2. Accent follows the side.
+// Section heading: optional mono index line ("01"), then the h2 as a .ln line that slides up when its
+// [data-rs] section scrolls into view (see base.css "motion"). lg = Home (48px Light 300), md = About (36px 600).
 interface Props {
-  index: string;
+  index?: string;
   id: string;
   title: string;
   side?: 'engineer' | 'life' | 'explorer';
@@ -9,9 +10,9 @@ interface Props {
 }
 const { index, id, title, side = 'engineer', size = 'lg' } = Astro.props;
 ---
-<div class="marker">
-  <div class:list={['m', 'idx', side]}>{index}</div>
-  <h2 id={id} class:list={['h2', size]}>{title}</h2>
+<div class:list={['marker', size]}>
+  {index && <div class:list={['m', 'idx', side]}>{index}</div>}
+  <h2 id={id} class:list={['h2', size]}><span class="ln"><span>{title}</span></span></h2>
   <slot />
 </div>
 <style>
@@ -19,6 +20,9 @@ const { index, id, title, side = 'engineer', size = 'lg' } = Astro.props;
     display: flex;
     flex-direction: column;
     gap: 16px;
+  }
+  .marker.lg {
+    gap: 12px;
   }
   .idx {
     font-size: 13px;
@@ -32,5 +36,8 @@ const { index, id, title, side = 'engineer', size = 'lg' } = Astro.props;
   }
   .h2.md {
     font-size: 36px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 600;
   }
 </style>

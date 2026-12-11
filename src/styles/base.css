@@ -150,10 +150,16 @@ dd {
 }
 
 .h2 {
-  font-size: 40px;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  font-weight: 600;
+  font-size: 48px;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 300;
+}
+
+@media (max-width: 600px) {
+  .h2 {
+    font-size: 38px;
+  }
 }
 
 .h3 {
@@ -275,6 +281,101 @@ a.tag:hover {
 }
 
 /* ---------- motion ---------- */
+
+/* Two-weight headings: the first phrase in Light 300, then 600 (design/System.dc.html). */
+.light {
+  font-weight: 300;
+}
+
+/* .ln: a line that slides up from behind its own mask. Markup: <span class="ln"><span>text</span></span>. */
+.ln {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.ln > span {
+  display: block;
+}
+.bar {
+  transform-origin: bottom;
+}
+
+/* Row links: title turns accent and an arrow slides in on hover. */
+.row-link .go {
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity var(--ease), transform var(--ease);
+}
+.row-link:hover .go,
+.row-link:focus-visible .go {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes lineup {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Page-load: hero lines rise, then the rest fades up. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-l > span {
+    animation: lineup 0.9s var(--curve) both;
+  }
+  .hero-l + .hero-l > span {
+    animation-delay: 0.08s;
+  }
+  .hero-f {
+    animation: rise 0.7s var(--curve) 0.3s both;
+  }
+
+  /* Scroll reveals (src/lib/motion.ts adds .m-on to <html> and .in once each element is in view).
+     [data-r]: fade up, staggered by --i. [data-rs]: a section whose .ln lines slide up and .bar bars grow. */
+  .m-on [data-r] {
+    opacity: 0;
+  }
+  .m-on [data-r].in {
+    animation: rise 0.6s var(--curve) both;
+    animation-delay: calc(var(--i, 0) * 60ms);
+  }
+  .m-on [data-rs] .ln > span {
+    transform: translateY(105%);
+  }
+  .m-on [data-rs].in .ln > span {
+    animation: lineup 0.7s var(--curve) both;
+  }
+  .m-on [data-rs] .bar {
+    transform: scaleY(0);
+  }
+  .m-on [data-rs].in .bar {
+    animation: grow 0.6s var(--curve) both;
+    animation-delay: calc(var(--i, 0) * 30ms);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -9,9 +9,11 @@ interface Props {
   variant?: 'row' | 'tile';
 }
 const { value, label, accent = true, todo = false, variant = 'row' } = Astro.props;
+// Real numbers count up when they scroll into view (src/lib/motion.ts); placeholders never do.
+const count = !todo && /\d/.test(value);
 ---
 <div class:list={['metric', variant]}>
-  <div class:list={['v', { acc: accent && !todo, todo }]}>{value}</div>
+  <div class:list={['v', { acc: accent && !todo, todo }]} data-count={count ? '' : undefined}>{value}</div>
   <div class:list={['l', { m: variant === 'row' }]}>{label}</div>
 </div>
 <style>

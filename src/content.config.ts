@@ -33,6 +33,9 @@ const work = defineCollection({
       domain: z.string(),
       /** Kicker on list rows, e.g. "Applied AI · Call centres". Falls back to `domain`. */
       listKicker: z.string().optional(),
+      /** "Project information" grid on the case-study page. */
+      industry: z.string().optional(),
+      users: z.string().optional(),
       role: z.string().optional(),
       timeline: z.string().optional(),
       team: z.string().optional(),

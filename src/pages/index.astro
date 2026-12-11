@@ -23,27 +23,60 @@ const interests = (await getCollection('interests')).sort((a, b) => a.data.order
 const journal = await getJournal();
 const work = await getWork();
 
-const interests_ = ['distributed systems', 'system design', 'LLMs & RAG', 'computer vision', 'AWS · Linux · DevOps'];
+// "How I work" (Main.dc.html): one loop per shipped system. Copy is taken from the three case studies.
+const howTabs = [
+  {
+    label: 'Make it fast',
+    project: 'Health platform backend · National Health Mission',
+    stack: 'FastAPI · MongoDB · React',
+    href: '/work/engineering-the-backend-for-a-digital-health-platform/',
+    steps: [
+      ['problem', 'Dashboard queries over large health datasets took 18 seconds.'],
+      ['system', 'REST APIs on MongoDB aggregation pipelines, feeding dashboards for health workers and administrators.'],
+      ['change', 'Indexing, caching and database tuning.'],
+      ['result', '400 ms. About 45× faster.'],
+    ],
+  },
+  {
+    label: 'Put AI to work',
+    project: 'LLM quality assurance · call centres',
+    stack: 'FastAPI · LangChain · OpenAI · RAG · PostgreSQL',
+    href: '/work/llm-powered-quality-assurance-system/',
+    steps: [
+      ['problem', 'QA teams listened to every call and filled forms by hand: about 4 minutes a call.'],
+      ['system', 'FastAPI takes in streaming audio and text.'],
+      ['change', 'RAG pulls the evaluation context; an LLM scores each transcript and gives its reasons.'],
+      ['result', '8 seconds a call. 3× productivity.'],
+    ],
+  },
+  {
+    label: 'Automate the manual',
+    project: 'Driving tests · Gujarat Motor Vehicle Dept',
+    stack: 'OpenCV · RTSP · FastAPI · PostgreSQL',
+    href: '/work/automating-driving-tests-with-computer-vision/',
+    steps: [
+      ['problem', 'Driving tests were judged by hand: slow and inconsistent.'],
+      ['system', 'Multi-camera RTSP streams into a FastAPI backend.'],
+      ['change', 'OpenCV pipelines track lanes, stop lines and rule violations.'],
+      ['result', 'Real-time scoring against the official parameters.'],
+    ],
+  },
+];
+const HOW_DEFAULT = 1;
 
-const doRows = [
-  {
-    path: 'backend/',
-    title: 'Backend & distributed systems',
-    body: 'Services, APIs and data layers that stay fast under load: indexing, caching, query tuning and clean service boundaries.',
-    tools: 'Python · FastAPI · Flask · Django · Node.js · PostgreSQL · MongoDB',
-  },
-  {
-    path: 'applied-ai/',
-    title: 'Applied AI',
-    body: 'LLMs, RAG and computer vision built into real products, where results have to be consistent and explainable.',
-    tools: 'LLMs · RAG · LangChain · PyTorch · TensorFlow · OpenCV',
-  },
-  {
-    path: 'infra/',
-    title: 'Cloud & infrastructure',
-    body: 'Shipping it and keeping it running: cloud, containers, Linux and the plumbing that makes deploys boring.',
-    tools: 'AWS · Azure · Docker · Nginx · Linux · Git',
-  },
+// "Where the work runs": domains from the case studies and the old site's intro (main: content/_index.md).
+const domains = [
+  ['Public sector', 'Gujarat Motor Vehicle Dept'],
+  ['Healthcare', 'National Health Mission'],
+  ['Customer support', 'call-centre quality assurance'],
+  ['E-commerce & lending', 'loan disbursement flows'],
+  ['Research', 'vision, audio, graph language models'],
+];
+const stackGroups = [
+  ['backend', 'Python, FastAPI, Flask, Django, Node.js'],
+  ['data', 'PostgreSQL, MongoDB, caching'],
+  ['applied ai', 'LLMs, RAG, LangChain, PyTorch, TensorFlow, OpenCV'],
+  ['infrastructure', 'AWS, Azure, Docker, Nginx, Linux, Git'],
 ];
 
 // Recent updates: journal entries + publish events, newest first.
@@ -95,22 +128,25 @@ const links = [
 ];
 const isTodo = (s: string) => s.trim().startsWith('[');
 ---
-<Base footer="full" jsonLd={ld}>
+<Base footer="full" jsonLd={ld} clock>
   <section aria-labelledby="hero-h" class="wrap hero">
     <div class="hero-text">
       <div class="m loc">
         <span class="dot" aria-hidden="true"></span>
         <span>{SITE.name} · software engineer · {SITE.location}</span>
       </div>
-      <h1 id="hero-h" class="display">I build backend systems that hold up in production.</h1>
-      <p class="lede intro-p">
+      <h1 id="hero-h" class="display">
+        <span class="ln hero-l"><span class="light">I build backend systems</span></span>
+        <span class="ln hero-l"><span>that hold up in production.</span></span>
+      </h1>
+      <p class="lede intro-p hero-f">
         My work sits where backend engineering meets applied AI: scale, latency, messy data and reliability. I like
         taking things apart to see how they work, then building the version that survives real traffic.
       </p>
-      <ul class="m tags" aria-label="Primary interests">
-        {interests_.map((t) => <li class="tag">{t}</li>)}
-      </ul>
-      <div class="links">
+      <p class="m focus hero-f" style="animation-delay: 0.38s">
+        distributed systems&ensp;/&ensp;system design&ensp;/&ensp;LLMs &amp; RAG&ensp;/&ensp;computer vision&ensp;/&ensp;AWS · Linux · DevOps
+      </p>
+      <div class="links hero-f" style="animation-delay: 0.46s">
         {
           links.map((l) => (
             <a href={l.href} class="arrow-link">
@@ -120,42 +156,70 @@ const isTodo = (s: string) => s.trim().startsWith('[');
         }
       </div>
     </div>
-    <div class="hero-trace">
+    <div class="hero-trace hero-f" style="animation-delay: 0.55s">
       <TraceHero />
     </div>
   </section>
 
-  <section aria-labelledby="do-h" class="section">
-    <div class="wrap split">
-      <div class="split-l">
-        <SectionMarker index="01 / engineer" id="do-h" title="What I do">
-          <p class="p17">
-            Government platforms, AI-powered internal tools and production apps. The common thread: making slow or
-            manual systems fast and automated.
+  <section aria-labelledby="how-h" class="section" data-rs>
+    <div class="wrap stack-40 how">
+      <div class="how-intro">
+        <SectionMarker id="how-h" title="How I work">
+          <p class="p18">
+            Three shipped systems, one loop: <b>find what is slow or manual, change the system, measure the result.</b>
           </p>
         </SectionMarker>
       </div>
-      <div class="split-r do-rows">
+      <div role="tablist" aria-label="Projects" class="tabs" data-how-tabs>
         {
-          doRows.map((r) => (
-            <div class="do-row">
-              <div class="m do-path">{r.path}</div>
-              <div class="do-main">
-                <h3 class="h3">{r.title}</h3>
-                <p class="do-body">{r.body}</p>
-                <div class="m do-tools">{r.tools}</div>
-              </div>
-            </div>
+          howTabs.map((t, i) => (
+            <button
+              type="button"
+              role="tab"
+              class="tab"
+              id={`how-tab-${i}`}
+              aria-controls={`how-panel-${i}`}
+              aria-selected={i === HOW_DEFAULT ? 'true' : 'false'}
+              tabindex={i === HOW_DEFAULT ? 0 : -1}
+            >
+              <sup class="m">0{i + 1}</sup>
+              {t.label}
+            </button>
           ))
         }
       </div>
+      {
+        howTabs.map((t, i) => (
+          <div role="tabpanel" id={`how-panel-${i}`} aria-labelledby={`how-tab-${i}`} class="panel" hidden={i !== HOW_DEFAULT}>
+            <div class="m panel-head">
+              <span>{t.project}</span>
+              <span>{t.stack}</span>
+            </div>
+            <ol class="steps">
+              {t.steps.map(([k, v], j) => (
+                <li>
+                  <span class="m step-k">
+                    0{j + 1} {k}
+                  </span>
+                  <span class:list={['step-v', { result: j === t.steps.length - 1 }]}>{v}</span>
+                </li>
+              ))}
+            </ol>
+            <a class="m panel-link" href={t.href}>
+              Read the case study →
+            </a>
+          </div>
+        ))
+      }
     </div>
   </section>
 
-  <section aria-labelledby="work-h" class="section">
+  <section aria-labelledby="work-h" class="section" data-rs>
     <div class="wrap stack-40">
       <div class="sec-head">
-        <SectionMarker index="02 / work" id="work-h" title="Selected work" />
+        <SectionMarker id="work-h" title="Selected work">
+          <p class="p18">Problem, approach, and the number that changed.</p>
+        </SectionMarker>
         <a href="/work/" class="arrow-link">All case studies <Icon name="arrow-right" size={14} /></a>
       </div>
       <div class="rows">
@@ -164,10 +228,41 @@ const isTodo = (s: string) => s.trim().startsWith('[');
     </div>
   </section>
 
-  <section aria-labelledby="write-h" class="section">
+  <section aria-labelledby="where-h" class="section" data-rs>
+    <div class="wrap stack-48 where">
+      <SectionMarker id="where-h" title="Where the work runs">
+        <p class="p18">The domains I've shipped into, and the stack behind them.</p>
+      </SectionMarker>
+      <div class="where-split">
+        <div class="domains">
+          <div class="m cap">domains</div>
+          {
+            domains.map(([d, w], i) => (
+              <div class="dom" data-r style={`--i: ${i}`}>
+                <span class="dom-t">{d}</span>
+                <span class="m dom-w">{w}</span>
+              </div>
+            ))
+          }
+        </div>
+        <dl class="stackgrid">
+          {
+            stackGroups.map(([k, v]) => (
+              <div>
+                <dt class="m cap">{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="write-h" class="section" data-rs>
     <div class="wrap stack-40">
       <div class="sec-head">
-        <SectionMarker index="03 / writing" id="write-h" title="Writing & thoughts" />
+        <SectionMarker id="write-h" title="Writing & thoughts" />
         <a href="/writing/" class="arrow-link">All posts <Icon name="arrow-right" size={14} /></a>
       </div>
       <div class="rows">
@@ -177,11 +272,11 @@ const isTodo = (s: string) => s.trim().startsWith('[');
     </div>
   </section>
 
-  <section aria-labelledby="life-h" class="section">
+  <section aria-labelledby="life-h" class="section" data-rs>
     <div class="wrap stack-48">
       <div class="sec-head">
         <div class="life-intro">
-          <SectionMarker index="04 / individual" id="life-h" title="Beyond engineering" side="life">
+          <SectionMarker id="life-h" title="Beyond engineering" side="life">
             <p class="p17">
               Running, swimming, guitar and drums. Away from the keyboard I'm still learning in public, and the
               progress goes in the journal.
@@ -193,8 +288,8 @@ const isTodo = (s: string) => s.trim().startsWith('[');
       <RunningPanel />
       <div class="cards">
         {
-          interests.map(({ data: c }) => (
-            <a class="card" href={`/journal/?type=${c.journalType}`}>
+          interests.map(({ data: c }, i) => (
+            <a class="card" href={`/journal/?type=${c.journalType}`} data-r style={`--i: ${i}`}>
               <Icon name={c.icon} size={24} stroke="var(--acc2)" strokeWidth={1.8} />
               <h3 class="card-t">{c.title}</h3>
               <p class="card-b">{c.blurb}</p>
@@ -213,14 +308,14 @@ const isTodo = (s: string) => s.trim().startsWith('[');
     </div>
   </section>
 
-  <section id="now" aria-labelledby="now-h" class="section">
+  <section id="now" aria-labelledby="now-h" class="section" data-rs>
     <div class="wrap now-split">
       <div class="now-l">
-        <SectionMarker index="05 / explorer" id="now-h" title="Currently exploring" side="explorer" />
+        <SectionMarker id="now-h" title="Currently exploring" side="explorer" />
         <NowList />
       </div>
       <div class="now-r">
-        <SectionMarker index="06 / log" id="log-h" title="Recent updates" side="explorer">
+        <SectionMarker id="log-h" title="Recent updates" side="explorer">
           <div class="m sub">work, writing and life, newest first</div>
         </SectionMarker>
         <Timeline items={updates} />
@@ -266,16 +361,11 @@ const isTodo = (s: string) => s.trim().startsWith('[');
   .intro-p {
     max-width: 580px;
   }
-  .tags {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .tags .tag {
+  .focus {
     font-size: 13px;
+    line-height: 1.8;
+    color: var(--fg3);
+    white-space: pre-wrap;
   }
   .links {
     display: flex;
@@ -287,50 +377,155 @@ const isTodo = (s: string) => s.trim().startsWith('[');
     line-height: 1.6;
     color: var(--fg2);
   }
-  .split {
+  .p18 {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--fg2);
+  }
+  .p18 b {
+    font-weight: 600;
+    color: var(--fg);
+  }
+  .how-intro {
+    max-width: 720px;
+  }
+  .tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: 48px 64px;
+    gap: 8px 40px;
+    border-bottom: 1px solid var(--line);
   }
-  .split-l {
-    flex: 1 1 300px;
+  .tab {
+    min-height: 52px;
+    padding: 0 0 14px;
+    background: none;
+    border: 0;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    text-align: left;
+    color: var(--fg3);
+    transition: color var(--ease), box-shadow var(--ease);
   }
-  .split-r {
-    flex: 2 1 600px;
+  .tab:hover {
+    color: var(--fg);
+  }
+  .tab[aria-selected='true'] {
+    color: var(--fg);
+    box-shadow: inset 0 -2px 0 var(--acc);
+  }
+  .tab sup {
+    font-size: 11px;
+    margin-right: 6px;
+  }
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .panel[hidden] {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .panel.swap {
+      animation: rise 0.32s var(--curve) both;
+    }
+  }
+  .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fg3);
+  }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .steps li {
+    flex: 1 1 220px;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line2);
   }
-  .do-rows {
+  .step-k {
+    font-size: 12px;
+    color: var(--acc);
+  }
+  .step-v {
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--fg2);
+  }
+  .step-v.result {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+  }
+  .panel-link {
+    align-self: flex-start;
+    font-size: 13px;
+    color: var(--acc);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .where-split {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 72px;
+  }
+  .domains {
+    flex: 1 1 420px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     border-bottom: 1px solid var(--line);
   }
-  .do-row {
+  .cap {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg3);
+    padding-bottom: 12px;
+  }
+  .dom {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px 32px;
-    padding: 28px 0;
+    justify-content: space-between;
+    gap: 4px 24px;
+    padding: 16px 0;
     border-top: 1px solid var(--line);
   }
-  .do-path {
-    flex: 0 0 140px;
-    font-size: 14px;
-    color: var(--acc);
-    padding-top: 4px;
+  .dom-t {
+    font-size: 20px;
   }
-  .do-main {
-    flex: 1 1 360px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .do-body {
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--fg2);
-  }
-  .do-tools {
+  .dom-w {
     font-size: 12px;
     color: var(--fg3);
+    padding-top: 6px;
+  }
+  .stackgrid {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+    align-content: start;
+  }
+  .stackgrid dd {
+    font-size: 16px;
+    line-height: 1.9;
   }
   .stack-40 {
     display: flex;
@@ -424,3 +619,43 @@ const isTodo = (s: string) => s.trim().startsWith('[');
     color: var(--fg3);
   }
 </style>
+
+<script>
+  // "How I work" tabs: click or arrow keys switch the panel (WAI-ARIA tabs pattern).
+  import { haptic } from '../lib/haptics';
+
+  const list = document.querySelector<HTMLElement>('[data-how-tabs]');
+  const tabs = list ? [...list.querySelectorAll<HTMLButtonElement>('[role="tab"]')] : [];
+
+  function select(tab: HTMLButtonElement, focus: boolean) {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls')!);
+      if (!panel) continue;
+      panel.hidden = !on;
+      if (on) {
+        panel.classList.remove('swap');
+        void panel.offsetWidth; // restart the fade on every switch
+        panel.classList.add('swap');
+      }
+    }
+    if (focus) tab.focus();
+  }
+
+  list?.addEventListener('click', (e) => {
+    const tab = (e.target as HTMLElement).closest<HTMLButtonElement>('[role="tab"]');
+    if (!tab || tab.getAttribute('aria-selected') === 'true') return;
+    select(tab, false);
+    haptic();
+  });
+  list?.addEventListener('keydown', (e) => {
+    const i = tabs.indexOf(document.activeElement as HTMLButtonElement);
+    if (i < 0) return;
+    const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    select(tabs[(next + tabs.length) % tabs.length], true);
+  });
+</script>
